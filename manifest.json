@@ -1,0 +1,9 @@
+{
+  "name": "Экзамен по английскому A2–B1",
+  "short_name": "EN Exam A2-B1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "description": "Интерактивный тренажёр по базе из 500 вопросов (A2–B1) с интервальным повторением и статистикой."
+}

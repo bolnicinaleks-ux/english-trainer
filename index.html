@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажёр к экзамену по английскому · A2–B1</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen antialiased transition-colors">
+  <div id="app" class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 pb-24 sm:py-7">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0">EN</span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Английский · A2–B1</h1>
+            <p class="hidden sm:block text-xs sm:text-sm text-slate-500 dark:text-slate-400" id="bank-subtitle">Полная база: 500 вопросов · интервальное повторение и сохранение прогресса</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 md:hidden shrink-0">
+          <button type="button" id="open-users-mobile-btn" title="Аккаунт" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200">
+            <span id="active-user-avatar-mobile" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">С1</span>
+            <span id="active-user-name-mobile" class="max-w-[72px] truncate">Студент 1</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" title="Переключить тему" class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-sm">🌙</button>
+        </div>
+      </div>
+
+      <!-- Navigation & Desktop Controls -->
+      <div class="flex items-center gap-2">
+        <nav class="grid grid-cols-4 md:flex md:flex-nowrap shrink-0 items-center gap-1 bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-xl w-full md:w-auto" role="tablist">
+          <button type="button" data-tab="quiz" class="nav-tab text-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-sm">Тренажёр</button>
+          <button type="button" data-tab="mistakes" class="nav-tab justify-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1">
+            Ошибки
+            <span id="nav-mistakes-badge" class="hidden px-1.5 py-0.5 text-[10px] sm:text-xs font-semibold rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">0</span>
+          </button>
+          <button type="button" data-tab="stats" class="nav-tab text-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Статистика</button>
+          <button type="button" data-tab="bank" class="nav-tab text-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">База</button>
+        </nav>
+        <button type="button" id="open-users-btn" title="Сменить пользователя" class="hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 shrink-0">
+          <span id="active-user-avatar" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold">С1</span>
+          <span id="active-user-name" class="max-w-[96px] truncate">Студент 1</span>
+        </button>
+        <button type="button" id="theme-toggle-desktop" title="Переключить тему" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm shrink-0">🌙</button>
+      </div>
+    </header>
+
+    <!-- Compact Metrics Bar -->
+    <section class="grid grid-cols-4 gap-1.5 sm:gap-3 my-3.5 sm:my-5">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-2 sm:p-3.5 shadow-xs">
+        <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Выучено</div>
+        <div class="text-sm sm:text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5"><span id="stat-mastered">0</span><span class="text-[10px] sm:text-sm font-normal text-slate-400" id="stat-total-bank">/500</span></div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-2 sm:p-3.5 shadow-xs">
+        <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Точность <span class="hidden sm:inline">(<span id="stat-answered">0</span> отв.)</span></div>
+        <div class="text-sm sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5" id="stat-accuracy">0%</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-2 sm:p-3.5 shadow-xs">
+        <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Серия</div>
+        <div class="text-sm sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5"><span id="stat-streak">0</span> <span class="text-[10px] sm:text-sm font-normal text-slate-400" id="stat-best-streak">(0)</span></div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-2 sm:p-3.5 shadow-xs">
+        <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Ошибки</div>
+        <div class="text-sm sm:text-xl font-bold text-rose-600 dark:text-rose-400 mt-0.5" id="stat-mistakes">0</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: QUIZ -->
+    <main id="tab-quiz" class="space-y-5">
+      <!-- Controls Panel -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 shadow-xs space-y-3 sm:space-y-4">
+        <!-- Mobile Filter Summary Bar -->
+        <div class="flex md:hidden items-center justify-between gap-2">
+          <div id="mobile-filter-summary" class="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">Все темы · SRS</div>
+          <button type="button" id="toggle-filters-btn" aria-expanded="false" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+            <span>Фильтры</span>
+            <span id="toggle-filters-arrow">▾</span>
+          </button>
+        </div>
+
+        <div id="filters-collapsible" class="hidden md:flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-1.5">
+              <label for="topic-select" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 shrink-0">Тема:</label>
+              <select id="topic-select" class="w-full sm:w-auto rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="mode-select" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 shrink-0">Режим:</label>
+              <select id="mode-select" class="w-full sm:w-auto rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="srs">Интервальное повторение (SRS)</option>
+                <option value="practice">Обучение (с разбором)</option>
+                <option value="exam">Экзамен (25 вопр. · 30 мин)</option>
+                <option value="mistakes">Только ошибки</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-700 dark:text-slate-300">
+              <input type="checkbox" id="hide-mastered-toggle" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Скрывать выученные</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-700 dark:text-slate-300">
+              <input type="checkbox" id="shuffle-options-toggle" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Мешать варианты</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-700 dark:text-slate-300">
+              <input type="checkbox" id="shuffle-questions-toggle" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Мешать вопросы</span>
+            </label>
+            <button type="button" id="restart-session-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs transition">Новая сессия</button>
+          </div>
+        </div>
+
+        <!-- Progress bar + Exam Timer -->
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+            <span id="session-progress-label">Вопрос 1 из 500</span>
+            <div class="flex items-center gap-3">
+              <span id="exam-timer-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-mono font-semibold">⏱ 30:00</span>
+              <span id="session-score-label">Сессия: 0 верно · 0 ошибок</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="session-progress-bar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-topic-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Тема</span>
+            <span id="q-page-badge" class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Стр. 1</span>
+            <span id="q-mastery-badge" class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Новый</span>
+            <span id="q-bug-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">Опечатка в базе</span>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Клавиши: 1–5 выбор · Enter далее</span>
+        </div>
+
+        <h2 id="q-text" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">Загрузка базы вопросов...</h2>
+
+        <!-- Options -->
+        <div id="q-options" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Feedback box -->
+        <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+        <!-- Actions (Sticky bottom bar on mobile) -->
+        <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-lg sm:shadow-none sm:static sm:bg-transparent sm:dark:bg-transparent sm:backdrop-blur-none sm:border-slate-100 sm:dark:border-slate-800 sm:px-0 sm:py-0 sm:pt-4 sm:mt-6">
+          <button type="button" id="skip-btn" class="px-3.5 py-2.5 sm:py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 sm:bg-transparent sm:dark:bg-transparent hover:text-slate-900 dark:hover:text-white sm:hover:bg-slate-100 sm:dark:hover:bg-slate-800 transition">Пропустить</button>
+          <button type="button" id="next-btn" disabled class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-xs">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <!-- Session Summary Card -->
+      <div id="summary-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs text-center space-y-5">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-2xl font-bold" id="summary-percent">0%</div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white" id="summary-title">Сессия завершена</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="summary-desc"></p>
+        </div>
+        <div id="summary-wrong-list" class="text-left max-h-80 overflow-y-auto space-y-2.5 hidden"></div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="summary-retry-mistakes-btn" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Отработать ошибки</button>
+          <button type="button" id="summary-restart-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Начать новую сессию</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: MISTAKES -->
+    <section id="tab-mistakes" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Список ошибок</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Вопросы с промахами. После правильного ответа в режиме «Только ошибки» или SRS вопрос постепенно уходит в выученные.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="drill-mistakes-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold disabled:opacity-40 transition">Отработать ошибки</button>
+          <button type="button" id="clear-mistakes-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">Очистить</button>
+        </div>
+      </div>
+      <div id="mistakes-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: STATS & BACKUP -->
+    <section id="tab-stats" class="hidden space-y-5">
+      <!-- Backup & Sync Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Сохранение и перенос прогресса</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Прогресс автоматически хранится в браузере. Экспортируйте JSON, чтобы перенести его между телефоном и ПК.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="export-progress-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">Скачать JSON</button>
+          <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            Загрузить JSON
+            <input type="file" id="import-progress-file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="open-reset-modal-btn" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs sm:text-sm font-semibold transition">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Точность по темам</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Процент верных ответов по каждой грамматической и лексической теме</p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="topic-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs overflow-x-auto">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Детализация по темам</h3>
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <th class="py-2.5 pr-3">Тема</th>
+              <th class="py-2.5 px-2 text-right">Выучено</th>
+              <th class="py-2.5 px-2 text-right">Ответов</th>
+              <th class="py-2.5 px-2 text-right">Ошибок</th>
+              <th class="py-2.5 px-2 text-right">Точность</th>
+              <th class="py-2.5 pl-3 text-right">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="stats-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: BANK & IMPORT -->
+    <section id="tab-bank" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Импорт другой базы (&lt;question&gt; / &lt;variant&gt;)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">По умолчанию загружены все 500 вопросов по английскому. Можно вставить текст или выбрать .txt файл любого другого экзамена.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer transition">
+              Выбрать .txt файл
+              <input type="file" id="import-txt-file" accept=".txt,text/plain" class="hidden" />
+            </label>
+            <button type="button" id="restore-default-bank-btn" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Вернуть 500 вопр.</button>
+          </div>
+        </div>
+        <textarea id="import-textarea" rows="4" placeholder="Вставьте текст формата:&#10;<question> My cousin ___ (sing) in an R&B band.&#10;<variant> sings&#10;<variant> is singing" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="import-status" class="text-xs text-slate-500 dark:text-slate-400"></span>
+          <button type="button" id="import-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">Загрузить вопросы в тренажёр</button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input type="text" id="bank-search" placeholder="Поиск по слову, вопросу или правилу..." class="w-full sm:w-72 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="bank-topic-filter" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+            <input type="checkbox" id="bank-show-answers" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span>Показывать ответы и пояснения</span>
+          </label>
+        </div>
+        <div id="bank-count-label" class="text-xs text-slate-500 dark:text-slate-400 font-medium"></div>
+        <div id="bank-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- Users / Profiles Modal -->
+  <div id="users-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Пользователи</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">У каждого профиля свой прогресс, ошибки и сохранённая сессия</p>
+        </div>
+        <button type="button" id="close-users-modal-btn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-lg leading-none">×</button>
+      </div>
+
+      <!-- Appwrite Cloud Auth Section -->
+      <div id="cloud-auth-section" class="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/50 dark:bg-indigo-950/30 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Облачный аккаунт (Appwrite)</span>
+          <span id="cloud-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Локальный режим</span>
+        </div>
+
+        <div id="cloud-not-configured" class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Чтобы включить вход по email/паролю и синхронизацию между устройствами, вставьте <code>projectId</code> в файл <code>config.js</code> и добавьте ваш домен в Appwrite Console → Platforms → Web.
+        </div>
+
+        <!-- Logged-out Login / Register Form -->
+        <div id="cloud-auth-forms" class="hidden space-y-3">
+          <div class="flex gap-1 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-lg text-xs font-semibold">
+            <button type="button" id="auth-mode-login" class="flex-1 py-1.5 rounded-md bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs">Вход</button>
+            <button type="button" id="auth-mode-register" class="flex-1 py-1.5 rounded-md text-slate-600 dark:text-slate-300">Регистрация</button>
+          </div>
+          <form id="cloud-auth-form" class="space-y-2.5">
+            <input type="text" id="auth-name-input" placeholder="Имя (например, Алекс)" class="hidden w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="email" id="auth-email-input" required placeholder="Email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="password" id="auth-password-input" required minlength="8" placeholder="Пароль (мин. 8 символов)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div id="auth-error-msg" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium"></div>
+            <button type="submit" id="auth-submit-btn" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Войти</button>
+          </form>
+        </div>
+
+        <!-- Logged-in Account Card -->
+        <div id="cloud-logged-in" class="hidden space-y-2.5">
+          <div class="text-sm font-semibold text-slate-900 dark:text-white" id="cloud-user-display"></div>
+          <div class="text-xs text-slate-500 dark:text-slate-400" id="cloud-user-email"></div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="cloud-sync-now-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Синхронизировать</button>
+            <button type="button" id="cloud-logout-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Выйти</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Profiles Section -->
+      <div id="local-profiles-section" class="space-y-2.5">
+        <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Локальные профили (этот браузер)</div>
+        <div id="users-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        <form id="add-user-form" class="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+          <input type="text" id="new-user-name" maxlength="24" placeholder="Имя локального профиля..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-sm font-semibold transition shrink-0">Добавить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Сбросить весь прогресс?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400">Будут удалены счётчики ответов, выученные вопросы, текущая сессия и список ошибок.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" id="cancel-reset-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">Отмена</button>
+        <button type="button" id="confirm-reset-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 sm:bottom-5 right-4 sm:right-5 z-50 bg-slate-900 dark:bg-indigo-600 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

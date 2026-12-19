@@ -1,0 +1,7007 @@
+[
+  {
+    "id": "q1",
+    "topic": "Present Simple / Continuous",
+    "page": 1,
+    "q": "My cousin ___ (sing) in an R&B band.",
+    "options": [
+      "sings",
+      "is singing",
+      "sing",
+      "singings",
+      "sung"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «sings»."
+  },
+  {
+    "id": "q2",
+    "topic": "To be & Вопросы",
+    "page": 1,
+    "q": "'Are they American?' 'Yes, they ___ (be).'",
+    "options": [
+      "are",
+      "be",
+      "is",
+      "do",
+      "does"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «are»."
+  },
+  {
+    "id": "q3",
+    "topic": "Present Simple / Continuous",
+    "page": 1,
+    "q": "___ you ___ (like) pop music?",
+    "options": [
+      "do/like",
+      "is/like",
+      "-/-",
+      "does/likes",
+      "are/liking"
+    ],
+    "tip": "Глагол состояния (like) не употребляется в Continuous — используется Present Simple («do/like»)."
+  },
+  {
+    "id": "q4",
+    "topic": "Present Simple / Continuous",
+    "page": 1,
+    "q": "I ___ (like) cooking.",
+    "options": [
+      "like",
+      "likes",
+      "does like",
+      "does/likes",
+      "am/liking"
+    ],
+    "tip": "Глагол состояния (like) не употребляется в Continuous — используется Present Simple («like»)."
+  },
+  {
+    "id": "q5",
+    "topic": "To be & Вопросы",
+    "page": 1,
+    "q": "He ___ (not be) English. He's Scottish.",
+    "options": [
+      "is not",
+      "is",
+      "-",
+      "does not",
+      "not is"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «is not» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q6",
+    "topic": "Present Simple / Continuous",
+    "page": 1,
+    "q": "How often ___ you ___ (visit) your grandparents?",
+    "options": [
+      "do/visit",
+      "is/visit",
+      "-/visit",
+      "is/visiting",
+      "-/visiting"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do/visit»."
+  },
+  {
+    "id": "q7",
+    "topic": "To be & Вопросы",
+    "page": 2,
+    "q": "What ___ (be) your friend's name?",
+    "options": [
+      "is",
+      "-",
+      "do",
+      "does",
+      "are"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «is»."
+  },
+  {
+    "id": "q8",
+    "topic": "Опечатки базы",
+    "page": 2,
+    "q": "Please ___ (slow) down!",
+    "options": [
+      "-",
+      "do",
+      "does",
+      "doesn't",
+      "are"
+    ],
+    "tip": "Особенность базы: в повелительном наклонении вспомогательный глагол не нужен (просто «Please slow down!»), поэтому ключ — «-».",
+    "bug": true
+  },
+  {
+    "id": "q9",
+    "topic": "To be & Вопросы",
+    "page": 2,
+    "q": "The letters ___ (not be) on the table.",
+    "options": [
+      "aren't",
+      "-",
+      "are",
+      "doesn't",
+      "they"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «aren't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q10",
+    "topic": "Present Simple / Continuous",
+    "page": 2,
+    "q": "'What ___ Sophie ___ (do)?' 'She's a doctor.'",
+    "options": [
+      "does/do",
+      "is/doing",
+      "are/-",
+      "is/-",
+      "they"
+    ],
+    "tip": "Вопрос о профессии всегда задаётся в Present Simple: What does ... do? -> «does/do»."
+  },
+  {
+    "id": "q11",
+    "topic": "Present Simple / Continuous",
+    "page": 2,
+    "q": "He always ___ (read) the newspaper on Saturdays.",
+    "options": [
+      "reads",
+      "is reading",
+      "readings",
+      "is reads",
+      "-"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «reads»."
+  },
+  {
+    "id": "q12",
+    "topic": "Present Simple / Continuous",
+    "page": 2,
+    "q": "Why ___ you ___ (wear) sunglasses? It isn't sunny.",
+    "options": [
+      "are/wearing",
+      "doesn't/wear",
+      "do/wear",
+      "-/wear",
+      "-"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are/wearing»."
+  },
+  {
+    "id": "q13",
+    "topic": "To be & Вопросы",
+    "page": 2,
+    "q": "I can speak Japanese, but I ___ write it very well.",
+    "options": [
+      "cannot",
+      "can",
+      "must",
+      "do",
+      "not"
+    ],
+    "tip": "Противопоставление (but): умею говорить, но НЕ умею хорошо писать -> cannot."
+  },
+  {
+    "id": "q14",
+    "topic": "To be & Вопросы",
+    "page": 3,
+    "q": "This ___ Peter. He's from England.",
+    "options": [
+      "is",
+      "are",
+      "am",
+      "do",
+      "-"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «is»."
+  },
+  {
+    "id": "q15",
+    "topic": "To be & Вопросы",
+    "page": 3,
+    "q": "___ you help me, please? I don't understand this question.",
+    "options": [
+      "can",
+      "cannot",
+      "must",
+      "do",
+      "not"
+    ],
+    "tip": "Вежливая просьба: Can you help me, please? (Можешь помочь?)."
+  },
+  {
+    "id": "q16",
+    "topic": "Предлоги и даты",
+    "page": 3,
+    "q": "I go to a drawing class ___ Wednesdays.",
+    "options": [
+      "on",
+      "at",
+      "in",
+      "after",
+      "for"
+    ],
+    "tip": "Дни недели (Wednesdays) всегда употребляются с предлогом on."
+  },
+  {
+    "id": "q17",
+    "topic": "Предлоги и даты",
+    "page": 3,
+    "q": "My grandparents always come to our house ___ Christmas.",
+    "options": [
+      "at",
+      "on",
+      "in",
+      "after",
+      "for"
+    ],
+    "tip": "Праздничные периоды без слова Day употребляются с предлогом at (at Christmas, at Easter)."
+  },
+  {
+    "id": "q18",
+    "topic": "Лексика и антонимы",
+    "page": 3,
+    "q": "- Hi, Sam. What are you doing? - I'm ___ for my sister - she's half an hour late!",
+    "options": [
+      "waiting",
+      "looking",
+      "watching",
+      "talking",
+      "listening"
+    ],
+    "tip": "wait for — «ждать кого-то». Действие происходит сейчас (I'm ...) -> waiting."
+  },
+  {
+    "id": "q19",
+    "topic": "To be & Вопросы",
+    "page": 3,
+    "q": "The students ___ in the classroom. They're having an English lesson.",
+    "options": [
+      "are",
+      "is",
+      "am",
+      "do",
+      "-"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «are»."
+  },
+  {
+    "id": "q20",
+    "topic": "Предлоги и даты",
+    "page": 4,
+    "q": "Our English lesson starts ___ nine o'clock.",
+    "options": [
+      "at",
+      "on",
+      "in",
+      "after",
+      "for"
+    ],
+    "tip": "Точное время (nine o'clock) всегда с предлогом at."
+  },
+  {
+    "id": "q21",
+    "topic": "Предлоги и даты",
+    "page": 4,
+    "q": "What sports do you do ___ winter?",
+    "options": [
+      "in",
+      "at",
+      "on",
+      "after",
+      "for"
+    ],
+    "tip": "Времена года (winter, summer) всегда с предлогом in."
+  },
+  {
+    "id": "q22",
+    "topic": "Местоимения и падеж",
+    "page": 4,
+    "q": "John likes Anna, but she doesn't like ___.",
+    "options": [
+      "him",
+      "her",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "Объектное местоимение от he («его / ему») после глагола или предлога."
+  },
+  {
+    "id": "q23",
+    "topic": "Предлоги и даты",
+    "page": 4,
+    "q": "- Where are you? - I am ___ home.",
+    "options": [
+      "at",
+      "in",
+      "on",
+      "after",
+      "for"
+    ],
+    "tip": "Устойчивое выражение места: at home (дома)."
+  },
+  {
+    "id": "q24",
+    "topic": "Местоимения и падеж",
+    "page": 4,
+    "q": "He's my nephew. ___ name is Robert.",
+    "options": [
+      "his",
+      "her",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q25",
+    "topic": "Местоимения и падеж",
+    "page": 4,
+    "q": "That's Harry's wife, Stephanie. Do you know ___?",
+    "options": [
+      "her",
+      "his",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "После глагола/предлога (know/to) нужно объектное местоимение от she -> her («её / ей»)."
+  },
+  {
+    "id": "q26",
+    "topic": "Местоимения и падеж",
+    "page": 5,
+    "q": "- ___ iPod is this? - I think it's Amy's.",
+    "options": [
+      "whose",
+      "whom",
+      "who",
+      "what",
+      "why"
+    ],
+    "tip": "Вопросительное слово «Чей?» -> Whose (не путать с Who's = Who is)."
+  },
+  {
+    "id": "q27",
+    "topic": "To be & Вопросы",
+    "page": 5,
+    "q": "I'm a good student. ___ late for classes.",
+    "options": [
+      "I'm never",
+      "I never am",
+      "I never",
+      "I not",
+      "I'm not never"
+    ],
+    "tip": "Наречия частоты (never) ставятся ПОСЛЕ глагола to be (I'm never), но перед обычными глаголами."
+  },
+  {
+    "id": "q28",
+    "topic": "To be & Вопросы",
+    "page": 5,
+    "q": "___ in that restaurant. The food's very bad.",
+    "options": [
+      "don't eat",
+      "no eat",
+      "not eat",
+      "eat don't",
+      "eat not"
+    ],
+    "tip": "Отрицательное повелительное наклонение (запрет/совет): Don't + V1 -> Don't eat."
+  },
+  {
+    "id": "q29",
+    "topic": "Артикли и мн. число",
+    "page": 5,
+    "q": "Her sister is ___ lawyer.",
+    "options": [
+      "a",
+      "an",
+      "no article",
+      "the",
+      "this"
+    ],
+    "tip": "Перед названием профессии в единственном числе ставится неопределённый артикль a (lawyer начинается с согласного звука)."
+  },
+  {
+    "id": "q30",
+    "topic": "Местоимения и падеж",
+    "page": 5,
+    "q": "My Ken is ___ brother.",
+    "options": [
+      "Sophie's",
+      "Sophies'",
+      "Sophie",
+      "Sophies",
+      "Sophies's"
+    ],
+    "tip": "Притяжательный падеж в ед. числе образуется через 's -> «Sophie's»."
+  },
+  {
+    "id": "q31",
+    "topic": "Местоимения и падеж",
+    "page": 5,
+    "q": "I like ___ black shoes here.",
+    "options": [
+      "these",
+      "those",
+      "this",
+      "that",
+      "his"
+    ],
+    "tip": "Указательное местоимение «эти» (множественное число, предметы рядом)."
+  },
+  {
+    "id": "q32",
+    "topic": "Present Simple / Continuous",
+    "page": 6,
+    "q": "It often ___ a lot in April.",
+    "options": [
+      "rains",
+      "is raining",
+      "rain",
+      "raining",
+      "to raining"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «rains»."
+  },
+  {
+    "id": "q33",
+    "topic": "To be & Вопросы",
+    "page": 6,
+    "q": "Do ___ in a bank?",
+    "options": [
+      "you work",
+      "work you",
+      "you working",
+      "working you",
+      "you works"
+    ],
+    "tip": "Вопрос в Present Simple: Do (I/you/we/they) или Does (he/she/it) + подлежащее + V1 -> «you work»."
+  },
+  {
+    "id": "q34",
+    "topic": "To be & Вопросы",
+    "page": 6,
+    "q": "___ drive a car?",
+    "options": [
+      "Can she",
+      "Does she can",
+      "She can",
+      "Do she can",
+      "Is can she"
+    ],
+    "tip": "Вопрос с модальным глаголом can строится без do/does: Can she drive a car?"
+  },
+  {
+    "id": "q35",
+    "topic": "To be & Вопросы",
+    "page": 6,
+    "q": "Mike has a ___.",
+    "options": [
+      "pretty girlfriend",
+      "girlfriend pretty",
+      "girlfriends pretty",
+      "pretty girlfriends",
+      "prettie girlfriends"
+    ],
+    "tip": "Прилагательное (pretty) стоит перед существительным в ед. числе (артикль a -> pretty girlfriend)."
+  },
+  {
+    "id": "q36",
+    "topic": "Present Simple / Continuous",
+    "page": 6,
+    "q": "Are they ___ in London at the moment?",
+    "options": [
+      "living",
+      "live",
+      "lives",
+      "lived",
+      "to live"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «living»."
+  },
+  {
+    "id": "q37",
+    "topic": "Present Simple / Continuous",
+    "page": 6,
+    "q": "___ you ___ (like) classical music?",
+    "options": [
+      "do/like",
+      "are/liking",
+      "do/liking",
+      "are/like",
+      "does/like"
+    ],
+    "tip": "Глагол состояния (like) не употребляется в Continuous — используется Present Simple («do/like»)."
+  },
+  {
+    "id": "q38",
+    "topic": "To be & Вопросы",
+    "page": 6,
+    "q": "'Are they French?' 'Yes, they ___ (be).'",
+    "options": [
+      "are",
+      "am",
+      "do",
+      "aren't",
+      "does"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «are»."
+  },
+  {
+    "id": "q39",
+    "topic": "Present Simple / Continuous",
+    "page": 7,
+    "q": "Where ___ your brother ___ (work) at the moment?",
+    "options": [
+      "is/working",
+      "does/working",
+      "does/work",
+      "-/working",
+      "is/workings"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is/working»."
+  },
+  {
+    "id": "q40",
+    "topic": "Present Simple / Continuous",
+    "page": 7,
+    "q": "She ___ (not teach) Spanish. She teaches French.",
+    "options": [
+      "doesn't/ teach",
+      "does/teach",
+      "isn't/teaching",
+      "is/teaches",
+      "not/teaches"
+    ],
+    "tip": "Отрицание в Present Simple для she: doesn't + начальная форма глагола (doesn't teach)."
+  },
+  {
+    "id": "q41",
+    "topic": "Present Simple / Continuous",
+    "page": 7,
+    "q": "He hardly ever ___ (go) to the dentist.",
+    "options": [
+      "goes",
+      "going",
+      "goings",
+      "go",
+      "went"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «goes»."
+  },
+  {
+    "id": "q42",
+    "topic": "To be & Вопросы",
+    "page": 7,
+    "q": "What ___ (be) your brother's name?",
+    "options": [
+      "is",
+      "-",
+      "do",
+      "does",
+      "are"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «is»."
+  },
+  {
+    "id": "q43",
+    "topic": "Present Simple / Continuous",
+    "page": 7,
+    "q": "I ___ (not like) swimming in the sea.",
+    "options": [
+      "don't/like",
+      "is/like",
+      "-/-",
+      "does/likes",
+      "am/liking"
+    ],
+    "tip": "Отрицание в Present Simple для I: don't + V1 (don't like). Глагол like не ставится в Continuous."
+  },
+  {
+    "id": "q44",
+    "topic": "Present Simple / Continuous",
+    "page": 7,
+    "q": "'What ___ Anna ___ (do)?' 'She's a nurse.'",
+    "options": [
+      "does/do",
+      "is/doing",
+      "are/-",
+      "is/-",
+      "they"
+    ],
+    "tip": "Вопрос о профессии всегда задаётся в Present Simple: What does ... do? -> «does/do»."
+  },
+  {
+    "id": "q45",
+    "topic": "To be & Вопросы",
+    "page": 8,
+    "q": "He ___ (not be) Scottish. He's Irish.",
+    "options": [
+      "is not",
+      "is",
+      "-",
+      "does not",
+      "not is"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «is not» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q46",
+    "topic": "Present Simple / Continuous",
+    "page": 8,
+    "q": "How often ___ you ___ (visit) your cousins?",
+    "options": [
+      "do/visit",
+      "is/visit",
+      "-/visit",
+      "is/visiting",
+      "-/visiting"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do/visit»."
+  },
+  {
+    "id": "q47",
+    "topic": "To be & Вопросы",
+    "page": 8,
+    "q": "The books ___ (not be) on the table.",
+    "options": [
+      "aren't",
+      "-",
+      "are",
+      "doesn't",
+      "they"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «aren't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q48",
+    "topic": "Present Simple / Continuous",
+    "page": 8,
+    "q": "My brother ___ (sing) in a rock group.",
+    "options": [
+      "sings",
+      "is singing",
+      "sing",
+      "singings",
+      "sung"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «sings»."
+  },
+  {
+    "id": "q49",
+    "topic": "To be & Вопросы",
+    "page": 8,
+    "q": "This ___ Lucia. She comes from Italy.",
+    "options": [
+      "is",
+      "are",
+      "am",
+      "do",
+      "-"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «is»."
+  },
+  {
+    "id": "q50",
+    "topic": "Местоимения и падеж",
+    "page": 8,
+    "q": "Anna likes Ben very much, but she doesn't love ___.",
+    "options": [
+      "him",
+      "her",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "Объектное местоимение от he («его / ему») после глагола или предлога."
+  },
+  {
+    "id": "q51",
+    "topic": "Предлоги и даты",
+    "page": 8,
+    "q": "Our French lesson starts ___ nine o'clock.",
+    "options": [
+      "at",
+      "on",
+      "in",
+      "after",
+      "for"
+    ],
+    "tip": "Точное время (nine o'clock) всегда с предлогом at."
+  },
+  {
+    "id": "q52",
+    "topic": "To be & Вопросы",
+    "page": 9,
+    "q": "I can speak Russian, but I ___ write it very well.",
+    "options": [
+      "cannot",
+      "can",
+      "must",
+      "do",
+      "not"
+    ],
+    "tip": "Противопоставление (but): умею говорить, но НЕ умею хорошо писать -> cannot."
+  },
+  {
+    "id": "q53",
+    "topic": "Местоимения и падеж",
+    "page": 9,
+    "q": "That's Mike's wife, Jane. Do you know ___?",
+    "options": [
+      "her",
+      "his",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "После глагола/предлога (know/to) нужно объектное местоимение от she -> her («её / ей»)."
+  },
+  {
+    "id": "q54",
+    "topic": "Предлоги и даты",
+    "page": 9,
+    "q": "What sports do you do ___ summer?",
+    "options": [
+      "in",
+      "at",
+      "on",
+      "after",
+      "for"
+    ],
+    "tip": "Времена года (summer) всегда с предлогом in."
+  },
+  {
+    "id": "q55",
+    "topic": "To be & Вопросы",
+    "page": 9,
+    "q": "The stamps ___ in my bag.",
+    "options": [
+      "are",
+      "be",
+      "is",
+      "do",
+      "does"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «are»."
+  },
+  {
+    "id": "q56",
+    "topic": "Present Simple / Continuous",
+    "page": 9,
+    "q": "I don't like ___ to bed late on weekdays.",
+    "options": [
+      "going",
+      "go",
+      "to goes",
+      "to going",
+      "went"
+    ],
+    "tip": "После глагола like (любить/не любить процесс) используется герундий V-ing: like going to bed."
+  },
+  {
+    "id": "q57",
+    "topic": "Предлоги и даты",
+    "page": 9,
+    "q": "- Where's Emily? - She's ___ a shower.",
+    "options": [
+      "in",
+      "at",
+      "on",
+      "after",
+      "for"
+    ],
+    "tip": "Внутри душа: in a shower (буквально «в душе»)."
+  },
+  {
+    "id": "q58",
+    "topic": "Местоимения и падеж",
+    "page": 10,
+    "q": "___ headphones are these? - I think they're Max's.",
+    "options": [
+      "Whose",
+      "Who",
+      "Which",
+      "What",
+      "Where"
+    ],
+    "tip": "Вопросительное слово «Чей?» -> Whose (не путать с Who's = Who is)."
+  },
+  {
+    "id": "q59",
+    "topic": "Предлоги и даты",
+    "page": 10,
+    "q": "My cousins always come to our house ___ Christmas.",
+    "options": [
+      "at",
+      "on",
+      "in",
+      "after",
+      "under"
+    ],
+    "tip": "Праздничный период без слова Day -> at Christmas."
+  },
+  {
+    "id": "q60",
+    "topic": "Местоимения и падеж",
+    "page": 10,
+    "q": "He's our new English teacher. ___ name is David.",
+    "options": [
+      "his",
+      "her",
+      "it",
+      "he",
+      "she"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q61",
+    "topic": "Предлоги и даты",
+    "page": 10,
+    "q": "We go out to a restaurant ___ Sundays.",
+    "options": [
+      "on",
+      "at",
+      "in",
+      "after",
+      "for"
+    ],
+    "tip": "Дни недели (Sundays) всегда употребляются с предлогом on."
+  },
+  {
+    "id": "q62",
+    "topic": "Лексика и антонимы",
+    "page": 10,
+    "q": "- Hi, Louis. What are you doing? - I'm ___ for my brother. He's late.",
+    "options": [
+      "waiting",
+      "looking",
+      "watching",
+      "talking",
+      "listening"
+    ],
+    "tip": "wait for — «ждать кого-то». Действие происходит сейчас (I'm ...) -> waiting."
+  },
+  {
+    "id": "q63",
+    "topic": "Лексика и антонимы",
+    "page": 10,
+    "q": "Find the antonym: beautiful",
+    "options": [
+      "ugly",
+      "dear",
+      "handsome",
+      "nice",
+      "angry"
+    ],
+    "tip": "Антоним: beautiful (красивый) ↔ ugly (некрасивый/уродливый)."
+  },
+  {
+    "id": "q64",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: difficult",
+    "options": [
+      "easy",
+      "dear",
+      "handsome",
+      "lazy",
+      "angry"
+    ],
+    "tip": "Антоним: difficult (трудный) ↔ easy (лёгкий)."
+  },
+  {
+    "id": "q65",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: safe",
+    "options": [
+      "dangerous",
+      "dear",
+      "handsome",
+      "nice",
+      "angry"
+    ],
+    "tip": "Антоним: safe (безопасный) ↔ dangerous (опасный)."
+  },
+  {
+    "id": "q66",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: turn on",
+    "options": [
+      "turn off",
+      "switch",
+      "run",
+      "stand up",
+      "sit down"
+    ],
+    "tip": "Антоним: turn on (включить) ↔ turn off (выключить)."
+  },
+  {
+    "id": "q67",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: start",
+    "options": [
+      "stop",
+      "begin",
+      "run",
+      "stand up",
+      "sit down"
+    ],
+    "tip": "Антоним: start (начать) ↔ stop (остановиться/прекратить)."
+  },
+  {
+    "id": "q68",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: dirty",
+    "options": [
+      "clean",
+      "dear",
+      "free",
+      "beautiful",
+      "angry"
+    ],
+    "tip": "Антоним: dirty (грязный) ↔ clean (чистый)."
+  },
+  {
+    "id": "q69",
+    "topic": "Лексика и антонимы",
+    "page": 11,
+    "q": "Find the antonym: get up",
+    "options": [
+      "go to bed",
+      "wake up",
+      "run",
+      "stand up",
+      "sit down"
+    ],
+    "tip": "Антоним: get up (вставать с постели) ↔ go to bed (ложиться спать)."
+  },
+  {
+    "id": "q70",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "Find the antonym: strong",
+    "options": [
+      "weak",
+      "terrible",
+      "ugly",
+      "ill",
+      "angry"
+    ],
+    "tip": "Антоним: strong (сильный) ↔ weak (слабый)."
+  },
+  {
+    "id": "q71",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "Find the antonym: cheap",
+    "options": [
+      "expensive",
+      "dear",
+      "free",
+      "beautiful",
+      "angry"
+    ],
+    "tip": "Антоним: cheap (дешёвый) ↔ expensive (дорогой)."
+  },
+  {
+    "id": "q72",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "Find the antonym: always",
+    "options": [
+      "never",
+      "usually",
+      "seldom",
+      "every day",
+      "sometimes"
+    ],
+    "tip": "Антоним: always (всегда) ↔ never (никогда)."
+  },
+  {
+    "id": "q73",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "She can't s___ Italian very well.",
+    "options": [
+      "speak",
+      "skate",
+      "sell",
+      "smell",
+      "stand"
+    ],
+    "tip": "speak Italian — «говорить по-итальянски». После can't ставится начальная форма глагола."
+  },
+  {
+    "id": "q74",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "My sister's a lawyer. She works in an o___.",
+    "options": [
+      "office",
+      "ocean",
+      "opportunity",
+      "optic's",
+      "other"
+    ],
+    "tip": "office (офис): юрист работает в офисе. Артикль an указывает на гласную букву в начале слова."
+  },
+  {
+    "id": "q75",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "Mark's son loves planes. He wants to be a p___.",
+    "options": [
+      "pilot",
+      "plumber",
+      "porter",
+      "puppy",
+      "parent"
+    ],
+    "tip": "pilot (пилот): любит самолёты -> хочет стать пилотом."
+  },
+  {
+    "id": "q76",
+    "topic": "Лексика и антонимы",
+    "page": 12,
+    "q": "My brother and I are tall, but our mother is s___.",
+    "options": [
+      "short",
+      "small",
+      "student",
+      "silly",
+      "some"
+    ],
+    "tip": "short (невысокого роста) — антоним к tall (высокий) для описания роста человека."
+  },
+  {
+    "id": "q77",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "They always h___ breakfast before they go to work.",
+    "options": [
+      "have",
+      "help",
+      "hip",
+      "hop",
+      "hope"
+    ],
+    "tip": "Устойчивая фраза: have breakfast — «завтракать»."
+  },
+  {
+    "id": "q78",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "I usually w___ up very late on Sunday morning.",
+    "options": [
+      "wake",
+      "wave",
+      "worry",
+      "wipe",
+      "win"
+    ],
+    "tip": "Фразовый глагол: wake up — «просыпаться»."
+  },
+  {
+    "id": "q79",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "We want to g___ married in May.",
+    "options": [
+      "get",
+      "go",
+      "give",
+      "glimpse",
+      "get down"
+    ],
+    "tip": "Устойчивое выражение: get married — «пожениться / выйти замуж»."
+  },
+  {
+    "id": "q80",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "How often do you c___ your emails?",
+    "options": [
+      "check",
+      "clean",
+      "can",
+      "cover",
+      "carry"
+    ],
+    "tip": "Устойчивая связка: check emails — «проверять электронную почту»."
+  },
+  {
+    "id": "q81",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "I r___ newspapers every day.",
+    "options": [
+      "read",
+      "reed",
+      "red",
+      "ride",
+      "rid"
+    ],
+    "tip": "read newspapers — «читать газеты» (не путать с red — красный и ride — ехать верхом)."
+  },
+  {
+    "id": "q82",
+    "topic": "Лексика и антонимы",
+    "page": 13,
+    "q": "Do your grandparents l___ in a house or a flat?",
+    "options": [
+      "live",
+      "like",
+      "love",
+      "listen",
+      "lower"
+    ],
+    "tip": "live in a house/flat — «жить в доме или квартире»."
+  },
+  {
+    "id": "q83",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "I can't ___ the housework now because I'm very tired.",
+    "options": [
+      "do",
+      "have",
+      "make",
+      "making",
+      "doing"
+    ],
+    "tip": "Устойчивая связка: do the housework — «делать работу по дому» (не make!)."
+  },
+  {
+    "id": "q84",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "We usually go ___ at 6.00.",
+    "options": [
+      "home",
+      "to home",
+      "at home",
+      "in home",
+      "for home"
+    ],
+    "tip": "go home — «идти домой». Перед словом home предлог to НЕ ставится."
+  },
+  {
+    "id": "q85",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "My brother likes ___ to heavy metal.",
+    "options": [
+      "listening",
+      "hearing",
+      "having",
+      "making",
+      "buying"
+    ],
+    "tip": "Глагол listen всегда требует предлога to (listen to music), а после like используется герундий (-ing)."
+  },
+  {
+    "id": "q86",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "Fiona ___ a lot of exercise. She cycles to work every day.",
+    "options": [
+      "does",
+      "practises",
+      "makes",
+      "has",
+      "trains"
+    ],
+    "tip": "Устойчивая связка: do exercise — «заниматься спортом/упражнениями» (для she -> does)."
+  },
+  {
+    "id": "q87",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "My mum works in a hospital. She's a ___.",
+    "options": [
+      "nurse",
+      "housewife",
+      "journalist",
+      "lawyer",
+      "manager"
+    ],
+    "tip": "nurse (медсестра) — единственная профессия из вариантов, связанная с больницей (hospital)."
+  },
+  {
+    "id": "q88",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "We often ___ shopping on Saturdays.",
+    "options": [
+      "go",
+      "do",
+      "get",
+      "make",
+      "buy"
+    ],
+    "tip": "Устойчивая связка: go shopping — «ходить за покупками»."
+  },
+  {
+    "id": "q89",
+    "topic": "Лексика и антонимы",
+    "page": 14,
+    "q": "He'd like to be a ___. He loves playing the guitar.",
+    "options": [
+      "musician",
+      "music",
+      "painter",
+      "lawyer",
+      "manager"
+    ],
+    "tip": "musician (музыкант) — человек, который любит играть на гитаре (music — это сама музыка)."
+  },
+  {
+    "id": "q90",
+    "topic": "Лексика и антонимы",
+    "page": 15,
+    "q": "Susan's in the kitchen. She's ___ the dinner.",
+    "options": [
+      "making",
+      "taking",
+      "make",
+      "have",
+      "has"
+    ],
+    "tip": "make dinner — «готовить ужин». Так как действие происходит сейчас (She's...), используется форма making."
+  },
+  {
+    "id": "q91",
+    "topic": "Предлоги и даты",
+    "page": 15,
+    "q": "What do they usually do ___ the weekend?",
+    "options": [
+      "at",
+      "to",
+      "by",
+      "on",
+      "with"
+    ],
+    "tip": "В британском варианте (и в этой базе) с выходными используется предлог at: at the weekend."
+  },
+  {
+    "id": "q92",
+    "topic": "Лексика и антонимы",
+    "page": 15,
+    "q": "Our TV doesn't ___.",
+    "options": [
+      "work",
+      "speak",
+      "go",
+      "have",
+      "has"
+    ],
+    "tip": "work здесь означает «работать / быть исправным»: «Наш телевизор не работает»."
+  },
+  {
+    "id": "q93",
+    "topic": "Местоимения и падеж",
+    "page": 15,
+    "q": "The food isn't Chinese, ___'s Japanese.",
+    "options": [
+      "it",
+      "its",
+      "she",
+      "he",
+      "they"
+    ],
+    "tip": "Объектное местоимение для неодушевлённого предмета в ед. числе («его / её»)."
+  },
+  {
+    "id": "q94",
+    "topic": "To be & Вопросы",
+    "page": 15,
+    "q": "'Are they from Asia?' 'No, they ___.'",
+    "options": [
+      "aren't",
+      "are",
+      "is",
+      "isn't",
+      "don't"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «aren't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q95",
+    "topic": "To be & Вопросы",
+    "page": 15,
+    "q": "___ he a student?",
+    "options": [
+      "Is",
+      "Are",
+      "Am",
+      "Were",
+      "Have"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «Is»."
+  },
+  {
+    "id": "q96",
+    "topic": "To be & Вопросы",
+    "page": 16,
+    "q": "'Are ___ in our class?' 'No, I'm not.'",
+    "options": [
+      "you",
+      "he",
+      "your",
+      "I",
+      "she"
+    ],
+    "tip": "Личное местоимение в роли подлежащего, согласуется с контекстом и глаголом -> «you»."
+  },
+  {
+    "id": "q97",
+    "topic": "To be & Вопросы",
+    "page": 16,
+    "q": "'Is Maria Spanish?' 'Yes, ___ is.'",
+    "options": [
+      "she",
+      "he",
+      "they",
+      "you",
+      "their"
+    ],
+    "tip": "Личное местоимение в роли подлежащего, согласуется с контекстом и глаголом -> «she»."
+  },
+  {
+    "id": "q98",
+    "topic": "To be & Вопросы",
+    "page": 16,
+    "q": "We ___ Scottish. We're Irish.",
+    "options": [
+      "aren't",
+      "am",
+      "was",
+      "is",
+      "are"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «aren't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q99",
+    "topic": "Местоимения и падеж",
+    "page": 16,
+    "q": "We're students. ___ teacher is an American.",
+    "options": [
+      "Our",
+      "Their",
+      "Your",
+      "my",
+      "his"
+    ],
+    "tip": "Притяжательное местоимение от we («наш / наша / наше»)."
+  },
+  {
+    "id": "q100",
+    "topic": "Местоимения и падеж",
+    "page": 16,
+    "q": "Marjorie, please close ___ book.",
+    "options": [
+      "your",
+      "you're",
+      "you",
+      "she",
+      "its"
+    ],
+    "tip": "Притяжательное местоимение от you («твой / ваш»)."
+  },
+  {
+    "id": "q101",
+    "topic": "Местоимения и падеж",
+    "page": 16,
+    "q": "It's a hotel. ___ name is The London Hotel.",
+    "options": [
+      "Its",
+      "His",
+      "Her",
+      "Their",
+      "Our"
+    ],
+    "tip": "Притяжательное местоимение для неодушевлённого предмета/животного в ед. ч. («его / её», без апострофа!)."
+  },
+  {
+    "id": "q102",
+    "topic": "Местоимения и падеж",
+    "page": 16,
+    "q": "They're teachers. ___ names are Paul and Jenny.",
+    "options": [
+      "Their",
+      "His",
+      "Her",
+      "my",
+      "our"
+    ],
+    "tip": "Притяжательное местоимение от they («их»)."
+  },
+  {
+    "id": "q103",
+    "topic": "Местоимения и падеж",
+    "page": 17,
+    "q": "Franco's Italian, but ___ mother is Scottish.",
+    "options": [
+      "his",
+      "her",
+      "she",
+      "he",
+      "its"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q104",
+    "topic": "Местоимения и падеж",
+    "page": 17,
+    "q": "I'm Japanese. ___ family is from Tokyo.",
+    "options": [
+      "My",
+      "Your",
+      "Their",
+      "His",
+      "Her"
+    ],
+    "tip": "Притяжательное местоимение от I («мой / моя / моё»)."
+  },
+  {
+    "id": "q105",
+    "topic": "To be & Вопросы",
+    "page": 17,
+    "q": "I'm thirsty. ___ stop at the café.",
+    "options": [
+      "Let's",
+      "Don't",
+      "We",
+      "Not stop",
+      "Non stop"
+    ],
+    "tip": "Предложение сделать что-то вместе: Let's + V1 («Давай зайдём в кафе»)."
+  },
+  {
+    "id": "q106",
+    "topic": "To be & Вопросы",
+    "page": 17,
+    "q": "___ my pizza!",
+    "options": [
+      "Don't eat",
+      "No eating",
+      "Eat not",
+      "Not to eat",
+      "No eat"
+    ],
+    "tip": "Отрицательное повелительное наклонение: Don't + V1 -> Don't eat my pizza!"
+  },
+  {
+    "id": "q107",
+    "topic": "To be & Вопросы",
+    "page": 17,
+    "q": "Please ___ your car here.",
+    "options": [
+      "don't park",
+      "no park",
+      "not to park",
+      "doesn't park",
+      "not park"
+    ],
+    "tip": "Отрицательная просьба/запрет: don't + V1 -> don't park."
+  },
+  {
+    "id": "q108",
+    "topic": "To be & Вопросы",
+    "page": 17,
+    "q": "___ quiet, children!",
+    "options": [
+      "Be",
+      "You",
+      "Are",
+      "Do",
+      "They"
+    ],
+    "tip": "Повелительное наклонение с прилагательным quiet строится через Be: Be quiet! (Тише!)."
+  },
+  {
+    "id": "q109",
+    "topic": "To be & Вопросы",
+    "page": 18,
+    "q": "___ turn the radio on.",
+    "options": [
+      "Let's",
+      "Let",
+      "Let us to",
+      "Not",
+      "Do"
+    ],
+    "tip": "Предложение совместного действия: Let's + V1 без частицы to -> Let's turn."
+  },
+  {
+    "id": "q110",
+    "topic": "To be & Вопросы",
+    "page": 18,
+    "q": "___ to me.",
+    "options": [
+      "Listen",
+      "You are listen",
+      "Listen you",
+      "Listen me",
+      "me listen"
+    ],
+    "tip": "Повелительное наклонение начинается с начальной формы глагола: Listen to me! (Слушай меня!)."
+  },
+  {
+    "id": "q111",
+    "topic": "To be & Вопросы",
+    "page": 18,
+    "q": "Choose the correct variant",
+    "options": [
+      "This is our new car.",
+      "This is our car new",
+      "Our new car this is",
+      "is our car this new",
+      "This our car new is"
+    ],
+    "tip": "Правильный порядок слов: прилагательное (new) стоит перед существительным (car) -> This is our new car."
+  },
+  {
+    "id": "q112",
+    "topic": "Present Simple / Continuous",
+    "page": 18,
+    "q": "We ___ (not have) a car.",
+    "options": [
+      "don't",
+      "doesn't",
+      "aren't",
+      "isn't",
+      "am not"
+    ],
+    "tip": "Отрицание в Present Simple: don't (I/you/we/they) или doesn't (he/she/it) + V1 -> «don't»."
+  },
+  {
+    "id": "q113",
+    "topic": "Present Simple / Continuous",
+    "page": 18,
+    "q": "The restaurant ___ (close) at 10 p.m.",
+    "options": [
+      "closes",
+      "isn't close",
+      "don't",
+      "doesn't",
+      "are closed"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «closes»."
+  },
+  {
+    "id": "q114",
+    "topic": "Present Simple / Continuous",
+    "page": 18,
+    "q": "How much ___ this sweater cost?",
+    "options": [
+      "does",
+      "is",
+      "do",
+      "are",
+      "am"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «does»."
+  },
+  {
+    "id": "q115",
+    "topic": "Present Simple / Continuous",
+    "page": 19,
+    "q": "What ___ the children wear at your school?",
+    "options": [
+      "do",
+      "don't",
+      "doesn't",
+      "does",
+      "are"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do»."
+  },
+  {
+    "id": "q116",
+    "topic": "Опечатки базы",
+    "page": 19,
+    "q": "I ___ (speak) German and English.",
+    "options": [
+      "don't",
+      "am not",
+      "aren't",
+      "doesn't",
+      "let's"
+    ],
+    "tip": "Опечатка в базе: в условии пропущено (not speak), поэтому ключ системы — don't (I don't speak).",
+    "bug": true
+  },
+  {
+    "id": "q117",
+    "topic": "Present Simple / Continuous",
+    "page": 19,
+    "q": "Tony ___ (study) at the university.",
+    "options": [
+      "studies",
+      "study",
+      "don't study",
+      "isn't study",
+      "is study"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «studies»."
+  },
+  {
+    "id": "q118",
+    "topic": "Опечатки базы",
+    "page": 19,
+    "q": "It ___ (rain) a lot in Ireland.",
+    "options": [
+      "doesn't",
+      "don't",
+      "aren't",
+      "isn't",
+      "hasn't"
+    ],
+    "tip": "Опечатка в базе: в условии пропущено not, поэтому ключ системы — doesn't (It doesn't rain).",
+    "bug": true
+  },
+  {
+    "id": "q119",
+    "topic": "To be & Вопросы",
+    "page": 19,
+    "q": "___ your sister work at school?",
+    "options": [
+      "Does",
+      "Do",
+      "Have",
+      "Is",
+      "Has"
+    ],
+    "tip": "Вопрос в Present Simple: Do (I/you/we/they) или Does (he/she/it) + подлежащее + V1 -> «Does»."
+  },
+  {
+    "id": "q120",
+    "topic": "To be & Вопросы",
+    "page": 19,
+    "q": "you / live / do / Where?",
+    "options": [
+      "Where do you live?",
+      "you live do Where",
+      "Do you live where",
+      "You live where",
+      "Where you live"
+    ],
+    "tip": "Порядок слов специального вопроса: Вопр. слово (Where) + do + подлежащее (you) + глагол (live)?"
+  },
+  {
+    "id": "q121",
+    "topic": "To be & Вопросы",
+    "page": 19,
+    "q": "they / uniforms / do / wear?",
+    "options": [
+      "Do they wear uniforms?",
+      "They wear uniforms",
+      "Wear uniforms they",
+      "They were uniforms",
+      "Were they uniforms"
+    ],
+    "tip": "Порядок слов общего вопроса: Do + подлежащее (they) + глагол (wear) + дополнение (uniforms)?"
+  },
+  {
+    "id": "q122",
+    "topic": "Present Simple / Continuous",
+    "page": 20,
+    "q": "My brother ___ French.",
+    "options": [
+      "studies",
+      "studys",
+      "study",
+      "studying",
+      "has study"
+    ],
+    "tip": "Present Simple для he (my brother): у глагола study согласная + y меняется на -ies -> studies."
+  },
+  {
+    "id": "q123",
+    "topic": "To be & Вопросы",
+    "page": 20,
+    "q": "Does Jane live with her mother?",
+    "options": [
+      "Yes, she does",
+      "Yes, she is",
+      "Yes she has",
+      "Yes, she lives",
+      "Yes she did"
+    ],
+    "tip": "Краткий утвердительный ответ повторяет вспомогательный глагол вопроса: «Yes, she does»."
+  },
+  {
+    "id": "q124",
+    "topic": "To be & Вопросы",
+    "page": 20,
+    "q": "___ speak Spanish in class?",
+    "options": [
+      "Does your teacher",
+      "Your teacher does",
+      "Do your teacher",
+      "Is your teacher",
+      "Was your teacher"
+    ],
+    "tip": "Вопрос в Present Simple: Do (I/you/we/they) или Does (he/she/it) + подлежащее + V1 -> «Does your teacher»."
+  },
+  {
+    "id": "q125",
+    "topic": "Present Simple / Continuous",
+    "page": 20,
+    "q": "When ___ have lunch? At about 1.00.",
+    "options": [
+      "do you",
+      "you",
+      "are you",
+      "is you",
+      "were you"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do you»."
+  },
+  {
+    "id": "q126",
+    "topic": "Present Simple / Continuous",
+    "page": 20,
+    "q": "The class ___ at 6:00.",
+    "options": [
+      "finishes",
+      "finish",
+      "finishs",
+      "finishing",
+      "have finished"
+    ],
+    "tip": "Расписание — всегда Present Simple; глагол на -sh (finish) в 3-м лице ед. ч. получает -es -> finishes."
+  },
+  {
+    "id": "q127",
+    "topic": "Present Simple / Continuous",
+    "page": 20,
+    "q": "I live in London, but my sister ___ in New York.",
+    "options": [
+      "lives",
+      "she",
+      "live",
+      "living",
+      "not live"
+    ],
+    "tip": "Present Simple для she (my sister): добавляем окончание -s -> lives."
+  },
+  {
+    "id": "q128",
+    "topic": "To be & Вопросы",
+    "page": 21,
+    "q": "This chair ___ comfortable.",
+    "options": [
+      "isn't",
+      "doesn't",
+      "not",
+      "no",
+      "don't"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «isn't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q129",
+    "topic": "Present Simple / Continuous",
+    "page": 21,
+    "q": "He ___ work. He's a student.",
+    "options": [
+      "doesn't",
+      "don't",
+      "do",
+      "does",
+      "isn't"
+    ],
+    "tip": "Отрицание в Present Simple для he перед основным глаголом work -> doesn't."
+  },
+  {
+    "id": "q130",
+    "topic": "To be & Вопросы",
+    "page": 21,
+    "q": "___ do you go to the university?",
+    "options": [
+      "How",
+      "How many",
+      "What",
+      "How much",
+      "Which"
+    ],
+    "tip": "How («Как?») — спрашивает о способе действия или самочувствии."
+  },
+  {
+    "id": "q131",
+    "topic": "Present Simple / Continuous",
+    "page": 21,
+    "q": "___ lessons do you have every day?",
+    "options": [
+      "How many",
+      "Whom",
+      "Who",
+      "Why",
+      "How"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «How many»."
+  },
+  {
+    "id": "q132",
+    "topic": "To be & Вопросы",
+    "page": 21,
+    "q": "___ of books do you like?",
+    "options": [
+      "What kind",
+      "What",
+      "Which",
+      "Why",
+      "Who"
+    ],
+    "tip": "Устойчивый вопрос «Какой вид / какого типа?» -> What kind of..."
+  },
+  {
+    "id": "q133",
+    "topic": "To be & Вопросы",
+    "page": 21,
+    "q": "___'s your favourite football player?",
+    "options": [
+      "Who",
+      "When",
+      "What",
+      "Why",
+      "Which"
+    ],
+    "tip": "Who («Кто?») — спрашивает о человеке."
+  },
+  {
+    "id": "q134",
+    "topic": "To be & Вопросы",
+    "page": 21,
+    "q": "___ do you go shopping? - At the weekend.",
+    "options": [
+      "When",
+      "Whom",
+      "What",
+      "Which",
+      "Whose"
+    ],
+    "tip": "When («Когда?») — спрашивает о времени (например, At the weekend)."
+  },
+  {
+    "id": "q135",
+    "topic": "To be & Вопросы",
+    "page": 22,
+    "q": "___ do you like this shop? - It's a nice place with a friendly personnel!",
+    "options": [
+      "Why",
+      "Where",
+      "Which",
+      "What",
+      "Who"
+    ],
+    "tip": "Why («Почему?») — спрашивает о причине (в ответе часто есть Because)."
+  },
+  {
+    "id": "q136",
+    "topic": "To be & Вопросы",
+    "page": 22,
+    "q": "___ kind of music do you prefer, classical or pop?",
+    "options": [
+      "What",
+      "How",
+      "Why",
+      "When",
+      "Which"
+    ],
+    "tip": "What («Что? / Какой?») — общий вопрос о предмете, языке, профессии или выборе."
+  },
+  {
+    "id": "q137",
+    "topic": "To be & Вопросы",
+    "page": 22,
+    "q": "___ do you go out on Sunday?",
+    "options": [
+      "Where",
+      "How many",
+      "How much",
+      "What",
+      "Which"
+    ],
+    "tip": "Where («Где? / Куда?») — спрашивает о месте."
+  },
+  {
+    "id": "q138",
+    "topic": "To be & Вопросы",
+    "page": 22,
+    "q": "___ to the radio!",
+    "options": [
+      "listen",
+      "hear",
+      "do",
+      "watch",
+      "see"
+    ],
+    "tip": "listen to the radio — «слушай радио» (hear используется без предлога to)."
+  },
+  {
+    "id": "q139",
+    "topic": "Лексика и антонимы",
+    "page": 22,
+    "q": "My grandmother's son is my ___.",
+    "options": [
+      "father",
+      "nephew",
+      "brother",
+      "cousin",
+      "aunt"
+    ],
+    "tip": "Сын бабушки — это отец (father)."
+  },
+  {
+    "id": "q140",
+    "topic": "Лексика и антонимы",
+    "page": 22,
+    "q": "My mother goes to work ___.",
+    "options": [
+      "every day",
+      "usually",
+      "never",
+      "often",
+      "always"
+    ],
+    "tip": "every day (каждый день) ставится в конце предложения; наречия usually/never/often/always ставились бы перед глаголом goes."
+  },
+  {
+    "id": "q141",
+    "topic": "Лексика и антонимы",
+    "page": 23,
+    "q": "My father's brother is my ___.",
+    "options": [
+      "uncle",
+      "cousin",
+      "aunt",
+      "brother",
+      "brother-in-law"
+    ],
+    "tip": "Брат отца — это дядя (uncle)."
+  },
+  {
+    "id": "q142",
+    "topic": "Предлоги и даты",
+    "page": 23,
+    "q": "My sister is ___ work.",
+    "options": [
+      "at",
+      "on",
+      "after",
+      "in",
+      "about"
+    ],
+    "tip": "Устойчивое выражение места: at work (на работе)."
+  },
+  {
+    "id": "q143",
+    "topic": "Лексика и антонимы",
+    "page": 23,
+    "q": "My son and daughter are my ___.",
+    "options": [
+      "children",
+      "childs",
+      "cousins",
+      "pupils",
+      "niece"
+    ],
+    "tip": "Сын и дочь — это дети (children, неправильное мн. ч. от child)."
+  },
+  {
+    "id": "q144",
+    "topic": "Лексика и антонимы",
+    "page": 23,
+    "q": "My grandfather and grandmother are my ___.",
+    "options": [
+      "grandparents",
+      "grandchildren",
+      "grandfathers",
+      "great-grandparents",
+      "grannies"
+    ],
+    "tip": "Дедушка и бабушка — это grandparents."
+  },
+  {
+    "id": "q145",
+    "topic": "To be & Вопросы",
+    "page": 23,
+    "q": "My sister ___ clever.",
+    "options": [
+      "is",
+      "be",
+      "am",
+      "were",
+      "to be"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «is»."
+  },
+  {
+    "id": "q146",
+    "topic": "Лексика и антонимы",
+    "page": 23,
+    "q": "I never ___ breakfast in the morning.",
+    "options": [
+      "have",
+      "take",
+      "do",
+      "has",
+      "does"
+    ],
+    "tip": "Устойчивая связка: have breakfast — «завтракать»."
+  },
+  {
+    "id": "q147",
+    "topic": "Лексика и антонимы",
+    "page": 23,
+    "q": "___ your homework before you go to bed.",
+    "options": [
+      "Do",
+      "Have",
+      "Make",
+      "Done",
+      "Live"
+    ],
+    "tip": "Устойчивая связка: do homework — «делать домашнее задание» (не make!)."
+  },
+  {
+    "id": "q148",
+    "topic": "Лексика и антонимы",
+    "page": 24,
+    "q": "When the class finishes I ___ home.",
+    "options": [
+      "go",
+      "leave",
+      "make",
+      "live",
+      "take"
+    ],
+    "tip": "go home — «иду домой» (после go перед home предлог to не нужен)."
+  },
+  {
+    "id": "q149",
+    "topic": "Лексика и антонимы",
+    "page": 24,
+    "q": "My parents never ___ TV.",
+    "options": [
+      "watch",
+      "start",
+      "do",
+      "hear",
+      "listen"
+    ],
+    "tip": "Устойчивая связка: watch TV — «смотреть телевизор»."
+  },
+  {
+    "id": "q150",
+    "topic": "Лексика и антонимы",
+    "page": 24,
+    "q": "I get up early ___ day.",
+    "options": [
+      "every",
+      "all",
+      "once",
+      "whole",
+      "any"
+    ],
+    "tip": "Устойчивое выражение: every day — «каждый день»."
+  },
+  {
+    "id": "q151",
+    "topic": "Местоимения и падеж",
+    "page": 24,
+    "q": "Who's that boy?",
+    "options": [
+      "Helen's brother",
+      "The brother of Helen's",
+      "Helens brother",
+      "Brother of Helen",
+      "Helen brother"
+    ],
+    "tip": "Притяжательный падеж в ед. числе образуется через 's -> «Helen's brother»."
+  },
+  {
+    "id": "q152",
+    "topic": "Местоимения и падеж",
+    "page": 24,
+    "q": "Is that ___?",
+    "options": [
+      "your parents' car",
+      "your parent car",
+      "the car of your parents's",
+      "car parents",
+      "mother and father car"
+    ],
+    "tip": "Притяжательный падеж для мн. числа на -s (parents) — добавляется только апостроф: your parents' car."
+  },
+  {
+    "id": "q153",
+    "topic": "Местоимения и падеж",
+    "page": 24,
+    "q": "Whose shoes are these?",
+    "options": [
+      "They're Henry's",
+      "They're Henry",
+      "They're from Henry",
+      "Henrys's they are",
+      "They are Henrys"
+    ],
+    "tip": "Притяжательный падеж в ед. числе образуется через 's -> «They're Henry's»."
+  },
+  {
+    "id": "q154",
+    "topic": "Местоимения и падеж",
+    "page": 25,
+    "q": "___ laptop is this? - It's Daniela's.",
+    "options": [
+      "Whose",
+      "Who's",
+      "Who",
+      "Which",
+      "Whose's"
+    ],
+    "tip": "Вопросительное слово «Чей?» -> Whose (не путать с Who's = Who is)."
+  },
+  {
+    "id": "q155",
+    "topic": "Артикли и мн. число",
+    "page": 25,
+    "q": "Many ___ (family) in London live in flats.",
+    "options": [
+      "families",
+      "familys",
+      "familyes",
+      "family'",
+      "familys'"
+    ],
+    "tip": "Множественное число: согласная + y -> y меняется на ies (family -> families)."
+  },
+  {
+    "id": "q156",
+    "topic": "Артикли и мн. число",
+    "page": 25,
+    "q": "There were a lot of ___ (lady) and ___ (gentleman) at the theatre yesterday.",
+    "options": [
+      "ladies / gentlemen",
+      "ladys / gentlemen",
+      "ladies / gentleman",
+      "lady / gentlemens",
+      "ladis / gentlemans"
+    ],
+    "tip": "lady -> ladies (y -> ies); gentleman -> gentlemen (исключение)."
+  },
+  {
+    "id": "q157",
+    "topic": "Артикли и мн. число",
+    "page": 25,
+    "q": "I need some ___ (match) to light the fire.",
+    "options": [
+      "matches",
+      "matchs",
+      "matcheses",
+      "match",
+      "matchs'"
+    ],
+    "tip": "Существительные на -ch, -sh, -s, -x во мн. ч. получают -es: match -> matches."
+  },
+  {
+    "id": "q158",
+    "topic": "Артикли и мн. число",
+    "page": 25,
+    "q": "These ___ (story) are very interesting.",
+    "options": [
+      "stories",
+      "storys",
+      "storyes",
+      "storyeses",
+      "storis"
+    ],
+    "tip": "Согласная + y во мн. ч. меняется на -ies: story -> stories."
+  },
+  {
+    "id": "q159",
+    "topic": "Артикли и мн. число",
+    "page": 25,
+    "q": "The baby got two new ___ (tooth).",
+    "options": [
+      "teeth",
+      "tooths",
+      "tooth",
+      "toothes",
+      "teeths"
+    ],
+    "tip": "Исключение множественного числа: tooth (зуб) -> teeth (зубы)."
+  },
+  {
+    "id": "q160",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "The brown and yellow ___ (leaf) have fallen on the ground.",
+    "options": [
+      "leaves",
+      "leafs",
+      "leafes",
+      "leaf",
+      "leafeses"
+    ],
+    "tip": "Слова на -f/-fe часто меняют окончание на -ves: leaf (лист) -> leaves (листья)."
+  },
+  {
+    "id": "q161",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "\"A baby\" (plural)",
+    "options": [
+      "babies",
+      "babys",
+      "babes",
+      "babis",
+      "babyses"
+    ],
+    "tip": "Согласная + y меняется на -ies: baby -> babies."
+  },
+  {
+    "id": "q162",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "These ___ (box) are made of wood.",
+    "options": [
+      "boxes",
+      "box",
+      "boxen",
+      "boxeses",
+      "boxs"
+    ],
+    "tip": "Существительные на -x во мн. ч. получают -es: box -> boxes."
+  },
+  {
+    "id": "q163",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "There was a great choice of ___ (piano) in the shop.",
+    "options": [
+      "pianos",
+      "pianoes",
+      "pianoses",
+      "piano",
+      "pianos's"
+    ],
+    "tip": "Музыкальные слова на -o (piano, photo, radio) получают просто -s: pianos."
+  },
+  {
+    "id": "q164",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "Would you like ___ orange?",
+    "options": [
+      "an",
+      "-",
+      "a",
+      "them",
+      "those"
+    ],
+    "tip": "orange начинается с гласного звука -> неопределённый артикль an."
+  },
+  {
+    "id": "q165",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "She is ___ Indian but her husband is ___ European.",
+    "options": [
+      "an, a",
+      "-, -,",
+      "a, an",
+      "the, the",
+      "a, the"
+    ],
+    "tip": "Indian начинается с гласного звука [ɪ] -> an Indian; European начинается с согласного звука [j] -> a European."
+  },
+  {
+    "id": "q166",
+    "topic": "Артикли и мн. число",
+    "page": 26,
+    "q": "Take ___ chair and make yourself at ___ home; I'll be back in ___ minute and we'll have ___ chat.",
+    "options": [
+      "a, -, a, a",
+      "the, the, a, the",
+      "a, the, -, -,",
+      "-, -, the, the",
+      "an, -, the, a"
+    ],
+    "tip": "a chair (любой стул), at home (без артикля), in a minute (через минуту), have a chat (поболтать)."
+  },
+  {
+    "id": "q167",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "___ supper is ___ last meal of ___ day.",
+    "options": [
+      "-, the, the",
+      "the, -, -,",
+      "a, a, -,",
+      "the, -, an,",
+      "-, a, -"
+    ],
+    "tip": "Приёмы пищи без артикля (supper); порядковое/уникальное определение — the last meal of the day."
+  },
+  {
+    "id": "q168",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "Everybody knows that ___ Sun rises in ___ East.",
+    "options": [
+      "the/ the",
+      "---/ the",
+      "---/an",
+      "a/ the",
+      "a/an"
+    ],
+    "tip": "Уникальный объект (the Sun) и стороны света (the East) всегда пишутся с артиклем the."
+  },
+  {
+    "id": "q169",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "I like ___ lot of ___ milk in my tea, and ___ few lumps of ___ sugar.",
+    "options": [
+      "a, -, a, -",
+      "-, -, a, a,",
+      "the, -, the, the",
+      "-, the, -, the",
+      "a, a, -, -"
+    ],
+    "tip": "a lot of (много), a few (несколько); перед неисчисляемыми milk и sugar в общем смысле артикль не ставится."
+  },
+  {
+    "id": "q170",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "There are many small islands in ___ Pacific ocean.",
+    "options": [
+      "the",
+      "a",
+      "an",
+      "any",
+      "-"
+    ],
+    "tip": "Названия океанов, морей и рек всегда употребляются с артиклем the (the Pacific ocean)."
+  },
+  {
+    "id": "q171",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "One law is for ___ rich and another is for ___ poor.",
+    "options": [
+      "the, the",
+      "a, the",
+      "a, a",
+      "the, a",
+      "-, -"
+    ],
+    "tip": "the + прилагательное обозначает целую группу людей: the rich (богатые), the poor (бедные)."
+  },
+  {
+    "id": "q172",
+    "topic": "Артикли и мн. число",
+    "page": 27,
+    "q": "Which is longer: ___ Volga or ___ Danube?",
+    "options": [
+      "the, the",
+      "a, a",
+      "a, the",
+      "the, -",
+      "an, an"
+    ],
+    "tip": "Названия рек всегда употребляются с артиклем the (the Volga, the Danube)."
+  },
+  {
+    "id": "q173",
+    "topic": "Артикли и мн. число",
+    "page": 28,
+    "q": "\"This is my ___ book, do you have ___ book?\" \"I have no ___ book.\"",
+    "options": [
+      "- /a/-",
+      "a / the/ -",
+      "- / the / -",
+      "-/-/-",
+      "a /a/-"
+    ],
+    "tip": "После притяжательного my и отрицания no артикль не ставится; при первом упоминании (любая книга) — a book."
+  },
+  {
+    "id": "q174",
+    "topic": "Артикли и мн. число",
+    "page": 28,
+    "q": "My ___ father is ___ engineer.",
+    "options": [
+      "- / an",
+      "a / the",
+      "- / the",
+      "- /-",
+      "a / an"
+    ],
+    "tip": "После my артикль не нужен; перед профессией на гласный звук — an engineer."
+  },
+  {
+    "id": "q175",
+    "topic": "Артикли и мн. число",
+    "page": 28,
+    "q": "This is ___ book. ___ book is very interesting.",
+    "options": [
+      "a / the",
+      "- / the",
+      "- / an",
+      "- /-",
+      "a / an"
+    ],
+    "tip": "При первом упоминании — a book, при повторном (уже известная книга) — the book."
+  },
+  {
+    "id": "q176",
+    "topic": "Артикли и мн. число",
+    "page": 28,
+    "q": "There is ___ apple on ___ plate.",
+    "options": [
+      "an / the",
+      "a / the",
+      "- / an",
+      "- /-",
+      "a/a"
+    ],
+    "tip": "an apple (первое упоминание, гласный звук) on the plate (конкретная тарелка)."
+  },
+  {
+    "id": "q177",
+    "topic": "Предлоги и даты",
+    "page": 28,
+    "q": "He was born on April, 1",
+    "options": [
+      "the first of April",
+      "the third April",
+      "the one of April",
+      "April one",
+      "April, two"
+    ],
+    "tip": "Даты читаются порядковым числительным с артиклем the и предлогом of: the first of April."
+  },
+  {
+    "id": "q178",
+    "topic": "Предлоги и даты",
+    "page": 28,
+    "q": "He arrived in New Orleans January, 18",
+    "options": [
+      "on the eighteenth of January",
+      "on January eighteenth",
+      "on January eighth",
+      "in January eighteenth",
+      "January, eighty"
+    ],
+    "tip": "Перед конкретной датой ставится предлог on + порядковое числительное: on the eighteenth of January."
+  },
+  {
+    "id": "q179",
+    "topic": "Лексика и антонимы",
+    "page": 28,
+    "q": "Mary isn't married. She says she prefers to be ___.",
+    "options": [
+      "single",
+      "couple",
+      "one",
+      "twin",
+      "twice"
+    ],
+    "tip": "single — «не замужем / холост» (антоним к married)."
+  },
+  {
+    "id": "q180",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "Sue and her sister Mary are ___.",
+    "options": [
+      "twins",
+      "pairs",
+      "couples",
+      "friends",
+      "toddlers"
+    ],
+    "tip": "twins — «близнецы» (две сестры-близняшки)."
+  },
+  {
+    "id": "q181",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "What do you like doing in your ___ time?",
+    "options": [
+      "free",
+      "empty",
+      "study",
+      "school",
+      "work"
+    ],
+    "tip": "Устойчивое выражение: free time — «свободное время»."
+  },
+  {
+    "id": "q182",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "___ the light! I can't see anything.",
+    "options": [
+      "turn on",
+      "open",
+      "turn off",
+      "switch off",
+      "catch on"
+    ],
+    "tip": "turn on the light — «включи свет» (так как «я ничего не вижу»)."
+  },
+  {
+    "id": "q183",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "Our house is ___ from the town centre. So, you need to take a bus or a car.",
+    "options": [
+      "far",
+      "not far",
+      "close",
+      "near",
+      "next to"
+    ],
+    "tip": "far from — «далеко от» (раз нужно ехать на автобусе или машине)."
+  },
+  {
+    "id": "q184",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "In Kazakhstan the road ___ are in Kazakh and in Russian.",
+    "options": [
+      "signs",
+      "pedestrians",
+      "licence",
+      "drivers",
+      "centre"
+    ],
+    "tip": "road signs — «дорожные знаки»."
+  },
+  {
+    "id": "q185",
+    "topic": "Лексика и антонимы",
+    "page": 29,
+    "q": "I'm sorry but I don't ___ the question.",
+    "options": [
+      "understand",
+      "know",
+      "realize",
+      "ask",
+      "think"
+    ],
+    "tip": "understand the question — «понимать вопрос»."
+  },
+  {
+    "id": "q186",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "If you are not sure, ___ a question.",
+    "options": [
+      "ask",
+      "make",
+      "do",
+      "realize",
+      "forget"
+    ],
+    "tip": "Устойчивая связка: ask a question — «задать вопрос»."
+  },
+  {
+    "id": "q187",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "I'm sorry, but I don't ___ the answer.",
+    "options": [
+      "know",
+      "realize",
+      "understand",
+      "ask",
+      "think"
+    ],
+    "tip": "know the answer — «знать ответ»."
+  },
+  {
+    "id": "q188",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "Please, ___ to page 71.",
+    "options": [
+      "go",
+      "listen",
+      "speak",
+      "open",
+      "close"
+    ],
+    "tip": "go to page 71 — «перейдите на страницу 71» (open используется без to: open page 71)."
+  },
+  {
+    "id": "q189",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "___ exercises 3 and 4.",
+    "options": [
+      "Do",
+      "Listen",
+      "Turn",
+      "Sit",
+      "Repeat"
+    ],
+    "tip": "Устойчивая связка: do exercises — «выполнять упражнения»."
+  },
+  {
+    "id": "q190",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "Fifteen, twenty, ___",
+    "options": [
+      "twenty five",
+      "five",
+      "ten",
+      "thirty five",
+      "nine"
+    ],
+    "tip": "Ряд с шагом +5: 15 (fifteen), 20 (twenty), 25 (twenty five)."
+  },
+  {
+    "id": "q191",
+    "topic": "Лексика и антонимы",
+    "page": 30,
+    "q": "Monday, Tuesday, Wednesday, ___",
+    "options": [
+      "Thursday",
+      "Sunday",
+      "Tuesday",
+      "Saturday",
+      "Monday"
+    ],
+    "tip": "Дни недели по порядку: понедельник, вторник, среда -> четверг (Thursday)."
+  },
+  {
+    "id": "q192",
+    "topic": "Лексика и антонимы",
+    "page": 31,
+    "q": "Find the odd word",
+    "options": [
+      "Argentina",
+      "Japanese",
+      "Hungarian",
+      "Turkish",
+      "Polish"
+    ],
+    "tip": "Лишнее слово — Argentina (название страны), остальные слова обозначают национальности/языки."
+  },
+  {
+    "id": "q193",
+    "topic": "Лексика и антонимы",
+    "page": 31,
+    "q": "The answer is ___.",
+    "options": [
+      "wrong",
+      "strong",
+      "expensive",
+      "cheap",
+      "weak"
+    ],
+    "tip": "wrong — «неправильный» (единственное прилагательное, подходящее к слову answer)."
+  },
+  {
+    "id": "q194",
+    "topic": "Лексика и антонимы",
+    "page": 31,
+    "q": "She has coins in her ___.",
+    "options": [
+      "purse",
+      "money",
+      "tissue",
+      "stamp",
+      "box"
+    ],
+    "tip": "purse — «кошелёк» (для монет — coins)."
+  },
+  {
+    "id": "q195",
+    "topic": "To be & Вопросы",
+    "page": 31,
+    "q": "Where do you work?",
+    "options": [
+      "In an office",
+      "In the morning",
+      "I like it",
+      "39 years old",
+      "I work as a waiter."
+    ],
+    "tip": "Вопрос Where (Где?) требует ответа с местом: In an office (В офисе)."
+  },
+  {
+    "id": "q196",
+    "topic": "To be & Вопросы",
+    "page": 31,
+    "q": "Why do you play tennis?",
+    "options": [
+      "Because I like it",
+      "In the morning",
+      "With my friend",
+      "I play basketball",
+      "After university"
+    ],
+    "tip": "Вопрос Why (Почему?) требует ответа с Because: Because I like it."
+  },
+  {
+    "id": "q197",
+    "topic": "Лексика и антонимы",
+    "page": 31,
+    "q": "I work in a theatre. I'm ___.",
+    "options": [
+      "an actor",
+      "a teacher",
+      "a flight attendant",
+      "model",
+      "musician"
+    ],
+    "tip": "an actor (актёр) — профессия в театре (theatre), и единственная с нужным артиклем."
+  },
+  {
+    "id": "q198",
+    "topic": "Лексика и антонимы",
+    "page": 31,
+    "q": "Please, ___ me coffee!",
+    "options": [
+      "make",
+      "drink",
+      "do",
+      "have",
+      "call"
+    ],
+    "tip": "make coffee — «сделай/приготовь мне кофе» (повелительное наклонение)."
+  },
+  {
+    "id": "q199",
+    "topic": "Предлоги и даты",
+    "page": 32,
+    "q": "I often go shopping ___ the weekend.",
+    "options": [
+      "at",
+      "in",
+      "on",
+      "to",
+      "this"
+    ],
+    "tip": "Устойчивое выражение в этой базе: at the weekend (на выходных)."
+  },
+  {
+    "id": "q200",
+    "topic": "Предлоги и даты",
+    "page": 32,
+    "q": "Saule goes ___ the university by bus.",
+    "options": [
+      "to",
+      "in",
+      "on",
+      "at",
+      "this"
+    ],
+    "tip": "Направление движения (куда?) с глаголом go -> предлог to (goes to the university)."
+  },
+  {
+    "id": "q201",
+    "topic": "Предлоги и даты",
+    "page": 32,
+    "q": "Do you often work ___?",
+    "options": [
+      "at home",
+      "in home",
+      "to office",
+      "in the home",
+      "for office"
+    ],
+    "tip": "Устойчивое выражение места: at home (дома), без артикля и без in."
+  },
+  {
+    "id": "q202",
+    "topic": "Лексика и антонимы",
+    "page": 32,
+    "q": "I ___ a shower every evening.",
+    "options": [
+      "have",
+      "get",
+      "go",
+      "do",
+      "make"
+    ],
+    "tip": "Устойчивая связка: have a shower — «принимать душ»."
+  },
+  {
+    "id": "q203",
+    "topic": "Лексика и антонимы",
+    "page": 32,
+    "q": "I ___ drink tea because I don't like it.",
+    "options": [
+      "never",
+      "always",
+      "sometimes",
+      "often",
+      "every day"
+    ],
+    "tip": "never (никогда): «Я никогда не пью чай, потому что не люблю его»."
+  },
+  {
+    "id": "q204",
+    "topic": "Лексика и антонимы",
+    "page": 32,
+    "q": "When it's ___ you can't see the sun.",
+    "options": [
+      "cloudy",
+      "spring",
+      "hot",
+      "warm",
+      "summer"
+    ],
+    "tip": "cloudy (облачно/пасмурно) — когда не видно солнца."
+  },
+  {
+    "id": "q205",
+    "topic": "Местоимения и падеж",
+    "page": 33,
+    "q": "___ name is Erzhan. He's Kazakh.",
+    "options": [
+      "His",
+      "Her",
+      "My",
+      "Your",
+      "Yours"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q206",
+    "topic": "To be & Вопросы",
+    "page": 33,
+    "q": "What do you do?",
+    "options": [
+      "I'm a teacher",
+      "Going to the dentist. I've got an appointment",
+      "No, I don't",
+      "I'm learning a lot",
+      "Yes, I walk"
+    ],
+    "tip": "Вопрос «What do you do?» всегда спрашивает о профессии -> «I'm a teacher»."
+  },
+  {
+    "id": "q207",
+    "topic": "To be & Вопросы",
+    "page": 33,
+    "q": "- In Kokshetau.",
+    "options": [
+      "Where do your parents live?",
+      "Do your parents live?",
+      "Are your parents live?",
+      "Where are your parents live?",
+      "Is your parents live?"
+    ],
+    "tip": "Ответ обозначает место (В Кокшетау) -> вопрос с Where в Present Simple: Where do your parents live?"
+  },
+  {
+    "id": "q208",
+    "topic": "To be & Вопросы",
+    "page": 33,
+    "q": "- He's playing tennis.",
+    "options": [
+      "What is he doing?",
+      "What are you doing",
+      "What does he do?",
+      "Does he play tennis?",
+      "Where does he?"
+    ],
+    "tip": "Ответ в Present Continuous (он сейчас играет в теннис) -> вопрос: What is he doing?"
+  },
+  {
+    "id": "q209",
+    "topic": "To be & Вопросы",
+    "page": 33,
+    "q": "- No, he doesn't.",
+    "options": [
+      "Does he have a car?",
+      "What does he have?",
+      "Is he have a car?",
+      "Do you have a car?",
+      "Is he having a car?"
+    ],
+    "tip": "Краткий ответ с doesn't соответствует общему вопросу в Present Simple с he: Does he have a car?"
+  },
+  {
+    "id": "q210",
+    "topic": "To be & Вопросы",
+    "page": 33,
+    "q": "How do you get to work?",
+    "options": [
+      "I walk",
+      "He's playing tennis",
+      "I'm a teacher",
+      "In South Africa",
+      "No, I don't"
+    ],
+    "tip": "Вопрос о способе добраться до работы («Как ты добираешься?») -> «I walk» («Я иду пешком»)."
+  },
+  {
+    "id": "q211",
+    "topic": "Present Simple / Continuous",
+    "page": 33,
+    "q": "___ my sister, Saule?",
+    "options": [
+      "Do you know",
+      "Are you knowing",
+      "Does you know",
+      "Are you going to know",
+      "Were you know"
+    ],
+    "tip": "Глагол know — глагол состояния (без -ing), поэтому вопрос строится в Present Simple: Do you know...?"
+  },
+  {
+    "id": "q212",
+    "topic": "Present Simple / Continuous",
+    "page": 34,
+    "q": "She ___ out.",
+    "options": [
+      "sometimes goes",
+      "is sometimes going",
+      "does sometimes goes",
+      "had sometimes gone",
+      "sometimes going"
+    ],
+    "tip": "Наречие частоты (sometimes) ставится перед основным глаголом; для she в Present Simple -> goes (sometimes goes)."
+  },
+  {
+    "id": "q213",
+    "topic": "Present Simple / Continuous",
+    "page": 34,
+    "q": "Look at James! Who ___ to?",
+    "options": [
+      "is he talking",
+      "does he talk",
+      "did he talk",
+      "have he talked",
+      "are he talked"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is he talking»."
+  },
+  {
+    "id": "q214",
+    "topic": "Present Simple / Continuous",
+    "page": 34,
+    "q": "Sam ___ jeans.",
+    "options": [
+      "doesn't usually wear",
+      "don't usually wear",
+      "isn't usually wearing",
+      "isn't usually going to wear",
+      "hasn't usually worn"
+    ],
+    "tip": "В отрицании Present Simple наречие usually ставится между doesn't и глаголом: doesn't usually wear."
+  },
+  {
+    "id": "q215",
+    "topic": "Местоимения и падеж",
+    "page": 34,
+    "q": "Zhomart writes letters to ___ mother every week.",
+    "options": [
+      "his",
+      "you",
+      "he's",
+      "them",
+      "her"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q216",
+    "topic": "Present Simple / Continuous",
+    "page": 34,
+    "q": "A: ___ chess every evening? B: No, she ___. She usually ___ at the library.",
+    "options": [
+      "Does Mergen play; doesn't; studies",
+      "Do Mergen play; don't; studies",
+      "Is Mergen playing; isn't; is studying.",
+      "Mergen do play; don't; study",
+      "Is Mergen play; isn't; is"
+    ],
+    "tip": "Отрицание в Present Simple: don't (I/you/we/they) или doesn't (he/she/it) + V1 -> «Does Mergen play; doesn't; studies»."
+  },
+  {
+    "id": "q217",
+    "topic": "Present Simple / Continuous",
+    "page": 34,
+    "q": "It's 7:30, and the Wilsons ___ in their kitchen. Mrs. Wilson ___ at the breakfast table. She ___ a newspaper. She ___ newspapers every morning.",
+    "options": [
+      "are; is sitting; is reading; reads",
+      "is; is sitting; reads; is reading",
+      "are; sat; read; read",
+      "were; was sitting, was reading; read",
+      "have been; are eating; is reading; read"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are; is sitting; is reading; reads»."
+  },
+  {
+    "id": "q218",
+    "topic": "Present Simple / Continuous",
+    "page": 35,
+    "q": "A: ___ a test in class right now? B: No, they ___. They ___ exercises.",
+    "options": [
+      "Are the students taking; aren't; are doing",
+      "The students are taking; are; are doing",
+      "Do the students take; don't; do",
+      "The students taken; hadn't; had done",
+      "Is the students taking; isn't; are doing"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «Are the students taking; aren't; are doing»."
+  },
+  {
+    "id": "q219",
+    "topic": "Present Simple / Continuous",
+    "page": 35,
+    "q": "A: ___ a lot of e-mails? B: Yes, they ___. I ___ lots of e-mails all the time.",
+    "options": [
+      "Do your friends write; do; get",
+      "Did your friends wrote; did; got",
+      "Are your friends writing; aren't; am getting",
+      "Have your friends written; have; have got",
+      "Is you friends write; are; get"
+    ],
+    "tip": "Маркер «all the time» -> Present Simple во всех частях: Do your friends write; do; get."
+  },
+  {
+    "id": "q220",
+    "topic": "Present Simple / Continuous",
+    "page": 35,
+    "q": "___ books every day?",
+    "options": [
+      "Do you read",
+      "You read",
+      "Are you read",
+      "Were you reading",
+      "Have you read"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «Do you read»."
+  },
+  {
+    "id": "q221",
+    "topic": "Present Simple / Continuous",
+    "page": 35,
+    "q": "A: ___ a lot in eastern Kazakhstan? B: No. The weather ___ usually warm and sunny.",
+    "options": [
+      "Does it rain; is",
+      "Is it raining; is",
+      "Did it rain; was",
+      "Do it rain; are",
+      "Has it rained; is"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «Does it rain; is»."
+  },
+  {
+    "id": "q222",
+    "topic": "Present Simple / Continuous",
+    "page": 35,
+    "q": "A: What ___ about right now? B: I ___ about my parents.",
+    "options": [
+      "are you thinking; am thinking",
+      "you are thinking; thought",
+      "do you think; think",
+      "have you thought; thought",
+      "do you think; thought"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are you thinking; am thinking»."
+  },
+  {
+    "id": "q223",
+    "topic": "Местоимения и падеж",
+    "page": 35,
+    "q": "It isn't a good book. I don't like ___.",
+    "options": [
+      "it",
+      "them",
+      "their",
+      "you",
+      "him"
+    ],
+    "tip": "Объектное местоимение для неодушевлённого предмета в ед. числе («его / её»)."
+  },
+  {
+    "id": "q224",
+    "topic": "Местоимения и падеж",
+    "page": 36,
+    "q": "That isn't ___ car. They don't have a car.",
+    "options": [
+      "their",
+      "him",
+      "our",
+      "us",
+      "you"
+    ],
+    "tip": "Притяжательное местоимение от they («их»)."
+  },
+  {
+    "id": "q225",
+    "topic": "Местоимения и падеж",
+    "page": 36,
+    "q": "It isn't ___ bag. Hers is blue.",
+    "options": [
+      "her",
+      "him",
+      "his",
+      "our",
+      "them"
+    ],
+    "tip": "Перед существительным нужно притяжательное местоимение от she -> her («её»)."
+  },
+  {
+    "id": "q226",
+    "topic": "Местоимения и падеж",
+    "page": 36,
+    "q": "We don't speak French. They don't understand ___.",
+    "options": [
+      "us",
+      "your",
+      "my",
+      "me",
+      "his"
+    ],
+    "tip": "Объектное местоимение от we («нас / нам») после глагола или предлога."
+  },
+  {
+    "id": "q227",
+    "topic": "Местоимения и падеж",
+    "page": 36,
+    "q": "That's ___ phone! Give it to me.",
+    "options": [
+      "my",
+      "him",
+      "your",
+      "our",
+      "their"
+    ],
+    "tip": "Притяжательное местоимение от I («мой / моя / моё»)."
+  },
+  {
+    "id": "q228",
+    "topic": "Местоимения и падеж",
+    "page": 36,
+    "q": "Are they Greek? Can you ask ___?",
+    "options": [
+      "them",
+      "their",
+      "her",
+      "your",
+      "me"
+    ],
+    "tip": "Объектное местоимение от they («их / им») после глагола или предлога."
+  },
+  {
+    "id": "q229",
+    "topic": "Present Simple / Continuous",
+    "page": 36,
+    "q": "I ___ working at the moment.",
+    "options": [
+      "am not",
+      "is",
+      "are not",
+      "doesn't",
+      "didn't"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «am not»."
+  },
+  {
+    "id": "q230",
+    "topic": "To be & Вопросы",
+    "page": 37,
+    "q": "Sarah ___ at school today.",
+    "options": [
+      "isn't",
+      "doesn't is",
+      "don't",
+      "didn't",
+      "aren't"
+    ],
+    "tip": "Отрицание с глаголом to be строится без do/does: «isn't» (согласование по лицу и числу)."
+  },
+  {
+    "id": "q231",
+    "topic": "To be & Вопросы",
+    "page": 37,
+    "q": "Find the right sentence",
+    "options": [
+      "Marat is not here",
+      "I not hungry",
+      "She at school",
+      "Where you from?",
+      "Salima in your group?"
+    ],
+    "tip": "В английском предложении обязателен глагол (to be): Marat is not here (в остальных вариантах пропущен глагол)."
+  },
+  {
+    "id": "q232",
+    "topic": "To be & Вопросы",
+    "page": 37,
+    "q": "Those ___ expensive.",
+    "options": [
+      "books are",
+      "book is",
+      "books is",
+      "book",
+      "books"
+    ],
+    "tip": "Those (те) требует существительного и глагола во множественном числе -> books are."
+  },
+  {
+    "id": "q233",
+    "topic": "To be & Вопросы",
+    "page": 37,
+    "q": "This cup ___.",
+    "options": [
+      "is dirty",
+      "dirty is",
+      "dirty",
+      "are dirty",
+      "dirty isn't"
+    ],
+    "tip": "В утвердительном предложении глагол to be стоит перед прилагательным: This cup is dirty."
+  },
+  {
+    "id": "q234",
+    "topic": "To be & Вопросы",
+    "page": 37,
+    "q": "A: ___ is your flat? B: It's in Abai Street.",
+    "options": [
+      "Where",
+      "What",
+      "Who",
+      "Which",
+      "Whose"
+    ],
+    "tip": "Where («Где? / Куда?») — спрашивает о месте."
+  },
+  {
+    "id": "q235",
+    "topic": "Местоимения и падеж",
+    "page": 37,
+    "q": "Give this to Ann. It is ___ dictionary.",
+    "options": [
+      "her",
+      "his",
+      "him",
+      "us",
+      "its"
+    ],
+    "tip": "Перед существительным нужно притяжательное местоимение от she -> her («её»)."
+  },
+  {
+    "id": "q236",
+    "topic": "To be & Вопросы",
+    "page": 38,
+    "q": "A: ___ these? B: My history books. I'm having a history course this semester.",
+    "options": [
+      "What are",
+      "What is",
+      "Who are",
+      "Who is",
+      "How is"
+    ],
+    "tip": "What are these? («Что это?») — вопрос о предметах во множественном числе (books)."
+  },
+  {
+    "id": "q237",
+    "topic": "To be & Вопросы",
+    "page": 38,
+    "q": "___ Abylaikhan in your class?",
+    "options": [
+      "Is",
+      "Are",
+      "Do",
+      "Does",
+      "Did"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «Is»."
+  },
+  {
+    "id": "q238",
+    "topic": "To be & Вопросы",
+    "page": 38,
+    "q": "___ books are really expensive.",
+    "options": [
+      "Those",
+      "They",
+      "This",
+      "It",
+      "Us"
+    ],
+    "tip": "Перед существительным во мн. числе (books) ставится указательное местоимение Those (те книги)."
+  },
+  {
+    "id": "q239",
+    "topic": "To be & Вопросы",
+    "page": 38,
+    "q": "A: ___ they? B: My brother and sister.",
+    "options": [
+      "Who are",
+      "Who is",
+      "What are",
+      "Which is",
+      "Are who"
+    ],
+    "tip": "Who are they? («Кто они?») — вопрос о людях во множественном числе."
+  },
+  {
+    "id": "q240",
+    "topic": "Present Simple / Continuous",
+    "page": 38,
+    "q": "Omar ___ his car every day.",
+    "options": [
+      "washes",
+      "washs",
+      "wash",
+      "washing",
+      "is washing"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «washes»."
+  },
+  {
+    "id": "q241",
+    "topic": "Present Simple / Continuous",
+    "page": 38,
+    "q": "Serik ___ a job.",
+    "options": [
+      "doesn't have",
+      "haven't",
+      "don't have",
+      "isn't have",
+      "are having"
+    ],
+    "tip": "Отрицание в Present Simple для he (Serik) с глаголом have -> doesn't have."
+  },
+  {
+    "id": "q242",
+    "topic": "To be & Вопросы",
+    "page": 38,
+    "q": "___ is your sister?",
+    "options": [
+      "How",
+      "How many",
+      "How much",
+      "When",
+      "Why"
+    ],
+    "tip": "How («Как?») — спрашивает о способе действия или самочувствии."
+  },
+  {
+    "id": "q243",
+    "topic": "To be & Вопросы",
+    "page": 39,
+    "q": "___ brothers and sisters do you have?",
+    "options": [
+      "How many",
+      "Which",
+      "Who",
+      "Why",
+      "How"
+    ],
+    "tip": "How many («Сколько?») — используется с исчисляемыми существительными во множественном числе."
+  },
+  {
+    "id": "q244",
+    "topic": "To be & Вопросы",
+    "page": 39,
+    "q": "___ of music do you like?",
+    "options": [
+      "What kind",
+      "What",
+      "Which",
+      "Why",
+      "Who"
+    ],
+    "tip": "Устойчивый вопрос «Какой вид / какого типа?» -> What kind of..."
+  },
+  {
+    "id": "q245",
+    "topic": "To be & Вопросы",
+    "page": 39,
+    "q": "___'s your favourite footballer?",
+    "options": [
+      "Who",
+      "When",
+      "What",
+      "Why",
+      "Which"
+    ],
+    "tip": "Who («Кто?») — спрашивает о человеке."
+  },
+  {
+    "id": "q246",
+    "topic": "Present Simple / Continuous",
+    "page": 39,
+    "q": "___ do you have lunch? - In my office.",
+    "options": [
+      "Where",
+      "When",
+      "What",
+      "Which",
+      "Why"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «Where»."
+  },
+  {
+    "id": "q247",
+    "topic": "To be & Вопросы",
+    "page": 39,
+    "q": "___ do you like this restaurant? - Because it's very cheap!",
+    "options": [
+      "Why",
+      "Where",
+      "Which",
+      "What",
+      "Who"
+    ],
+    "tip": "Why («Почему?») — спрашивает о причине (в ответе часто есть Because)."
+  },
+  {
+    "id": "q248",
+    "topic": "To be & Вопросы",
+    "page": 39,
+    "q": "___ music do you prefer, classical or pop?",
+    "options": [
+      "What",
+      "How",
+      "Whose",
+      "When",
+      "That"
+    ],
+    "tip": "What («Что? / Какой?») — общий вопрос о предмете, языке, профессии или выборе."
+  },
+  {
+    "id": "q249",
+    "topic": "To be & Вопросы",
+    "page": 40,
+    "q": "___ languages do you speak?",
+    "options": [
+      "What",
+      "How",
+      "Why",
+      "When",
+      "Which"
+    ],
+    "tip": "What («Что? / Какой?») — общий вопрос о предмете, языке, профессии или выборе."
+  },
+  {
+    "id": "q250",
+    "topic": "To be & Вопросы",
+    "page": 40,
+    "q": "___ to the radio",
+    "options": [
+      "listen",
+      "hear",
+      "do",
+      "watch",
+      "see"
+    ],
+    "tip": "listen to the radio — «слушать радио» (глагол listen всегда требует предлога to)."
+  },
+  {
+    "id": "q251",
+    "topic": "To be & Вопросы",
+    "page": 40,
+    "q": "My name ___ Robert.",
+    "options": [
+      "is",
+      "am",
+      "are",
+      "were",
+      "have"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «is»."
+  },
+  {
+    "id": "q252",
+    "topic": "To be & Вопросы",
+    "page": 40,
+    "q": "My sister's son ___ 5.",
+    "options": [
+      "is",
+      "are",
+      "be",
+      "to be",
+      "were"
+    ],
+    "tip": "Глагол-связка to be в настоящем времени: am (I), is (he/she/it/ед.ч.), are (you/we/they/мн.ч.) -> «is»."
+  },
+  {
+    "id": "q253",
+    "topic": "Лексика и антонимы",
+    "page": 40,
+    "q": "My mother's son is my ___.",
+    "options": [
+      "brother",
+      "niece",
+      "uncle",
+      "sister",
+      "cousin"
+    ],
+    "tip": "Сын матери — это брат (brother)."
+  },
+  {
+    "id": "q254",
+    "topic": "Лексика и антонимы",
+    "page": 40,
+    "q": "My mother's father is my ___.",
+    "options": [
+      "grandfather",
+      "cousin",
+      "uncle",
+      "aunt",
+      "grandmother"
+    ],
+    "tip": "Отец матери — это дедушка (grandfather)."
+  },
+  {
+    "id": "q255",
+    "topic": "Лексика и антонимы",
+    "page": 40,
+    "q": "My sister's son is my ___.",
+    "options": [
+      "nephew",
+      "cousin",
+      "niece",
+      "brother",
+      "brother-in-law"
+    ],
+    "tip": "Сын сестры — это племянник (nephew; племянница — niece)."
+  },
+  {
+    "id": "q256",
+    "topic": "Лексика и антонимы",
+    "page": 41,
+    "q": "My mother's sister is my ___.",
+    "options": [
+      "aunt",
+      "uncle",
+      "cousin",
+      "niece",
+      "sister"
+    ],
+    "tip": "Сестра матери — это тётя (aunt)."
+  },
+  {
+    "id": "q257",
+    "topic": "Лексика и антонимы",
+    "page": 41,
+    "q": "Pete and Mike are my ___.",
+    "options": [
+      "friends",
+      "childs",
+      "friend",
+      "pupil",
+      "niece"
+    ],
+    "tip": "Два человека (Pete and Mike) -> множественное число friends."
+  },
+  {
+    "id": "q258",
+    "topic": "Лексика и антонимы",
+    "page": 41,
+    "q": "My grandfather and grandmother are my ___.",
+    "options": [
+      "grandparents",
+      "grandchildren",
+      "grandfathers",
+      "great-gransparents",
+      "grannies"
+    ],
+    "tip": "Дедушка и бабушка — это grandparents."
+  },
+  {
+    "id": "q259",
+    "topic": "Предлоги и даты",
+    "page": 41,
+    "q": "My sister's birthday is ___ the 14th of December.",
+    "options": [
+      "on",
+      "in",
+      "at",
+      "over",
+      "about"
+    ],
+    "tip": "Конкретные даты всегда употребляются с предлогом on."
+  },
+  {
+    "id": "q260",
+    "topic": "Лексика и антонимы",
+    "page": 41,
+    "q": "___ a friend",
+    "options": [
+      "meet",
+      "look",
+      "come",
+      "live",
+      "listen"
+    ],
+    "tip": "meet a friend — «встретить друга»."
+  },
+  {
+    "id": "q261",
+    "topic": "Лексика и антонимы",
+    "page": 41,
+    "q": "___ for the bus",
+    "options": [
+      "wait",
+      "take",
+      "lose",
+      "drive",
+      "go"
+    ],
+    "tip": "wait for the bus — «ждать автобус» (глагол wait требует предлога for)."
+  },
+  {
+    "id": "q262",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ photos",
+    "options": [
+      "take",
+      "cook",
+      "do",
+      "read",
+      "write"
+    ],
+    "tip": "Устойчивая связка: take photos — «фотографировать»."
+  },
+  {
+    "id": "q263",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ a film",
+    "options": [
+      "watch",
+      "read",
+      "sing",
+      "do",
+      "eat"
+    ],
+    "tip": "Устойчивая связка: watch a film — «смотреть фильм»."
+  },
+  {
+    "id": "q264",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ chess",
+    "options": [
+      "play",
+      "make",
+      "do",
+      "read",
+      "write"
+    ],
+    "tip": "Устойчивая связка: play chess — «играть в шахматы»."
+  },
+  {
+    "id": "q265",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ somebody flowers",
+    "options": [
+      "give",
+      "do",
+      "read",
+      "sing",
+      "fly"
+    ],
+    "tip": "give somebody flowers — «дарить кому-то цветы»."
+  },
+  {
+    "id": "q266",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ your dad",
+    "options": [
+      "call",
+      "talk",
+      "go",
+      "speak",
+      "read"
+    ],
+    "tip": "call your dad — «позвонить папе» (talk/speak требовали бы предлога to)."
+  },
+  {
+    "id": "q267",
+    "topic": "Лексика и антонимы",
+    "page": 42,
+    "q": "___ a noise",
+    "options": [
+      "hear",
+      "have",
+      "buy",
+      "listen",
+      "see"
+    ],
+    "tip": "hear a noise — «услышать шум» (без предлога to)."
+  },
+  {
+    "id": "q268",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "___ a picture",
+    "options": [
+      "paint",
+      "go",
+      "play",
+      "wait",
+      "drive"
+    ],
+    "tip": "paint a picture — «нарисовать картину красками»."
+  },
+  {
+    "id": "q269",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "___ your keys",
+    "options": [
+      "look for",
+      "talk",
+      "meet",
+      "wait",
+      "begin"
+    ],
+    "tip": "look for your keys — «искать свои ключи»."
+  },
+  {
+    "id": "q270",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "___ a ticket",
+    "options": [
+      "buy",
+      "paint",
+      "run",
+      "go",
+      "make"
+    ],
+    "tip": "buy a ticket — «купить билет»."
+  },
+  {
+    "id": "q271",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "Complete the phrase: A mobile ___",
+    "options": [
+      "phone",
+      "picture",
+      "chair",
+      "box",
+      "boxes"
+    ],
+    "tip": "Устойчивое словосочетание: a mobile phone — «мобильный телефон»."
+  },
+  {
+    "id": "q272",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "an identity ___",
+    "options": [
+      "card",
+      "email",
+      "address",
+      "credit",
+      "purse"
+    ],
+    "tip": "Устойчивое словосочетание: an identity card — «удостоверение личности»."
+  },
+  {
+    "id": "q273",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "a ___ card",
+    "options": [
+      "credit",
+      "number",
+      "purse",
+      "wallet",
+      "bag"
+    ],
+    "tip": "Устойчивое словосочетание: a credit card — «кредитная карта»."
+  },
+  {
+    "id": "q274",
+    "topic": "Лексика и антонимы",
+    "page": 43,
+    "q": "___ a computer",
+    "options": [
+      "use",
+      "do",
+      "wait",
+      "speak",
+      "ask"
+    ],
+    "tip": "use a computer — «пользоваться компьютером»."
+  },
+  {
+    "id": "q275",
+    "topic": "Present Simple / Continuous",
+    "page": 44,
+    "q": "___ always go abroad during their summer holidays.",
+    "options": [
+      "they",
+      "he",
+      "she",
+      "us",
+      "her"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «they»."
+  },
+  {
+    "id": "q276",
+    "topic": "Местоимения и падеж",
+    "page": 44,
+    "q": "Give ___ the book, please.",
+    "options": [
+      "me",
+      "I",
+      "their",
+      "she",
+      "we"
+    ],
+    "tip": "Объектное местоимение от I («меня / мне») после глагола или предлога."
+  },
+  {
+    "id": "q277",
+    "topic": "To be & Вопросы",
+    "page": 44,
+    "q": "___ pupils are there in your class?",
+    "options": [
+      "How many",
+      "How much",
+      "How old",
+      "What",
+      "Which"
+    ],
+    "tip": "How many («Сколько?») — используется с исчисляемыми существительными во множественном числе."
+  },
+  {
+    "id": "q278",
+    "topic": "To be & Вопросы",
+    "page": 44,
+    "q": "___ is that man? - He is a doctor.",
+    "options": [
+      "What",
+      "Who",
+      "Which",
+      "How",
+      "When"
+    ],
+    "tip": "What («Что? / Какой?») — общий вопрос о предмете, языке, профессии или выборе."
+  },
+  {
+    "id": "q279",
+    "topic": "Be going to & There is/was",
+    "page": 44,
+    "q": "There ___ three windows in the room.",
+    "options": [
+      "Are",
+      "Is",
+      "Am",
+      "Be",
+      "Was"
+    ],
+    "tip": "Настоящее время + множественное число -> «Are»."
+  },
+  {
+    "id": "q280",
+    "topic": "Present Simple / Continuous",
+    "page": 44,
+    "q": "___ often meet here.",
+    "options": [
+      "We",
+      "He",
+      "She",
+      "Our",
+      "Them"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «We»."
+  },
+  {
+    "id": "q281",
+    "topic": "Местоимения и падеж",
+    "page": 45,
+    "q": "We have very many relatives in ___ native town.",
+    "options": [
+      "our",
+      "mine",
+      "ours",
+      "theirs",
+      "them"
+    ],
+    "tip": "Притяжательное местоимение от we («наш / наша / наше»)."
+  },
+  {
+    "id": "q282",
+    "topic": "Местоимения и падеж",
+    "page": 45,
+    "q": "They can do it ___.",
+    "options": [
+      "themselves",
+      "theirs",
+      "theirself",
+      "myself",
+      "ourself"
+    ],
+    "tip": "Возвратное местоимение от they («сами»): do it themselves."
+  },
+  {
+    "id": "q283",
+    "topic": "Предлоги и даты",
+    "page": 45,
+    "q": "His birthday is on ___ of October.",
+    "options": [
+      "the fourth",
+      "the fours",
+      "fourth",
+      "four",
+      "the four"
+    ],
+    "tip": "Порядковое числительное для даты требует артикля the: the fourth of October."
+  },
+  {
+    "id": "q284",
+    "topic": "To be & Вопросы",
+    "page": 45,
+    "q": "Are you a student? - Yes, ___.",
+    "options": [
+      "I'm",
+      "I do",
+      "I have",
+      "I'm not",
+      "he is"
+    ],
+    "tip": "Вопрос с глаголом to be (am/is/are выносится перед подлежащим) -> «I'm»."
+  },
+  {
+    "id": "q285",
+    "topic": "To be & Вопросы",
+    "page": 45,
+    "q": "Does he spend his holidays by the sea?",
+    "options": [
+      "Yes, he does",
+      "Yes, I do",
+      "No, I am not",
+      "No, he does",
+      "Yes, I am"
+    ],
+    "tip": "Краткий утвердительный ответ повторяет вспомогательный глагол вопроса: «Yes, he does»."
+  },
+  {
+    "id": "q286",
+    "topic": "To be & Вопросы",
+    "page": 45,
+    "q": "They say money ___ the soul of business.",
+    "options": [
+      "is",
+      "are",
+      "were",
+      "to be",
+      "have"
+    ],
+    "tip": "Money (деньги) в английском — неисчисляемое существительное в единственном числе -> is."
+  },
+  {
+    "id": "q287",
+    "topic": "Лексика и антонимы",
+    "page": 45,
+    "q": "His clothes ___ usually very cheap, but he is actually well-off.",
+    "options": [
+      "are",
+      "is",
+      "was",
+      "am",
+      "to be"
+    ],
+    "tip": "Clothes (одежда) в английском всегда употребляется во множественном числе -> are."
+  },
+  {
+    "id": "q288",
+    "topic": "Лексика и антонимы",
+    "page": 46,
+    "q": "My sister's husband is my ___.",
+    "options": [
+      "brother-in-law",
+      "son-in-law",
+      "relatives",
+      "father-in-law",
+      "stepbrother"
+    ],
+    "tip": "Муж сестры — brother-in-law (шурин/зять)."
+  },
+  {
+    "id": "q289",
+    "topic": "Лексика и антонимы",
+    "page": 46,
+    "q": "The mother of my husband is my ___.",
+    "options": [
+      "mother-in-law",
+      "mother",
+      "grandmother",
+      "sister",
+      "stepmother"
+    ],
+    "tip": "Мать мужа — mother-in-law (свекровь)."
+  },
+  {
+    "id": "q290",
+    "topic": "Предлоги и даты",
+    "page": 46,
+    "q": "Our large family consists ___ 8 people.",
+    "options": [
+      "of",
+      "at",
+      "on",
+      "with",
+      "by"
+    ],
+    "tip": "Устойчивый глагол consist of — «состоять из». Перевод: «Наша большая семья состоит из 8 человек»."
+  },
+  {
+    "id": "q291",
+    "topic": "Предлоги и даты",
+    "page": 46,
+    "q": "He usually gets up ___ half past seven.",
+    "options": [
+      "at",
+      "in",
+      "on",
+      "a",
+      "into"
+    ],
+    "tip": "Точное время (half past seven — 7:30) всегда с предлогом at."
+  },
+  {
+    "id": "q292",
+    "topic": "Местоимения и падеж",
+    "page": 46,
+    "q": "He tries to do ___ morning exercises every morning.",
+    "options": [
+      "his",
+      "her",
+      "hers",
+      "our",
+      "my"
+    ],
+    "tip": "Притяжательное местоимение для мужского рода («его»)."
+  },
+  {
+    "id": "q293",
+    "topic": "Предлоги и даты",
+    "page": 46,
+    "q": "At the week-end we like to go ___ a walk with our friends.",
+    "options": [
+      "for",
+      "to",
+      "at",
+      "on",
+      "with"
+    ],
+    "tip": "Устойчивое выражение: go for a walk — «ходить на прогулку»."
+  },
+  {
+    "id": "q294",
+    "topic": "Предлоги и даты",
+    "page": 47,
+    "q": "___ the weekend I get up later than usual.",
+    "options": [
+      "At",
+      "in",
+      "Of",
+      "The",
+      "By"
+    ],
+    "tip": "Устойчивое выражение в этой базе: At the weekend (на выходных)."
+  },
+  {
+    "id": "q295",
+    "topic": "Лексика и антонимы",
+    "page": 47,
+    "q": "After classes I go ___ and have dinner there.",
+    "options": [
+      "home",
+      "at home",
+      "to home",
+      "the house",
+      "in the home"
+    ],
+    "tip": "go home — «иду домой» (предлог to перед home не ставится)."
+  },
+  {
+    "id": "q296",
+    "topic": "Предлоги и даты",
+    "page": 47,
+    "q": "You can see a lovely carpet ___ the middle ___ the room.",
+    "options": [
+      "in / of",
+      "on / in",
+      "of / at",
+      "at / in",
+      "of / of"
+    ],
+    "tip": "Устойчивое выражение: in the middle of — «посередине (комнаты)»."
+  },
+  {
+    "id": "q297",
+    "topic": "Предлоги и даты",
+    "page": 47,
+    "q": "We are looking ___ a flat with all modern conveniences.",
+    "options": [
+      "for",
+      "at",
+      "in",
+      "after",
+      "out"
+    ],
+    "tip": "Фразовый глагол look for — «искать» (look at — смотреть на, look after — присматривать)."
+  },
+  {
+    "id": "q298",
+    "topic": "Предлоги и даты",
+    "page": 47,
+    "q": "My flat is ___ the third floor.",
+    "options": [
+      "on",
+      "for",
+      "after",
+      "to",
+      "of"
+    ],
+    "tip": "С этажами всегда используется предлог on: on the third floor (на третьем этаже)."
+  },
+  {
+    "id": "q299",
+    "topic": "Be going to & There is/was",
+    "page": 47,
+    "q": "___ there white curtains on the windows?",
+    "options": [
+      "Are",
+      "Is",
+      "Have",
+      "Has",
+      "Was"
+    ],
+    "tip": "Настоящее время + множественное число -> «Are»."
+  },
+  {
+    "id": "q300",
+    "topic": "Be going to & There is/was",
+    "page": 48,
+    "q": "___ there a wardrobe in your room?",
+    "options": [
+      "Is",
+      "Are",
+      "Have",
+      "Has",
+      "Were"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «Is»."
+  },
+  {
+    "id": "q301",
+    "topic": "Предлоги и даты",
+    "page": 48,
+    "q": "There is a garden ___ front of my house.",
+    "options": [
+      "in",
+      "at",
+      "to",
+      "on",
+      "over"
+    ],
+    "tip": "Устойчивый предлог места: in front of — «перед (домом)»."
+  },
+  {
+    "id": "q302",
+    "topic": "Present Simple / Continuous",
+    "page": 48,
+    "q": "My cat ___ (sleep) now.",
+    "options": [
+      "is sleeping",
+      "are sleeping",
+      "sleep",
+      "sleeps'",
+      "sleeping"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is sleeping»."
+  },
+  {
+    "id": "q303",
+    "topic": "Present Simple / Continuous",
+    "page": 48,
+    "q": "The sun ___ (rise) in the east.",
+    "options": [
+      "rises",
+      "rising",
+      "rise",
+      "rises'",
+      "rised"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «rises»."
+  },
+  {
+    "id": "q304",
+    "topic": "Present Simple / Continuous",
+    "page": 48,
+    "q": "They ___ (not/like) spicy food.",
+    "options": [
+      "don't like",
+      "doesn't like",
+      "aren't liking",
+      "do not likes",
+      "not like"
+    ],
+    "tip": "Глагол состояния (not/like) не употребляется в Continuous — используется Present Simple («don't like»)."
+  },
+  {
+    "id": "q305",
+    "topic": "Present Simple / Continuous",
+    "page": 48,
+    "q": "She ___ (go) to work by bus.",
+    "options": [
+      "goes",
+      "is going",
+      "go",
+      "goes'",
+      "gone"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «goes»."
+  },
+  {
+    "id": "q306",
+    "topic": "Present Simple / Continuous",
+    "page": 48,
+    "q": "He ___ (play) the guitar very well.",
+    "options": [
+      "plays",
+      "playing",
+      "play",
+      "plays'",
+      "are playing"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «plays»."
+  },
+  {
+    "id": "q307",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "We ___ (live) in a small apartment.",
+    "options": [
+      "live",
+      "is living",
+      "lives",
+      "living",
+      "am living"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «live»."
+  },
+  {
+    "id": "q308",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "It ___ (rain) a lot in autumn.",
+    "options": [
+      "rains",
+      "raining",
+      "rain",
+      "rains'",
+      "is rained"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «rains»."
+  },
+  {
+    "id": "q309",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "My brother ___ (work) as a doctor.",
+    "options": [
+      "works",
+      "working",
+      "work",
+      "works'",
+      "are working"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «works»."
+  },
+  {
+    "id": "q310",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "The birds ___ (sing) in the morning.",
+    "options": [
+      "sing",
+      "singing",
+      "sings",
+      "sing's",
+      "is singing"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «sing»."
+  },
+  {
+    "id": "q311",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "I ___ (not/understand) this question.",
+    "options": [
+      "don't understand",
+      "am not understanding",
+      "doesn't understand",
+      "do not understands",
+      "understand"
+    ],
+    "tip": "Глагол состояния (not/understand) не употребляется в Continuous — используется Present Simple («don't understand»)."
+  },
+  {
+    "id": "q312",
+    "topic": "Present Simple / Continuous",
+    "page": 49,
+    "q": "He ___ (usually/eat) breakfast at 7 am.",
+    "options": [
+      "usually eats",
+      "is usually eating",
+      "usually eat",
+      "usually eats'",
+      "usually eaten"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «usually eats»."
+  },
+  {
+    "id": "q313",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "She ___ (often/travel) abroad.",
+    "options": [
+      "often travels",
+      "is often travelling",
+      "often travel",
+      "often travels'",
+      "often travelling"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «often travels»."
+  },
+  {
+    "id": "q314",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "We ___ (sometimes/go) to the cinema.",
+    "options": [
+      "sometimes go",
+      "are sometimes going",
+      "sometimes goes",
+      "sometimes go's",
+      "sometimes gone"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «sometimes go»."
+  },
+  {
+    "id": "q315",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "The train ___ (always/arrive) late.",
+    "options": [
+      "always arrives",
+      "is always arriving",
+      "always arrive",
+      "always arrives'",
+      "always arriving"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «always arrives»."
+  },
+  {
+    "id": "q316",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "Do you ___ (like) chocolate?",
+    "options": [
+      "like",
+      "likes",
+      "is liking",
+      "like'",
+      "liked"
+    ],
+    "tip": "Глагол состояния (like) не употребляется в Continuous — используется Present Simple («like»)."
+  },
+  {
+    "id": "q317",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "Does she ___ (speak) English fluently?",
+    "options": [
+      "speak",
+      "speaks",
+      "is speaking",
+      "speak's",
+      "spoke"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «speak»."
+  },
+  {
+    "id": "q318",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "What time ___ (the/film/start)?",
+    "options": [
+      "does the film start",
+      "is the film starting",
+      "do the film start",
+      "does the film starts",
+      "the film start"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «does the film start»."
+  },
+  {
+    "id": "q319",
+    "topic": "Present Simple / Continuous",
+    "page": 50,
+    "q": "Where ___ (they/live)?",
+    "options": [
+      "do they live",
+      "are they living",
+      "does they live",
+      "do they lives",
+      "they live"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do they live»."
+  },
+  {
+    "id": "q320",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "How often ___ (you/do exercises)?",
+    "options": [
+      "do you do exercises",
+      "are you exercising",
+      "does you exercise",
+      "do you exercises",
+      "did you exercise"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «do you do exercises»."
+  },
+  {
+    "id": "q321",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "Why ___ (he/cry)?",
+    "options": [
+      "does he cry",
+      "is he cry",
+      "do he cry",
+      "does he crys",
+      "he cry"
+    ],
+    "tip": "Вопрос о регулярном действии/факте в Present Simple: do/does + подлежащее + V1 -> «does he cry»."
+  },
+  {
+    "id": "q322",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "My friend ___ (collect) stamps.",
+    "options": [
+      "collects",
+      "are collecting",
+      "collect",
+      "collects'",
+      "collecting"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «collects»."
+  },
+  {
+    "id": "q323",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "The baby ___ (sleep) now.",
+    "options": [
+      "is sleeping",
+      "sleeping",
+      "sleep",
+      "sleeps'",
+      "sleeping"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is sleeping»."
+  },
+  {
+    "id": "q324",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "We ___ (not/go) to school on Sundays.",
+    "options": [
+      "don't go",
+      "aren't going",
+      "doesn't go",
+      "do not goes",
+      "go"
+    ],
+    "tip": "Отрицание в Present Simple: don't (I/you/we/they) или doesn't (he/she/it) + V1 -> «don't go»."
+  },
+  {
+    "id": "q325",
+    "topic": "Present Simple / Continuous",
+    "page": 51,
+    "q": "He ___ (usually/get up) early.",
+    "options": [
+      "usually gets up",
+      "is usually getting up",
+      "usually get up",
+      "usually gets up'",
+      "is usually got up"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «usually gets up»."
+  },
+  {
+    "id": "q326",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "She ___ (never/drink) coffee.",
+    "options": [
+      "never drinks",
+      "is never drinking",
+      "never drink",
+      "never drinks'",
+      "never drinking"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «never drinks»."
+  },
+  {
+    "id": "q327",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "They ___ (often/visit) their grandparents.",
+    "options": [
+      "often visit",
+      "are often visiting",
+      "often visits",
+      "often visit's",
+      "often visiting"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «often visit»."
+  },
+  {
+    "id": "q328",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "The dog ___ (bark) at the mailman.",
+    "options": [
+      "barks",
+      "are barking",
+      "bark",
+      "barks'",
+      "is bark"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «barks»."
+  },
+  {
+    "id": "q329",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "I ___ (like) to read books.",
+    "options": [
+      "like",
+      "am liking",
+      "likes",
+      "like'",
+      "is liked"
+    ],
+    "tip": "Глагол состояния (like) не употребляется в Continuous — используется Present Simple («like»)."
+  },
+  {
+    "id": "q330",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "We ___ (not/believe) him.",
+    "options": [
+      "don't believe",
+      "aren't believing",
+      "doesn't believe",
+      "do not believes",
+      "believes"
+    ],
+    "tip": "Глагол состояния (not/believe) не употребляется в Continuous — используется Present Simple («don't believe»)."
+  },
+  {
+    "id": "q331",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "He ___ (study) hard for his exams.",
+    "options": [
+      "studies",
+      "studying",
+      "study",
+      "studies'",
+      "am studied"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «studies»."
+  },
+  {
+    "id": "q332",
+    "topic": "Present Simple / Continuous",
+    "page": 52,
+    "q": "She ___ (work) in a bank.",
+    "options": [
+      "works",
+      "are working",
+      "work",
+      "works'",
+      "working"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «works»."
+  },
+  {
+    "id": "q333",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "They ___ (speak) German.",
+    "options": [
+      "speak",
+      "are speaking",
+      "speaks",
+      "speak's",
+      "spoken"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «speak»."
+  },
+  {
+    "id": "q334",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "The birds ___ (fly) to the South in autumn.",
+    "options": [
+      "fly",
+      "are flying",
+      "flies",
+      "fly's",
+      "flying"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «fly»."
+  },
+  {
+    "id": "q335",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "My mother ___ (cook) dinner every evening.",
+    "options": [
+      "cooks",
+      "is cooking",
+      "cook",
+      "cooks'",
+      "cooking"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «cooks»."
+  },
+  {
+    "id": "q336",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "The children ___ (play) in the park.",
+    "options": [
+      "play",
+      "are play",
+      "plays",
+      "play's",
+      "playing"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «play»."
+  },
+  {
+    "id": "q337",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "I ___ (not/watch) TV very often.",
+    "options": [
+      "don't watch",
+      "am not watching",
+      "doesn't watch",
+      "do not watches",
+      "didn't watches"
+    ],
+    "tip": "Отрицание в Present Simple: don't (I/you/we/they) или doesn't (he/she/it) + V1 -> «don't watch»."
+  },
+  {
+    "id": "q338",
+    "topic": "Present Simple / Continuous",
+    "page": 53,
+    "q": "He ___ (usually/go) to bed at 11 pm.",
+    "options": [
+      "usually goes",
+      "is usually going",
+      "usually go",
+      "usually goes'",
+      "usually gone"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «usually goes»."
+  },
+  {
+    "id": "q339",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "She ___ (often/help) her mother with the housework.",
+    "options": [
+      "often helps",
+      "is often helping",
+      "often help",
+      "often helps'",
+      "often helping"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «often helps»."
+  },
+  {
+    "id": "q340",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "They ___ (sometimes/eat) out at restaurants.",
+    "options": [
+      "sometimes eat",
+      "are sometimes eating",
+      "sometimes eats",
+      "sometimes eat's",
+      "sometimes eating"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «sometimes eat»."
+  },
+  {
+    "id": "q341",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "The flowers ___ beautiful.",
+    "options": [
+      "are",
+      "isn't",
+      "is",
+      "am",
+      "was"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «are»."
+  },
+  {
+    "id": "q342",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "My father ___ (read) the newspaper every morning.",
+    "options": [
+      "reads",
+      "is reading",
+      "are reading",
+      "reads'",
+      "reading"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «reads»."
+  },
+  {
+    "id": "q343",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "The cat ___ (sit) on the mat now.",
+    "options": [
+      "is sitting",
+      "are sitting",
+      "sit",
+      "sits'",
+      "are sit"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is sitting»."
+  },
+  {
+    "id": "q344",
+    "topic": "Present Simple / Continuous",
+    "page": 54,
+    "q": "They ___ (not/know) the answer.",
+    "options": [
+      "don't know",
+      "aren't knowing",
+      "doesn't know",
+      "do not knows",
+      "not know"
+    ],
+    "tip": "Глагол состояния (not/know) не употребляется в Continuous — используется Present Simple («don't know»)."
+  },
+  {
+    "id": "q345",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "He ___ (always/tell) jokes.",
+    "options": [
+      "always tells",
+      "are always telling",
+      "always tell",
+      "always tells'",
+      "is always tell"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «always tells»."
+  },
+  {
+    "id": "q346",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "She ___ (never/complain).",
+    "options": [
+      "never complains",
+      "is never complain",
+      "never complain",
+      "never complains'",
+      "never complaining"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «never complains»."
+  },
+  {
+    "id": "q347",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "They ___ (often/go) to the beach in summer.",
+    "options": [
+      "often go",
+      "are often going",
+      "often goes",
+      "often go's",
+      "often gone"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «often go»."
+  },
+  {
+    "id": "q348",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "The dog ___ (chase) its tail.",
+    "options": [
+      "is chasing",
+      "chasing",
+      "chase",
+      "chases'",
+      "are chasing"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is chasing»."
+  },
+  {
+    "id": "q349",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "I ___ (love) pizza.",
+    "options": [
+      "love",
+      "am loving",
+      "loves",
+      "love'",
+      "loving"
+    ],
+    "tip": "Глагол состояния (love) не употребляется в Continuous — используется Present Simple («love»)."
+  },
+  {
+    "id": "q350",
+    "topic": "Present Simple / Continuous",
+    "page": 55,
+    "q": "We ___ (not/believe) in ghosts.",
+    "options": [
+      "don't believe",
+      "aren't believing",
+      "doesn't believe",
+      "do not believes",
+      "not believe"
+    ],
+    "tip": "Глагол состояния (not/believe) не употребляется в Continuous — используется Present Simple («don't believe»)."
+  },
+  {
+    "id": "q351",
+    "topic": "Опечатки базы",
+    "page": 55,
+    "q": "He ___ (play) football every Saturday.",
+    "options": [
+      "are playing",
+      "plays",
+      "play",
+      "plays'",
+      "playing"
+    ],
+    "tip": "Опечатка в базе: грамматически правильно plays (Present Simple, every Saturday), но в системе ключом указан первый вариант — are playing.",
+    "bug": true
+  },
+  {
+    "id": "q352",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "The cat ___ (sleep) on the sofa right now.",
+    "options": [
+      "is sleeping",
+      "sleeps",
+      "sleep",
+      "sleeping",
+      "are sleeping"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is sleeping»."
+  },
+  {
+    "id": "q353",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "We ___ (watch) a movie right now.",
+    "options": [
+      "are watching",
+      "watch",
+      "is watching",
+      "are watched",
+      "watching"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are watching»."
+  },
+  {
+    "id": "q354",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "She ___ (cook) dinner for her family now.",
+    "options": [
+      "is cooking",
+      "are cooking",
+      "cook",
+      "is cooked",
+      "cooking"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is cooking»."
+  },
+  {
+    "id": "q355",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "They ___ (play) football in the park now.",
+    "options": [
+      "are playing",
+      "am playing",
+      "playing",
+      "are played",
+      "is playing"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are playing»."
+  },
+  {
+    "id": "q356",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "He ___ (read) a very interesting book now.",
+    "options": [
+      "is reading",
+      "are reading",
+      "read",
+      "is read",
+      "reading"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is reading»."
+  },
+  {
+    "id": "q357",
+    "topic": "Present Simple / Continuous",
+    "page": 56,
+    "q": "The children ___ (laugh) loudly now.",
+    "options": [
+      "are laughing",
+      "was laughing",
+      "is laughing",
+      "are laughed",
+      "laughing"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are laughing»."
+  },
+  {
+    "id": "q358",
+    "topic": "Present Simple / Continuous",
+    "page": 57,
+    "q": "It ___ (rain) heavily outside now.",
+    "options": [
+      "is raining",
+      "rain",
+      "are raining",
+      "is rained",
+      "raining"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is raining»."
+  },
+  {
+    "id": "q359",
+    "topic": "Present Simple / Continuous",
+    "page": 57,
+    "q": "The birds ___ (sing) beautifully now.",
+    "options": [
+      "are singing",
+      "singing",
+      "sings",
+      "are sang",
+      "is singing"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «are singing»."
+  },
+  {
+    "id": "q360",
+    "topic": "Present Simple / Continuous",
+    "page": 57,
+    "q": "I ___ (work) every day.",
+    "options": [
+      "work",
+      "working",
+      "works",
+      "am worked",
+      "working"
+    ],
+    "tip": "Регулярное действие или постоянный факт -> Present Simple (для he/she/it окончание -s/-es): «work»."
+  },
+  {
+    "id": "q361",
+    "topic": "Present Simple / Continuous",
+    "page": 57,
+    "q": "My friend ___ (visit) me this evening.",
+    "options": [
+      "is visiting",
+      "visit",
+      "are visiting",
+      "is visited",
+      "visiting"
+    ],
+    "tip": "Действие происходит в момент речи (или запланировано на вечер) -> Present Continuous: «is visiting»."
+  },
+  {
+    "id": "q362",
+    "topic": "Past Simple",
+    "page": 57,
+    "q": "She ___ (go) to the cinema last night.",
+    "options": [
+      "went",
+      "goes",
+      "is going",
+      "go",
+      "going"
+    ],
+    "tip": "Past Simple (маркер «last night»): глагол go (идти/ехать), неправильный: go – went – gone."
+  },
+  {
+    "id": "q363",
+    "topic": "Past Simple",
+    "page": 57,
+    "q": "They ___ (eat) pizza for dinner yesterday.",
+    "options": [
+      "ate",
+      "eat",
+      "are eating",
+      "eating",
+      "eaten"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол eat (есть), неправильный: eat – ate – eaten."
+  },
+  {
+    "id": "q364",
+    "topic": "Past Simple",
+    "page": 57,
+    "q": "He ___ (drive) his new car yesterday.",
+    "options": [
+      "drove",
+      "drives",
+      "is driving",
+      "drive",
+      "driving"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол drive (водить машину), неправильный: drive – drove – driven."
+  },
+  {
+    "id": "q365",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "I ___ (see) a beautiful bird this morning.",
+    "options": [
+      "saw",
+      "sees",
+      "am seeing",
+      "seeing",
+      "seen"
+    ],
+    "tip": "Past Simple (маркер «this morning»): глагол see (видеть), неправильный: see – saw – seen."
+  },
+  {
+    "id": "q366",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "We ___ (buy) a new house last year.",
+    "options": [
+      "bought",
+      "buy",
+      "are",
+      "is buying",
+      "buying"
+    ],
+    "tip": "Past Simple (маркер «last year»): глагол buy (покупать), неправильный: buy – bought – bought."
+  },
+  {
+    "id": "q367",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "The dog ___ (bark) yesterday.",
+    "options": [
+      "barked",
+      "barks",
+      "is barking",
+      "barking",
+      "bark"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол bark (лаять), правильный: bark + -ed -> barked."
+  },
+  {
+    "id": "q368",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "They ___ (travel) to Italy last summer.",
+    "options": [
+      "travelled",
+      "travel",
+      "are travelling",
+      "travelling",
+      "is travelling"
+    ],
+    "tip": "Past Simple (маркер «last summer»): глагол travel (путешествовать), правильный (брит. удвоение l): travel -> travelled."
+  },
+  {
+    "id": "q369",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "He ___ (finish) his work early.",
+    "options": [
+      "finished",
+      "is finished",
+      "is finishing",
+      "finishing",
+      "finish"
+    ],
+    "tip": "Past Simple: глагол finish (заканчивать), правильный: finish + -ed -> finished."
+  },
+  {
+    "id": "q370",
+    "topic": "Past Simple",
+    "page": 58,
+    "q": "She ___ (call) me yesterday.",
+    "options": [
+      "called",
+      "calls",
+      "is calling",
+      "calling",
+      "call"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол call (звонить), правильный: call + -ed -> called."
+  },
+  {
+    "id": "q371",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "I ___ (drink) a glass of water.",
+    "options": [
+      "drank",
+      "drinks",
+      "is drinking",
+      "drinking",
+      "drunk"
+    ],
+    "tip": "Past Simple: глагол drink (пить), неправильный: drink – drank – drunk."
+  },
+  {
+    "id": "q372",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "I ___ (go) to the park yesterday.",
+    "options": [
+      "went",
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол go (идти/ехать), неправильный: go – went – gone."
+  },
+  {
+    "id": "q373",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "She ___ (eat) a delicious cake.",
+    "options": [
+      "ate",
+      "are eating",
+      "eating",
+      "eat",
+      "eaten"
+    ],
+    "tip": "Past Simple: глагол eat (есть), неправильный: eat – ate – eaten."
+  },
+  {
+    "id": "q374",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "He ___ (play) football with his friends yesterday.",
+    "options": [
+      "played",
+      "plays",
+      "playing",
+      "play",
+      "are playing"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол play (играть), правильный: play + -ed -> played."
+  },
+  {
+    "id": "q375",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "We ___ (watch) a movie last night.",
+    "options": [
+      "watched",
+      "watch",
+      "watches",
+      "watching",
+      "is watching"
+    ],
+    "tip": "Past Simple (маркер «last night»): глагол watch (смотреть), правильный: watch + -ed -> watched."
+  },
+  {
+    "id": "q376",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "They ___ (travel) to France last summer.",
+    "options": [
+      "travelled",
+      "travel",
+      "travels",
+      "travelling",
+      "are travelling"
+    ],
+    "tip": "Past Simple (маркер «last summer»): глагол travel (путешествовать), правильный (брит. удвоение l): travel -> travelled."
+  },
+  {
+    "id": "q377",
+    "topic": "Past Simple",
+    "page": 59,
+    "q": "The dog ___ (bark) loudly.",
+    "options": [
+      "barked",
+      "bark",
+      "is bark",
+      "barking",
+      "are barking"
+    ],
+    "tip": "Past Simple: глагол bark (лаять), правильный: bark + -ed -> barked."
+  },
+  {
+    "id": "q378",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "She ___ (drink) a glass of water.",
+    "options": [
+      "drank",
+      "am drinking",
+      "are drinking",
+      "drink",
+      "drunk"
+    ],
+    "tip": "Past Simple: глагол drink (пить), неправильный: drink – drank – drunk."
+  },
+  {
+    "id": "q379",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "He ___ (sing) a beautiful song.",
+    "options": [
+      "sang",
+      "singing",
+      "are singing",
+      "sing",
+      "sung"
+    ],
+    "tip": "Past Simple: глагол sing (петь), неправильный: sing – sang – sung."
+  },
+  {
+    "id": "q380",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "We ___ (buy) a new car.",
+    "options": [
+      "bought",
+      "buy",
+      "buys",
+      "buying",
+      "buyed"
+    ],
+    "tip": "Past Simple: глагол buy (покупать), неправильный: buy – bought – bought."
+  },
+  {
+    "id": "q381",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "They ___ (see) a movie last week.",
+    "options": [
+      "saw",
+      "see",
+      "sees",
+      "seeing",
+      "seen"
+    ],
+    "tip": "Past Simple (маркер «last week»): глагол see (видеть), неправильный: see – saw – seen."
+  },
+  {
+    "id": "q382",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "The sun ___ (shine) brightly.",
+    "options": [
+      "shone",
+      "shine",
+      "shining",
+      "are shining",
+      "shined"
+    ],
+    "tip": "Past Simple: глагол shine (светить/сиять), неправильный: shine – shone – shone."
+  },
+  {
+    "id": "q383",
+    "topic": "Past Simple",
+    "page": 60,
+    "q": "He ___ (come) to my party last week.",
+    "options": [
+      "came",
+      "comes",
+      "coming",
+      "come",
+      "are coming"
+    ],
+    "tip": "Past Simple (маркер «last week»): глагол come (приходить), неправильный: come – came – come."
+  },
+  {
+    "id": "q384",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "She ___ (become) a doctor.",
+    "options": [
+      "became",
+      "is become",
+      "becoming",
+      "become",
+      "are becoming"
+    ],
+    "tip": "Past Simple: глагол become (становиться), неправильный: become – became – become."
+  },
+  {
+    "id": "q385",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "They ___ (go) to the beach.",
+    "options": [
+      "went",
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
+    "tip": "Past Simple: глагол go (идти/ехать), неправильный: go – went – gone."
+  },
+  {
+    "id": "q386",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "He ___ (take) a photograph.",
+    "options": [
+      "took",
+      "take",
+      "taking",
+      "are taking",
+      "taken"
+    ],
+    "tip": "Past Simple: глагол take (брать/делать (фото)), неправильный: take – took – taken."
+  },
+  {
+    "id": "q387",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "She ___ (give) me a present.",
+    "options": [
+      "gave",
+      "give",
+      "giving",
+      "am giving",
+      "given"
+    ],
+    "tip": "Past Simple: глагол give (давать), неправильный: give – gave – given."
+  },
+  {
+    "id": "q388",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "They ___ (make) a cake.",
+    "options": [
+      "made",
+      "making",
+      "makes",
+      "is making",
+      "am making"
+    ],
+    "tip": "Past Simple: глагол make (делать/готовить), неправильный: make – made – made."
+  },
+  {
+    "id": "q389",
+    "topic": "Past Simple",
+    "page": 61,
+    "q": "He ___ (write) a letter.",
+    "options": [
+      "wrote",
+      "are writing",
+      "writing",
+      "write",
+      "written"
+    ],
+    "tip": "Past Simple: глагол write (писать), неправильный: write – wrote – written."
+  },
+  {
+    "id": "q390",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "She ___ (read) a book yesterday.",
+    "options": [
+      "read",
+      "reads",
+      "is reading",
+      "readed",
+      "reading"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол read (читать), неправильный (пишется так же, читается [red]): read – read – read."
+  },
+  {
+    "id": "q391",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "They ___ (run) a marathon.",
+    "options": [
+      "ran",
+      "is running",
+      "runs",
+      "running",
+      "are ran"
+    ],
+    "tip": "Past Simple: глагол run (бегать), неправильный: run – ran – run."
+  },
+  {
+    "id": "q392",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "The bird ___ (fly) away.",
+    "options": [
+      "flew",
+      "fly",
+      "are flying",
+      "flying",
+      "flown"
+    ],
+    "tip": "Past Simple: глагол fly (летать), неправильный: fly – flew – flown."
+  },
+  {
+    "id": "q393",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "He ___ (think) about it carefully.",
+    "options": [
+      "thought",
+      "are thinking",
+      "thinking",
+      "think",
+      "am thinking"
+    ],
+    "tip": "Past Simple: глагол think (думать), неправильный: think – thought – thought."
+  },
+  {
+    "id": "q394",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "She ___ (know) the answer.",
+    "options": [
+      "knew",
+      "know",
+      "knowing",
+      "is knowing",
+      "known"
+    ],
+    "tip": "Past Simple: глагол know (знать), неправильный: know – knew – known."
+  },
+  {
+    "id": "q395",
+    "topic": "Past Simple",
+    "page": 62,
+    "q": "They ___ (begin) to work.",
+    "options": [
+      "began",
+      "is beginning",
+      "begins",
+      "beginning",
+      "begun"
+    ],
+    "tip": "Past Simple: глагол begin (начинать), неправильный: begin – began – begun."
+  },
+  {
+    "id": "q396",
+    "topic": "Опечатки базы",
+    "page": 62,
+    "q": "He ___ (understand) the problem.",
+    "options": [
+      "understands",
+      "understand",
+      "am understanding",
+      "are understanding",
+      "not understood"
+    ],
+    "tip": "Особенность базы: вопрос стоит в блоке Past Simple, но ключом указана форма Present Simple — understands (he + -s).",
+    "bug": true
+  },
+  {
+    "id": "q397",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "She ___ (forget) the word.",
+    "options": [
+      "forgot",
+      "are forgetting",
+      "forgetting",
+      "forget",
+      "forgotten"
+    ],
+    "tip": "Past Simple: глагол forget (забывать), неправильный: forget – forgot – forgotten."
+  },
+  {
+    "id": "q398",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "They ___ (leave) early.",
+    "options": [
+      "left",
+      "leave",
+      "leaves",
+      "leaving",
+      "is leaving"
+    ],
+    "tip": "Past Simple: глагол leave (уходить/оставлять), неправильный: leave – left – left."
+  },
+  {
+    "id": "q399",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "He ___ (find) a lost dog.",
+    "options": [
+      "found",
+      "is finds",
+      "finding",
+      "find",
+      "are finding"
+    ],
+    "tip": "Past Simple: глагол find (находить), неправильный: find – found – found."
+  },
+  {
+    "id": "q400",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "She ___ (hear) a strange noise.",
+    "options": [
+      "heard",
+      "hear",
+      "are hearing",
+      "hearing",
+      "am hearing"
+    ],
+    "tip": "Past Simple: глагол hear (слышать), неправильный: hear – heard – heard."
+  },
+  {
+    "id": "q401",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "They ___ (bring) a cake to the party last week.",
+    "options": [
+      "brought",
+      "bring",
+      "brings",
+      "bringing",
+      "is bringing"
+    ],
+    "tip": "Past Simple (маркер «last week»): глагол bring (приносить), неправильный: bring – brought – brought."
+  },
+  {
+    "id": "q402",
+    "topic": "Past Simple",
+    "page": 63,
+    "q": "He ___ (draw) a beautiful picture yesterday.",
+    "options": [
+      "drew",
+      "draws",
+      "drawing",
+      "draw",
+      "drawn"
+    ],
+    "tip": "Past Simple (маркер «yesterday»): глагол draw (рисовать), неправильный: draw – drew – drawn."
+  },
+  {
+    "id": "q403",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "She ___ (wear) a red dress last night.",
+    "options": [
+      "wore",
+      "wears",
+      "wearing",
+      "wear",
+      "worn"
+    ],
+    "tip": "Past Simple (маркер «last night»): глагол wear (носить (одежду)), неправильный: wear – wore – worn."
+  },
+  {
+    "id": "q404",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "They ___ (build) a house last year.",
+    "options": [
+      "built",
+      "build",
+      "builds",
+      "building",
+      "is building"
+    ],
+    "tip": "Past Simple (маркер «last year»): глагол build (строить), неправильный: build – built – built."
+  },
+  {
+    "id": "q405",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "She ___ (get) a new job last month.",
+    "options": [
+      "got",
+      "gets",
+      "getting",
+      "get",
+      "is getting"
+    ],
+    "tip": "Past Simple (маркер «last month»): глагол get (получать), неправильный: get – got – got."
+  },
+  {
+    "id": "q406",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "They ___ (sell) their car two days ago.",
+    "options": [
+      "sold",
+      "sell",
+      "sells",
+      "selling",
+      "is selling"
+    ],
+    "tip": "Past Simple (маркер «ago»): глагол sell (продавать), неправильный: sell – sold – sold."
+  },
+  {
+    "id": "q407",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "He ___ (send) a letter.",
+    "options": [
+      "sent",
+      "send",
+      "sending",
+      "are sending",
+      "am sending"
+    ],
+    "tip": "Past Simple: глагол send (отправлять), неправильный: send – sent – sent."
+  },
+  {
+    "id": "q408",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "She ___ (spend) her money wisely.",
+    "options": [
+      "spent",
+      "spend",
+      "spending",
+      "are spending",
+      "to spend"
+    ],
+    "tip": "Past Simple: глагол spend (тратить/проводить), неправильный: spend – spent – spent."
+  },
+  {
+    "id": "q409",
+    "topic": "Past Simple",
+    "page": 64,
+    "q": "They ___ (win) the game.",
+    "options": [
+      "won",
+      "is winning",
+      "wins",
+      "winning",
+      "to won"
+    ],
+    "tip": "Past Simple: глагол win (выигрывать), неправильный: win – won – won."
+  },
+  {
+    "id": "q410",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "He ___ (break) his leg.",
+    "options": [
+      "broke",
+      "break",
+      "are breaking",
+      "to break",
+      "broken"
+    ],
+    "tip": "Past Simple: глагол break (ломать), неправильный: break – broke – broken."
+  },
+  {
+    "id": "q411",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "He ___ (sell) his old car.",
+    "options": [
+      "sold",
+      "to sell",
+      "sell",
+      "selling",
+      "solded"
+    ],
+    "tip": "Past Simple: глагол sell (продавать), неправильный: sell – sold – sold."
+  },
+  {
+    "id": "q412",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "She ___ (speak) to her friend.",
+    "options": [
+      "spoke",
+      "speak",
+      "speaking",
+      "to speak",
+      "spoken"
+    ],
+    "tip": "Past Simple: глагол speak (говорить), неправильный: speak – spoke – spoken."
+  },
+  {
+    "id": "q413",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "They ___ (fall) down.",
+    "options": [
+      "fell",
+      "to fall",
+      "falls",
+      "falling",
+      "fallen"
+    ],
+    "tip": "Past Simple: глагол fall (падать), неправильный: fall – fell – fallen."
+  },
+  {
+    "id": "q414",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "He ___ (meet) a new girl.",
+    "options": [
+      "met",
+      "to meet",
+      "meeting",
+      "meet",
+      "is meeting"
+    ],
+    "tip": "Past Simple: глагол meet (встречать), неправильный: meet – met – met."
+  },
+  {
+    "id": "q415",
+    "topic": "Past Simple",
+    "page": 65,
+    "q": "She ___ (become) a teacher.",
+    "options": [
+      "became",
+      "become",
+      "becoming",
+      "to become",
+      "are becoming"
+    ],
+    "tip": "Past Simple: глагол become (становиться), неправильный: become – became – become."
+  },
+  {
+    "id": "q416",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "They ___ (take) the bags.",
+    "options": [
+      "took",
+      "to take",
+      "takes",
+      "taking",
+      "taken"
+    ],
+    "tip": "Past Simple: глагол take (брать/делать (фото)), неправильный: take – took – taken."
+  },
+  {
+    "id": "q417",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "He ___ (give) her flowers.",
+    "options": [
+      "gave",
+      "to give",
+      "giving",
+      "give",
+      "given"
+    ],
+    "tip": "Past Simple: глагол give (давать), неправильный: give – gave – given."
+  },
+  {
+    "id": "q418",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "She ___ (make) a cake.",
+    "options": [
+      "made",
+      "make",
+      "making",
+      "to make",
+      "are making"
+    ],
+    "tip": "Past Simple: глагол make (делать/готовить), неправильный: make – made – made."
+  },
+  {
+    "id": "q419",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "They ___ (write) a song last night.",
+    "options": [
+      "wrote",
+      "write",
+      "writes",
+      "writing",
+      "written"
+    ],
+    "tip": "Past Simple (маркер «last night»): глагол write (писать), неправильный: write – wrote – written."
+  },
+  {
+    "id": "q420",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "He ___ (read) the newspaper last week.",
+    "options": [
+      "read",
+      "reads",
+      "reading",
+      "to read",
+      "is reading"
+    ],
+    "tip": "Past Simple (маркер «last week»): глагол read (читать), неправильный (пишется так же, читается [red]): read – read – read."
+  },
+  {
+    "id": "q421",
+    "topic": "Past Simple",
+    "page": 66,
+    "q": "She ___ (run) a race a week ago.",
+    "options": [
+      "ran",
+      "run",
+      "runs",
+      "running",
+      "is running"
+    ],
+    "tip": "Past Simple (маркер «ago»): глагол run (бегать), неправильный: run – ran – run."
+  },
+  {
+    "id": "q422",
+    "topic": "Степени сравнения",
+    "page": 66,
+    "q": "This box is ___ (heavy) than that one.",
+    "options": [
+      "heavier",
+      "most heavy",
+      "heavy",
+      "heavyer",
+      "heaviest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): heavy (тяжёлый) -> «heavier» (y после согласной -> i + er/est)."
+  },
+  {
+    "id": "q423",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "My car is ___ (fast) than yours.",
+    "options": [
+      "faster",
+      "most fast",
+      "fast",
+      "fastly",
+      "fastest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): fast (быстрый) -> «faster» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q424",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "She is ___ (tall) than her sister.",
+    "options": [
+      "taller",
+      "more tall",
+      "tall",
+      "tallish",
+      "tallest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): tall (высокий) -> «taller» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q425",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "This problem is ___ (difficult) than the last one.",
+    "options": [
+      "more difficult",
+      "difficulter",
+      "difficult more",
+      "difficultier",
+      "most difficult"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): difficult (трудный) -> «more difficult» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q426",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "He is ___ (old) than he looks.",
+    "options": [
+      "older",
+      "more old",
+      "old",
+      "oldest",
+      "elder"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): old (старый) -> «older» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q427",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "The weather today is ___ (good) than yesterday.",
+    "options": [
+      "better",
+      "gooder",
+      "more good",
+      "good",
+      "best"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): good (хороший) -> «better» (исключение: good – better – the best)."
+  },
+  {
+    "id": "q428",
+    "topic": "Степени сравнения",
+    "page": 67,
+    "q": "This city is ___ (big) than that one.",
+    "options": [
+      "bigger",
+      "more big",
+      "big",
+      "biggest",
+      "bigness"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): big (большой) -> «bigger» (краткая гласная + согласная -> удвоение g (bigger/biggest))."
+  },
+  {
+    "id": "q429",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "My new job is ___ (interesting) than my old one.",
+    "options": [
+      "more interesting",
+      "interesting",
+      "interestinger",
+      "most interesting",
+      "interestingly"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): interesting (интересный) -> «more interesting» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q430",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "This book is ___ (cheap) than that one.",
+    "options": [
+      "cheaper",
+      "most cheap",
+      "cheap",
+      "cheap more",
+      "cheapest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): cheap (дешёвый) -> «cheaper» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q431",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "He is ___ (strong) than his brother.",
+    "options": [
+      "stronger",
+      "most strong",
+      "strong",
+      "strong most",
+      "strongest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): strong (сильный) -> «stronger» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q432",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "The film was ___ (boring) than I expected.",
+    "options": [
+      "more boring",
+      "boring",
+      "boring more",
+      "boring most",
+      "most boring"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): boring (скучный) -> «more boring» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q433",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "This road is ___ (long) than that one.",
+    "options": [
+      "longer",
+      "most long",
+      "long",
+      "longer more",
+      "longest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): long (длинный) -> «longer» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q434",
+    "topic": "Степени сравнения",
+    "page": 68,
+    "q": "She is ___ (happy) now than before.",
+    "options": [
+      "happier",
+      "happy more",
+      "happy",
+      "happily",
+      "happiest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): happy (счастливый) -> «happier» (y после согласной -> i + er/est)."
+  },
+  {
+    "id": "q435",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "The coffee is ___ (hot) than the tea.",
+    "options": [
+      "hotter",
+      "most hot",
+      "hot",
+      "hot more",
+      "hottest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): hot (горячий) -> «hotter» (краткая гласная + согласная -> удвоение t (hotter))."
+  },
+  {
+    "id": "q436",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "That building is ___ (modern) than this one.",
+    "options": [
+      "more modern",
+      "modern",
+      "modern most",
+      "modern more",
+      "most modern"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): modern (современный) -> «more modern» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q437",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "Your house is ___ (beautiful) than mine.",
+    "options": [
+      "more beautiful",
+      "beautiful most",
+      "beautiful",
+      "beautifuller",
+      "most beautiful"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): beautiful (красивый) -> «more beautiful» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q438",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "This exercise is ___ (easy) than the previous one.",
+    "options": [
+      "easier",
+      "easy more",
+      "easy",
+      "easy most",
+      "easiest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): easy (лёгкий) -> «easier» (y после согласной -> i + er/est)."
+  },
+  {
+    "id": "q439",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "The journey was ___ (short) than we expected.",
+    "options": [
+      "shorter",
+      "most short",
+      "short",
+      "shortly",
+      "shortest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): short (короткий) -> «shorter» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q440",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "This song is ___ (popular) than that one.",
+    "options": [
+      "more popular",
+      "popularer",
+      "popular",
+      "popular more",
+      "most popular"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): popular (популярный) -> «more popular» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q441",
+    "topic": "Степени сравнения",
+    "page": 69,
+    "q": "He is ___ (clever) than John.",
+    "options": [
+      "cleverer",
+      "most cleverest",
+      "clever",
+      "cleverly",
+      "cleverest"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): clever (умный) -> «cleverer» (в этой базе используется краткая форма cleverer)."
+  },
+  {
+    "id": "q442",
+    "topic": "Степени сравнения",
+    "page": 70,
+    "q": "This car is ___ (expensive) than that one.",
+    "options": [
+      "more expensive",
+      "expensive more",
+      "expensive",
+      "expensively",
+      "most expensive"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): expensive (дорогой) -> «more expensive» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q443",
+    "topic": "Степени сравнения",
+    "page": 70,
+    "q": "The weather is ___ (bad) today than it was yesterday.",
+    "options": [
+      "worse",
+      "badder",
+      "more bad",
+      "bad",
+      "worst"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): bad (плохой) -> «worse» (исключение: bad – worse – the worst)."
+  },
+  {
+    "id": "q444",
+    "topic": "Степени сравнения",
+    "page": 70,
+    "q": "My new phone is ___ (good) than my old one.",
+    "options": [
+      "better",
+      "more best",
+      "good",
+      "gooder",
+      "best"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): good (хороший) -> «better» (исключение: good – better – the best)."
+  },
+  {
+    "id": "q445",
+    "topic": "Степени сравнения",
+    "page": 70,
+    "q": "This is a ___ (comfortable) chair.",
+    "options": [
+      "comfortable",
+      "comfortabler",
+      "comfortable more",
+      "comfortable most",
+      "the comfortablest"
+    ],
+    "tip": "Прилагательное comfortable (удобный): здесь нет сравнения (нет than), поэтому нужна обычная форма comfortable."
+  },
+  {
+    "id": "q446",
+    "topic": "Степени сравнения",
+    "page": 70,
+    "q": "This route is ___ (dangerous) than the other one.",
+    "options": [
+      "more dangerous",
+      "dangerouser",
+      "dangerous",
+      "dangerousser",
+      "most dangerous"
+    ],
+    "tip": "Сравнительная степень (есть маркер than): dangerous (опасный) -> «more dangerous» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q447",
+    "topic": "Местоимения и падеж",
+    "page": 70,
+    "q": "I gave the book to ___ (he).",
+    "options": [
+      "him",
+      "he",
+      "his",
+      "himself",
+      "they"
+    ],
+    "tip": "Объектное местоимение от he («его / ему») после глагола или предлога."
+  },
+  {
+    "id": "q448",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "She sent a letter to ___ (I).",
+    "options": [
+      "me",
+      "I",
+      "my",
+      "mine",
+      "she"
+    ],
+    "tip": "Объектное местоимение от I («меня / мне») после глагола или предлога."
+  },
+  {
+    "id": "q449",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "They talked to ___ (we).",
+    "options": [
+      "us",
+      "we",
+      "our",
+      "ours",
+      "they"
+    ],
+    "tip": "Объектное местоимение от we («нас / нам») после глагола или предлога."
+  },
+  {
+    "id": "q450",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "He showed the picture to ___ (she).",
+    "options": [
+      "her",
+      "she",
+      "hers",
+      "herself",
+      "himself"
+    ],
+    "tip": "После глагола/предлога (know/to) нужно объектное местоимение от she -> her («её / ей»)."
+  },
+  {
+    "id": "q451",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "We invited ___ (they) to the party.",
+    "options": [
+      "them",
+      "they",
+      "their",
+      "theirs",
+      "our"
+    ],
+    "tip": "Объектное местоимение от they («их / им») после глагола или предлога."
+  },
+  {
+    "id": "q452",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "The teacher explained the lesson to ___ (he).",
+    "options": [
+      "him",
+      "he",
+      "his",
+      "himself",
+      "hers"
+    ],
+    "tip": "Объектное местоимение от he («его / ему») после глагола или предлога."
+  },
+  {
+    "id": "q453",
+    "topic": "Местоимения и падеж",
+    "page": 71,
+    "q": "She gave the flowers to ___ (I).",
+    "options": [
+      "me",
+      "I",
+      "my",
+      "mine",
+      "his"
+    ],
+    "tip": "Объектное местоимение от I («меня / мне») после глагола или предлога."
+  },
+  {
+    "id": "q454",
+    "topic": "Местоимения и падеж",
+    "page": 72,
+    "q": "He is talking to ___ (she).",
+    "options": [
+      "her",
+      "she",
+      "hers",
+      "herself",
+      "his"
+    ],
+    "tip": "После глагола/предлога (know/to) нужно объектное местоимение от she -> her («её / ей»)."
+  },
+  {
+    "id": "q455",
+    "topic": "Местоимения и падеж",
+    "page": 72,
+    "q": "We are going with ___ (they).",
+    "options": [
+      "them",
+      "they",
+      "their",
+      "theirs",
+      "us"
+    ],
+    "tip": "Объектное местоимение от they («их / им») после глагола или предлога."
+  },
+  {
+    "id": "q456",
+    "topic": "Местоимения и падеж",
+    "page": 72,
+    "q": "The dog belongs to ___ (she).",
+    "options": [
+      "her",
+      "she",
+      "hers",
+      "herself",
+      "himself"
+    ],
+    "tip": "После глагола/предлога (know/to) нужно объектное местоимение от she -> her («её / ей»)."
+  },
+  {
+    "id": "q457",
+    "topic": "Степени сравнения",
+    "page": 72,
+    "q": "This is the ___ (big) city in the country.",
+    "options": [
+      "biggest",
+      "bigger",
+      "more big",
+      "big",
+      "biggest more"
+    ],
+    "tip": "Превосходная степень (после the): big (большой) -> «biggest» (краткая гласная + согласная -> удвоение g (bigger/biggest))."
+  },
+  {
+    "id": "q458",
+    "topic": "Степени сравнения",
+    "page": 72,
+    "q": "She is the ___ (tall) person in her class.",
+    "options": [
+      "tallest",
+      "taller",
+      "more tall",
+      "tall",
+      "tallest more"
+    ],
+    "tip": "Превосходная степень (после the): tall (высокий) -> «tallest» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q459",
+    "topic": "Степени сравнения",
+    "page": 72,
+    "q": "That is the ___ (expensive) car in the showroom.",
+    "options": [
+      "most expensive",
+      "expensivest",
+      "more expensive",
+      "expensive",
+      "expensiver"
+    ],
+    "tip": "Превосходная степень (после the): expensive (дорогой) -> «most expensive» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q460",
+    "topic": "Степени сравнения",
+    "page": 72,
+    "q": "He is the ___ (good) singer in the band.",
+    "options": [
+      "best",
+      "better",
+      "more good",
+      "good",
+      "goodest"
+    ],
+    "tip": "Превосходная степень (после the): good (хороший) -> «best» (исключение: good – better – the best)."
+  },
+  {
+    "id": "q461",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "This is the ___ (difficult) problem.",
+    "options": [
+      "most difficult",
+      "difficultest",
+      "more difficult",
+      "difficult",
+      "difficulter"
+    ],
+    "tip": "Превосходная степень (после the): difficult (трудный) -> «most difficult» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q462",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "It was the ___ (bad) day of my life.",
+    "options": [
+      "worst",
+      "badder",
+      "more bad",
+      "bad",
+      "baddest"
+    ],
+    "tip": "Превосходная степень (после the): bad (плохой) -> «worst» (исключение: bad – worse – the worst)."
+  },
+  {
+    "id": "q463",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "She is the ___ (happy) person I know.",
+    "options": [
+      "happiest",
+      "happier",
+      "more happy",
+      "happy",
+      "most happier"
+    ],
+    "tip": "Превосходная степень (после the): happy (счастливый) -> «happiest» (y после согласной -> i + er/est)."
+  },
+  {
+    "id": "q464",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "This is the ___ (small) house in the town.",
+    "options": [
+      "smallest",
+      "smaller",
+      "more small",
+      "small",
+      "most smaller"
+    ],
+    "tip": "Превосходная степень (после the): small (маленький) -> «smallest» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q465",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "He ran the ___ (fast) in the race.",
+    "options": [
+      "fastest",
+      "faster",
+      "more fast",
+      "fast",
+      "fastly"
+    ],
+    "tip": "Превосходная степень (после the): fast (быстрый) -> «fastest» (короткое прилагательное + er/est)."
+  },
+  {
+    "id": "q466",
+    "topic": "Степени сравнения",
+    "page": 73,
+    "q": "That's the ___ (interesting) book I've ever read.",
+    "options": [
+      "most interesting",
+      "interestingest",
+      "more interesting",
+      "interesting",
+      "interestinger"
+    ],
+    "tip": "Превосходная степень (после the): interesting (интересный) -> «most interesting» (длинное прилагательное -> more / most)."
+  },
+  {
+    "id": "q467",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "I ___ (go) to the cinema tonight.",
+    "options": [
+      "am going",
+      "to go",
+      "to going",
+      "to will going",
+      "going"
+    ],
+    "tip": "Запланированное действие на ближайшее будущее: с глаголом go достаточно Present Continuous (am going)."
+  },
+  {
+    "id": "q468",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "They ___ (go) to a party next weekend.",
+    "options": [
+      "are going",
+      "to go",
+      "going",
+      "gone",
+      "is going"
+    ],
+    "tip": "Запланированное действие на ближайшее будущее: с глаголом go достаточно Present Continuous (are going)."
+  },
+  {
+    "id": "q469",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "She ___ (buy) a new car soon.",
+    "options": [
+      "is going to buy",
+      "buying",
+      "buy",
+      "bought",
+      "was going to buy"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to buy»."
+  },
+  {
+    "id": "q470",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "We ___ (visit) our grandparents next month.",
+    "options": [
+      "are going to visit",
+      "will visiting",
+      "visit",
+      "visited",
+      "were going to visit"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «are going to visit»."
+  },
+  {
+    "id": "q471",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "He ___ (study) medicine next year.",
+    "options": [
+      "is going to study",
+      "will studying",
+      "studies",
+      "studied",
+      "was going to study"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to study»."
+  },
+  {
+    "id": "q472",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "The team ___ (win) the championship next year.",
+    "options": [
+      "is going to win",
+      "win",
+      "won",
+      "winning",
+      "wins"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to win»."
+  },
+  {
+    "id": "q473",
+    "topic": "Be going to & There is/was",
+    "page": 74,
+    "q": "She ___ (cook) dinner tonight.",
+    "options": [
+      "is going to cook",
+      "was cooking",
+      "cooking",
+      "cooked",
+      "was going to cook"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to cook»."
+  },
+  {
+    "id": "q474",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "We ___ (travel) next summer.",
+    "options": [
+      "are going to travel",
+      "will travelled",
+      "travel",
+      "traveled",
+      "were going to travel"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «are going to travel»."
+  },
+  {
+    "id": "q475",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "He ___ (start) his own business next year.",
+    "options": [
+      "is going to start",
+      "will started",
+      "start",
+      "started",
+      "was going to start"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to start»."
+  },
+  {
+    "id": "q476",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "She ___ (write) her book next year.",
+    "options": [
+      "is going to write",
+      "will writing",
+      "write",
+      "wrote",
+      "was going to write"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to write»."
+  },
+  {
+    "id": "q477",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "The store ___ (close) early today.",
+    "options": [
+      "is going to close",
+      "will closed",
+      "close",
+      "closed",
+      "was going to close"
+    ],
+    "tip": "Намерение/план на будущее: конструкция be going to + V1 -> «is going to close»."
+  },
+  {
+    "id": "q478",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "___ a cat sitting on the mat.",
+    "options": [
+      "There is",
+      "There are",
+      "They were",
+      "There were",
+      "They are"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «There is»."
+  },
+  {
+    "id": "q479",
+    "topic": "Be going to & There is/was",
+    "page": 75,
+    "q": "___ a dog lying on the sofa.",
+    "options": [
+      "There is",
+      "They are",
+      "They were",
+      "There were",
+      "There are"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «There is»."
+  },
+  {
+    "id": "q480",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "___ many birds in the tree.",
+    "options": [
+      "There are",
+      "There is",
+      "There was",
+      "They were",
+      "They are"
+    ],
+    "tip": "Настоящее время + множественное число -> «There are»."
+  },
+  {
+    "id": "q481",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "___ a big house on the hill.",
+    "options": [
+      "There is",
+      "There are",
+      "They were",
+      "There were",
+      "They are"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «There is»."
+  },
+  {
+    "id": "q482",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "___ some apples in the bowl.",
+    "options": [
+      "There are",
+      "There is",
+      "There was",
+      "They were",
+      "They are"
+    ],
+    "tip": "Настоящее время + множественное число -> «There are»."
+  },
+  {
+    "id": "q483",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "___ a lot of people at the party.",
+    "options": [
+      "There were",
+      "There was",
+      "There is",
+      "They are",
+      "They were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «There were»."
+  },
+  {
+    "id": "q484",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "Yesterday, ___ a car parked outside.",
+    "options": [
+      "there was",
+      "there were",
+      "there is",
+      "there are",
+      "they are"
+    ],
+    "tip": "Прошедшее время + единственное число/неисчисляемое -> «there was»."
+  },
+  {
+    "id": "q485",
+    "topic": "Be going to & There is/was",
+    "page": 76,
+    "q": "Last week, ___ many flowers in the garden.",
+    "options": [
+      "there were",
+      "there was",
+      "there are",
+      "there is",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q486",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "In the room, ___ four chairs last night.",
+    "options": [
+      "there were",
+      "there was",
+      "there are",
+      "there is",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q487",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "On the shelf, ___ several books.",
+    "options": [
+      "there were",
+      "there was",
+      "they are",
+      "there is",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q488",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "___ no milk left in the fridge.",
+    "options": [
+      "There is",
+      "There are",
+      "They were",
+      "There were",
+      "They are"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «There is»."
+  },
+  {
+    "id": "q489",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "___ a single cloud in the sky.",
+    "options": [
+      "There is",
+      "There are",
+      "They were",
+      "There were",
+      "They are"
+    ],
+    "tip": "Настоящее время + единственное число/неисчисляемое -> «There is»."
+  },
+  {
+    "id": "q490",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "Once upon a time, ___ a princess.",
+    "options": [
+      "there was",
+      "there were",
+      "there",
+      "there are",
+      "they are"
+    ],
+    "tip": "Прошедшее время + единственное число/неисчисляемое -> «there was»."
+  },
+  {
+    "id": "q491",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "At the concert, ___ thousands of fans yesterday.",
+    "options": [
+      "there were",
+      "there was",
+      "there are",
+      "there is",
+      "there"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q492",
+    "topic": "Be going to & There is/was",
+    "page": 77,
+    "q": "In my bag, ___ my keys and my phone.",
+    "options": [
+      "there are",
+      "there is",
+      "there was",
+      "there",
+      "they are"
+    ],
+    "tip": "Настоящее время + множественное число -> «there are»."
+  },
+  {
+    "id": "q493",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "During the storm, ___ strong winds.",
+    "options": [
+      "there were",
+      "there was",
+      "there is",
+      "there",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q494",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "Before the race, ___ a lot of tension.",
+    "options": [
+      "there was",
+      "there were",
+      "there",
+      "there are",
+      "they are"
+    ],
+    "tip": "Прошедшее время + единственное число/неисчисляемое -> «there was»."
+  },
+  {
+    "id": "q495",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "In the forest, ___ many different types of trees.",
+    "options": [
+      "there are",
+      "there is",
+      "there was",
+      "there",
+      "they are"
+    ],
+    "tip": "Настоящее время + множественное число -> «there are»."
+  },
+  {
+    "id": "q496",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "On the beach, ___ many seashells.",
+    "options": [
+      "there were",
+      "there was",
+      "there",
+      "there is",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q497",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "In the classroom, ___ thirty students.",
+    "options": [
+      "there were",
+      "there was",
+      "there",
+      "there is",
+      "they were"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  },
+  {
+    "id": "q498",
+    "topic": "Be going to & There is/was",
+    "page": 78,
+    "q": "At the zoo, ___ a playful monkey.",
+    "options": [
+      "there was",
+      "there were",
+      "there",
+      "there are",
+      "they are"
+    ],
+    "tip": "Прошедшее время + единственное число/неисчисляемое -> «there was»."
+  },
+  {
+    "id": "q499",
+    "topic": "Be going to & There is/was",
+    "page": 79,
+    "q": "Five years ago, ___ a small bakery.",
+    "options": [
+      "there was",
+      "there were",
+      "there is",
+      "there are",
+      "there"
+    ],
+    "tip": "Прошедшее время + единственное число/неисчисляемое -> «there was»."
+  },
+  {
+    "id": "q500",
+    "topic": "Be going to & There is/was",
+    "page": 79,
+    "q": "Five years ago, ___ schools in this town.",
+    "options": [
+      "there were",
+      "there was",
+      "there is",
+      "there are",
+      "it was"
+    ],
+    "tip": "Прошедшее время + множественное число -> «there were»."
+  }
+]
