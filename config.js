@@ -4,5 +4,7 @@
 // 3. Добавьте домен GitHub Pages (например, username.github.io) и localhost в Platforms -> Web
 window.APPWRITE_CONFIG = {
   endpoint: "https://fra.cloud.appwrite.io/v1",
-  projectId: "english-trainer"
+  projectId: "english-trainer",
+  databaseId: "exam_trainer",
+  progressTableId: "user_progress"
 };

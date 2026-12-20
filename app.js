@@ -223,13 +223,44 @@ let session = {
 // --- Appwrite Cloud Auth & Sync ---
 let appwriteClient = null;
 let appwriteAccount = null;
+let appwriteTablesDB = null;
 let cloudUser = null;
 let authFormMode = "login"; // "login" | "register"
 let cloudSyncTimer = null;
+let cloudSessionRestored = false;
+let cloudSyncMode = "idle"; // "idle" | "syncing" | "db" | "prefs" | "error"
+let cloudSyncMessage = "Готово к синхронизации";
 
 function isAppwriteConfigured() {
   const cfg = window.APPWRITE_CONFIG;
   return Boolean(cfg && cfg.endpoint && cfg.projectId && String(cfg.projectId).trim().length > 0 && typeof window.Appwrite !== "undefined");
+}
+
+function isTablesDbConfigured() {
+  const cfg = window.APPWRITE_CONFIG;
+  return Boolean(
+    isAppwriteConfigured() &&
+    cfg.databaseId && String(cfg.databaseId).trim().length > 0 &&
+    cfg.progressTableId && String(cfg.progressTableId).trim().length > 0 &&
+    typeof Appwrite.TablesDB === "function"
+  );
+}
+
+function setCloudSyncStatus(mode, msg) {
+  cloudSyncMode = mode;
+  cloudSyncMessage = msg || "";
+  const el = document.getElementById("cloud-sync-status");
+  if (!el) return;
+  el.textContent = cloudSyncMessage;
+  if (mode === "db") {
+    el.className = "text-xs px-2.5 py-1.5 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300";
+  } else if (mode === "prefs") {
+    el.className = "text-xs px-2.5 py-1.5 rounded-lg bg-amber-100/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200";
+  } else if (mode === "error") {
+    el.className = "text-xs px-2.5 py-1.5 rounded-lg bg-rose-100/80 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300";
+  } else {
+    el.className = "text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300";
+  }
 }
 
 function initAppwriteClient() {
@@ -239,6 +270,11 @@ function initAppwriteClient() {
       .setEndpoint(window.APPWRITE_CONFIG.endpoint.trim())
       .setProject(window.APPWRITE_CONFIG.projectId.trim());
     appwriteAccount = new Appwrite.Account(appwriteClient);
+    if (isTablesDbConfigured()) {
+      appwriteTablesDB = new Appwrite.TablesDB(appwriteClient);
+    } else {
+      appwriteTablesDB = null;
+    }
     updateMobileFilterSummary();
     return true;
   } catch (_) {
@@ -304,62 +340,294 @@ function scheduleCloudSync() {
   clearTimeout(cloudSyncTimer);
   cloudSyncTimer = setTimeout(() => {
     pushProgressToCloud(true);
-  }, 1200);
+  }, 1000);
+}
+
+function normalizeProgress(raw) {
+  const p = raw && typeof raw === "object" ? raw : {};
+  const answered = Number(p.answered ?? p.a) || 0;
+  const correct = Math.min(answered, Number(p.correct ?? p.c) || 0);
+  return {
+    answered,
+    correct,
+    streak: Number(p.streak ?? p.s) || 0,
+    bestStreak: Math.max(Number(p.bestStreak ?? p.bs) || 0, Number(p.streak ?? p.s) || 0),
+    mastery: p.mastery || p.m || {},
+    mistakes: p.mistakes || p.err || {},
+    topicStats: p.topicStats || p.ts || {},
+    updatedAt: Number(p.updatedAt ?? p.u) || 0
+  };
+}
+
+function mergeProgress(localRaw, cloudRaw) {
+  const local = normalizeProgress(localRaw);
+  const cloud = normalizeProgress(cloudRaw);
+
+  const mastery = { ...cloud.mastery };
+  Object.entries(local.mastery).forEach(([id, lvl]) => {
+    const l = Number(lvl) || 0;
+    const c = Number(mastery[id]) || 0;
+    mastery[id] = Math.max(l, c);
+  });
+
+  const mistakes = { ...cloud.mistakes };
+  Object.entries(local.mistakes).forEach(([id, info]) => {
+    if (!mistakes[id]) {
+      mistakes[id] = info;
+    } else {
+      const lc = Number(info && info.count) || 0;
+      const cc = Number(mistakes[id] && mistakes[id].count) || 0;
+      mistakes[id] = {
+        count: Math.max(lc, cc),
+        lastWrong: (local.updatedAt >= cloud.updatedAt ? info.lastWrong : mistakes[id].lastWrong) || info.lastWrong || mistakes[id].lastWrong || ""
+      };
+    }
+  });
+
+  const topicStats = { ...cloud.topicStats };
+  Object.entries(local.topicStats).forEach(([topic, st]) => {
+    const la = Number(st && st.answered) || 0;
+    const lc = Number(st && st.correct) || 0;
+    const prev = topicStats[topic] || { answered: 0, correct: 0 };
+    const answered = Math.max(la, Number(prev.answered) || 0);
+    const correct = Math.min(answered, Math.max(lc, Number(prev.correct) || 0));
+    topicStats[topic] = { answered, correct };
+  });
+
+  const answered = Math.max(local.answered, cloud.answered);
+  const correct = Math.min(answered, Math.max(local.correct, cloud.correct));
+  const useLocalStreak = local.answered > cloud.answered || (local.answered === cloud.answered && local.updatedAt >= cloud.updatedAt);
+
+  return {
+    answered,
+    correct,
+    streak: useLocalStreak ? local.streak : cloud.streak,
+    bestStreak: Math.max(local.bestStreak, cloud.bestStreak),
+    mastery,
+    mistakes,
+    topicStats,
+    updatedAt: Math.max(local.updatedAt, cloud.updatedAt, Date.now())
+  };
+}
+
+function getRowPermissions(userId) {
+  if (typeof Appwrite.Permission !== "function" || typeof Appwrite.Role !== "function") return undefined;
+  return [
+    Appwrite.Permission.read(Appwrite.Role.user(userId)),
+    Appwrite.Permission.update(Appwrite.Role.user(userId)),
+    Appwrite.Permission.delete(Appwrite.Role.user(userId))
+  ];
+}
+
+function formatSyncTime() {
+  return new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+function buildSessionPayload() {
+  if (isCustomBank || !Array.isArray(session.queue) || session.queue.length === 0) return null;
+  return {
+    queueIds: session.queue.map(q => q.id),
+    index: session.index,
+    mode: session.mode,
+    topic: session.topic,
+    sessionCorrect: session.sessionCorrect,
+    sessionWrong: session.sessionWrong,
+    remainingSec: session.remainingSec,
+    updatedAt: Date.now()
+  };
+}
+
+function readLocalSessionPayload() {
+  try {
+    const raw = localStorage.getItem(getSessionKey());
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && Array.isArray(parsed.queueIds) && parsed.queueIds.length > 0 ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function pushToLegacyPrefs(compactProgress) {
+  const serialized = JSON.stringify({
+    a: compactProgress.answered,
+    c: compactProgress.correct,
+    s: compactProgress.streak,
+    bs: compactProgress.bestStreak,
+    m: compactProgress.mastery,
+    err: compactProgress.mistakes,
+    ts: compactProgress.topicStats,
+    u: compactProgress.updatedAt || Date.now()
+  });
+  if (serialized.length > 60000) {
+    throw new Error("Прогресс превышает лимит Appwrite prefs (64 КБ). Создайте таблицу в Appwrite Databases.");
+  }
+  await appwriteAccount.updatePrefs({ prefs: { examProgress: serialized } });
 }
 
 async function pushProgressToCloud(silent) {
   if (!cloudUser || !appwriteAccount) return;
-  try {
-    const compact = {
-      a: progress.answered,
-      c: progress.correct,
-      s: progress.streak,
-      bs: progress.bestStreak,
-      m: progress.mastery,
-      err: progress.mistakes,
-      ts: progress.topicStats,
-      u: Date.now()
-    };
-    const serialized = JSON.stringify(compact);
-    if (serialized.length > 60000) {
-      if (!silent) showToast("Прогресс превышает лимит Appwrite prefs (64 КБ)");
+  const cfg = window.APPWRITE_CONFIG || {};
+  const nowIso = new Date().toISOString();
+  const normalized = normalizeProgress({ ...progress, updatedAt: Date.now() });
+  const sessionPayload = buildSessionPayload() || readLocalSessionPayload();
+
+  setCloudSyncStatus("syncing", "Синхронизация...");
+
+  if (appwriteTablesDB && isTablesDbConfigured()) {
+    try {
+      await appwriteTablesDB.upsertRow({
+        databaseId: cfg.databaseId.trim(),
+        tableId: cfg.progressTableId.trim(),
+        rowId: cloudUser.$id,
+        data: {
+          progressJson: JSON.stringify(normalized),
+          sessionJson: sessionPayload ? JSON.stringify(sessionPayload) : "",
+          updatedAt: nowIso
+        },
+        permissions: getRowPermissions(cloudUser.$id)
+      });
+      setCloudSyncStatus("db", `Сохранено в БД · ${formatSyncTime()}`);
+      if (!silent) showToast("Прогресс и сессия сохранены в БД Appwrite");
       return;
+    } catch (err) {
+      const code = err && err.code;
+      const msg = (err && err.message) ? err.message : String(err);
+      console.warn("Appwrite TablesDB write error:", err);
+      // Graceful fallback to account.prefs if DB/table is missing or misconfigured
+      try {
+        await pushToLegacyPrefs(normalized);
+        const hint = code === 404
+          ? `Таблица ${cfg.databaseId}/${cfg.progressTableId} не найдена — сохранено в prefs`
+          : `БД недоступна (${msg}) — сохранено в prefs`;
+        setCloudSyncStatus("prefs", hint);
+        if (!silent) showToast(hint);
+        return;
+      } catch (prefsErr) {
+        const errMsg = (prefsErr && prefsErr.message) ? prefsErr.message : "Ошибка синхронизации";
+        setCloudSyncStatus("error", `Ошибка: ${errMsg}`);
+        if (!silent) showToast(`Ошибка синхронизации: ${errMsg}`);
+        return;
+      }
     }
-    await appwriteAccount.updatePrefs({ prefs: { examProgress: serialized } });
-    if (!silent) showToast("Прогресс синхронизирован с Appwrite");
+  }
+
+  try {
+    await pushToLegacyPrefs(normalized);
+    setCloudSyncStatus("prefs", `Сохранено в prefs · ${formatSyncTime()}`);
+    if (!silent) showToast("Прогресс синхронизирован (prefs)");
   } catch (err) {
-    if (!silent) showToast("Ошибка синхронизации с Appwrite");
+    const msg = (err && err.message) ? err.message : "Ошибка синхронизации с Appwrite";
+    setCloudSyncStatus("error", `Ошибка: ${msg}`);
+    if (!silent) showToast(msg);
   }
 }
 
-async function pullProgressFromCloud() {
-  if (!cloudUser || !appwriteAccount) return;
-  try {
-    const prefs = await appwriteAccount.getPrefs();
-    if (prefs && prefs.examProgress) {
-      const d = JSON.parse(prefs.examProgress);
-      if (d && typeof d === "object") {
-        const cloudAnswered = Number(d.a) || 0;
-        if (cloudAnswered >= progress.answered) {
-          progress = {
-            answered: cloudAnswered,
-            correct: Number(d.c) || 0,
-            streak: Number(d.s) || 0,
-            bestStreak: Number(d.bs) || 0,
-            mastery: d.m || {},
-            mistakes: d.err || {},
-            topicStats: d.ts || {}
-          };
-          saveProgress(true);
-          updateMetricsBar();
-        } else {
-          await pushProgressToCloud(true);
+async function pullProgressFromCloud(opts) {
+  if (!cloudUser || !appwriteAccount) return false;
+  const forcePush = Boolean(opts && opts.forcePush);
+  const cfg = window.APPWRITE_CONFIG || {};
+  const localProgress = normalizeProgress(progress);
+  const localSession = readLocalSessionPayload();
+  let cloudProgress = null;
+  let cloudSession = null;
+  let dbRowFound = false;
+  let dbAvailable = Boolean(appwriteTablesDB && isTablesDbConfigured());
+
+  setCloudSyncStatus("syncing", "Загрузка из облака...");
+
+  // 1. Try reading from Appwrite TablesDB
+  if (dbAvailable) {
+    try {
+      const row = await appwriteTablesDB.getRow({
+        databaseId: cfg.databaseId.trim(),
+        tableId: cfg.progressTableId.trim(),
+        rowId: cloudUser.$id
+      });
+      dbRowFound = true;
+      if (row && row.progressJson) {
+        cloudProgress = normalizeProgress(JSON.parse(row.progressJson));
+      }
+      if (row && row.sessionJson) {
+        const parsedSess = JSON.parse(row.sessionJson);
+        if (parsedSess && Array.isArray(parsedSess.queueIds) && parsedSess.queueIds.length > 0) {
+          cloudSession = parsedSess;
         }
       }
-    } else if (progress.answered > 0) {
-      await pushProgressToCloud(true);
+    } catch (err) {
+      if (err && err.code === 404) {
+        const msg = String(err.message || "").toLowerCase();
+        // Row not found is normal for first migration; table/database not found means DB isn't created yet
+        if (msg.includes("database") || msg.includes("table") || msg.includes("collection")) {
+          dbAvailable = false;
+          console.warn("Appwrite TablesDB not found, falling back to prefs:", err);
+        }
+      } else {
+        dbAvailable = false;
+        console.warn("Appwrite TablesDB read error:", err);
+      }
     }
-  } catch (_) {}
+  }
+
+  // 2. If no DB row yet, migrate legacy progress from account.prefs if present
+  if (!cloudProgress) {
+    try {
+      const prefs = await appwriteAccount.getPrefs();
+      if (prefs && prefs.examProgress) {
+        cloudProgress = normalizeProgress(JSON.parse(prefs.examProgress));
+      }
+    } catch (err) {
+      console.warn("Appwrite prefs read error:", err);
+    }
+  }
+
+  // 3. Merge progress non-destructively
+  if (cloudProgress) {
+    const merged = mergeProgress(localProgress, cloudProgress);
+    progress = {
+      answered: merged.answered,
+      correct: merged.correct,
+      streak: merged.streak,
+      bestStreak: merged.bestStreak,
+      mastery: merged.mastery,
+      mistakes: merged.mistakes,
+      topicStats: merged.topicStats
+    };
+    saveProgress(true);
+    updateMetricsBar();
+
+    const localHadMore = localProgress.answered > cloudProgress.answered ||
+      Object.keys(localProgress.mastery).length > Object.keys(cloudProgress.mastery).length ||
+      Object.keys(localProgress.mistakes).length > Object.keys(cloudProgress.mistakes).length;
+
+    if (forcePush || localHadMore || (dbAvailable && !dbRowFound)) {
+      await pushProgressToCloud(true);
+    } else {
+      setCloudSyncStatus(dbAvailable ? "db" : "prefs", dbAvailable ? `Загружено из БД · ${formatSyncTime()}` : `Загружено из prefs · ${formatSyncTime()}`);
+    }
+  } else if (localProgress.answered > 0 || localSession || forcePush) {
+    await pushProgressToCloud(true);
+  } else {
+    setCloudSyncStatus(dbAvailable ? "db" : "prefs", dbAvailable ? "БД подключена · прогресс пока пуст" : "Готово (prefs)");
+  }
+
+  // 4. Restore cloud session if newer than local
+  if (cloudSession) {
+    const localTime = Number(localSession && localSession.updatedAt) || 0;
+    const cloudTime = Number(cloudSession.updatedAt) || 0;
+    if (!localSession || cloudTime > localTime) {
+      try {
+        localStorage.setItem(getSessionKey(), JSON.stringify(cloudSession));
+      } catch (_) {}
+      if (questionBank.length > 0 && restoreSessionFromPayload(cloudSession)) {
+        cloudSessionRestored = true;
+        startExamTimer();
+        renderCurrentQuestion();
+      }
+    }
+  }
+
+  return true;
 }
 
 async function checkCloudSession() {
@@ -454,7 +722,7 @@ function saveProgress(skipCloud) {
   if (!skipCloud) scheduleCloudSync();
 }
 
-function saveSessionState() {
+function saveSessionState(skipCloud) {
   try {
     if (isCustomBank) return;
     const payload = {
@@ -464,17 +732,16 @@ function saveSessionState() {
       topic: session.topic,
       sessionCorrect: session.sessionCorrect,
       sessionWrong: session.sessionWrong,
-      remainingSec: session.remainingSec
+      remainingSec: session.remainingSec,
+      updatedAt: Date.now()
     };
     localStorage.setItem(getSessionKey(), JSON.stringify(payload));
   } catch (_) {}
+  if (!skipCloud) scheduleCloudSync();
 }
 
-function restoreSessionState() {
+function restoreSessionFromPayload(s) {
   try {
-    const raw = localStorage.getItem(getSessionKey());
-    if (!raw) return false;
-    const s = JSON.parse(raw);
     if (!s || !Array.isArray(s.queueIds) || s.queueIds.length === 0) return false;
     const byId = new Map(questionBank.map(q => [q.id, q]));
     const restoredQueue = s.queueIds.map(id => byId.get(id)).filter(Boolean);
@@ -495,7 +762,18 @@ function restoreSessionState() {
     if (Array.from(topicSel.options).some(o => o.value === session.topic)) {
       topicSel.value = session.topic;
     }
+    updateMobileFilterSummary();
     return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function restoreSessionState() {
+  try {
+    const raw = localStorage.getItem(getSessionKey());
+    if (!raw) return false;
+    return restoreSessionFromPayload(JSON.parse(raw));
   } catch (_) {
     return false;
   }
@@ -644,7 +922,7 @@ function startExamTimer() {
     if (session.remainingSec > 0) {
       session.remainingSec -= 1;
       updateTimerDisplay();
-      if (session.remainingSec % 5 === 0) saveSessionState();
+      if (session.remainingSec % 5 === 0) saveSessionState(true);
     } else {
       stopExamTimer();
       showToast("Время экзамена вышло!");
@@ -1250,7 +1528,10 @@ function bindEvents() {
   document.getElementById("auth-mode-login").addEventListener("click", () => setAuthFormMode("login"));
   document.getElementById("auth-mode-register").addEventListener("click", () => setAuthFormMode("register"));
   document.getElementById("cloud-auth-form").addEventListener("submit", handleCloudAuthSubmit);
-  document.getElementById("cloud-sync-now-btn").addEventListener("click", () => pushProgressToCloud(false));
+  document.getElementById("cloud-sync-now-btn").addEventListener("click", async () => {
+    await pullProgressFromCloud({ forcePush: true });
+    await pushProgressToCloud(false);
+  });
   document.getElementById("cloud-logout-btn").addEventListener("click", handleCloudLogout);
   document.getElementById("close-users-modal-btn").addEventListener("click", () => {
     document.getElementById("users-modal").classList.add("hidden");
@@ -1282,13 +1563,14 @@ function bindEvents() {
   document.getElementById("cancel-reset-btn").addEventListener("click", () => {
     document.getElementById("reset-modal").classList.add("hidden");
   });
-  document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+  document.getElementById("confirm-reset-btn").addEventListener("click", async () => {
     progress = { answered: 0, correct: 0, streak: 0, bestStreak: 0, mistakes: {}, mastery: {}, topicStats: {} };
-    saveProgress();
+    saveProgress(true);
     clearSavedSession();
     updateMetricsBar();
     renderStatsTab();
     document.getElementById("reset-modal").classList.add("hidden");
+    await pushProgressToCloud(true);
     showToast("Прогресс сброшен");
   });
 
@@ -1390,11 +1672,13 @@ async function initApp() {
 
   await checkCloudSession();
 
-  if (restoreSessionState()) {
-    startExamTimer();
-    renderCurrentQuestion();
-  } else {
-    startSession("srs", "ALL");
+  if (!cloudSessionRestored) {
+    if (restoreSessionState()) {
+      startExamTimer();
+      renderCurrentQuestion();
+    } else {
+      startSession("srs", "ALL");
+    }
   }
 }
 
