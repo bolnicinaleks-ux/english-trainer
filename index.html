@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Тренажёр к экзамену по английскому · A2–B1</title>
+  <title>Тренажёр к экзаменам</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#4f46e5" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -23,9 +23,9 @@
     <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0">EN</span>
+          <span id="subject-badge-icon" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0">EN</span>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Английский · A2–B1</h1>
+            <h1 id="subject-title" class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Английский · A2–B1</h1>
             <p class="hidden sm:block text-xs sm:text-sm text-slate-500 dark:text-slate-400" id="bank-subtitle">Полная база: 500 вопросов · интервальное повторение и сохранение прогресса</p>
           </div>
         </div>
@@ -56,6 +56,9 @@
         <button type="button" id="theme-toggle-desktop" title="Переключить тему" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm shrink-0">🌙</button>
       </div>
     </header>
+
+    <!-- Subject Switcher -->
+    <div id="subject-switcher" class="subject-bar flex items-center gap-1.5 overflow-x-auto pt-3 pb-1" role="tablist" aria-label="Предметы"></div>
 
     <!-- Compact Metrics Bar -->
     <section class="grid grid-cols-4 gap-1.5 sm:gap-3 my-3.5 sm:my-5">
@@ -183,6 +186,97 @@
         </div>
       </div>
     </main>
+
+    <!-- TAB 1B: CARDS / TICKETS MODE -->
+    <section id="tab-cards" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 shadow-xs space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="cards-topic-filter" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <select id="cards-status-filter" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">Все статусы</option>
+              <option value="new">Не учил</option>
+              <option value="repeat">Повторить (Не знаю / Плаваю)</option>
+              <option value="hard">Не знаю</option>
+              <option value="medium">Плаваю</option>
+              <option value="known">Знаю ✓</option>
+            </select>
+            <input type="text" id="cards-search" placeholder="Поиск по тексту..." class="w-full sm:w-52 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="cards-timer-badge" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-mono text-xs font-semibold">⏱ 15:00</span>
+            <button type="button" id="cards-draw-btn" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">🎲 Случайный билет</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+          <span id="cards-progress-label">Карточка 1 из 25</span>
+          <span id="cards-counts-label">Знаю: 0 · Плаваю: 0 · Не знаю: 0</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="cards-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Ticket Draw Panel -->
+      <div id="cards-draw-panel" class="hidden bg-amber-50/70 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900/70 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-900 dark:text-amber-200">🎲 Вытянутый экзаменационный билет</h3>
+          <button type="button" id="cards-draw-close-btn" class="text-xs font-semibold text-amber-800 dark:text-amber-300 hover:underline">Закрыть</button>
+        </div>
+        <div id="cards-draw-body" class="space-y-2.5 text-sm text-slate-900 dark:text-slate-100"></div>
+      </div>
+
+      <!-- Active Card -->
+      <div id="card-view" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="card-topic-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Раздел</span>
+            <span id="card-title-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">№ 1</span>
+            <span id="card-status-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Не учил</span>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Клавиши: ← → листать</span>
+        </div>
+
+        <div id="card-text" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed space-y-2"></div>
+
+        <!-- Personal note / cheat sheet -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="card-note-toggle-btn" class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline">📝 Показать / добавить мой конспект ответа</button>
+            <span id="card-note-saved-indicator" class="text-[11px] text-emerald-600 dark:text-emerald-400 hidden">Сохранено</span>
+          </div>
+          <div id="card-note-box" class="hidden space-y-2">
+            <textarea id="card-note-input" rows="4" placeholder="Запиши сюда план ответа, даты, определения или ключевые тезисы — сохранится в облако Appwrite..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Self-assessment SRS buttons -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+          <button type="button" data-card-rate="hard" class="py-2.5 px-2 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold transition">Не знаю</button>
+          <button type="button" data-card-rate="medium" class="py-2.5 px-2 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold transition">Плаваю</button>
+          <button type="button" data-card-rate="known" class="py-2.5 px-2 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold transition">Знаю ✓</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" id="card-prev-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium disabled:opacity-35 transition">← Назад</button>
+          <button type="button" id="card-next-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold disabled:opacity-35 transition">Далее →</button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Grid -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Быстрый переход</h3>
+          <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Знаю</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Плаваю</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Не знаю</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>Не учил</span>
+          </div>
+        </div>
+        <div id="cards-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+      </div>
+    </section>
 
     <!-- TAB 2: MISTAKES -->
     <section id="tab-mistakes" class="hidden space-y-4">
@@ -363,6 +457,7 @@
   <div id="toast" class="hidden fixed bottom-20 sm:bottom-5 right-4 sm:right-5 z-50 bg-slate-900 dark:bg-indigo-600 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
 
   <script src="./config.js"></script>
+  <script src="./subjects.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

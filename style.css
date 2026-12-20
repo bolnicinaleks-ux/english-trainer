@@ -43,3 +43,26 @@ body {
   background: #1e293b;
   color: #94a3b8;
 }
+
+.math-img {
+  display: inline-block;
+  vertical-align: middle;
+  max-height: 3.6rem;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 2px;
+  border-radius: 3px;
+}
+
+.dark .math-img {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+.subject-bar::-webkit-scrollbar {
+  display: none;
+}
+.subject-bar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

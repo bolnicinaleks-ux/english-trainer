@@ -9,12 +9,33 @@ let usersState = {
   list: [{ id: "u_default", name: "Студент 1", color: "#4f46e5" }]
 };
 
-function getProgressKey(uid) {
-  return `eng_exam_trainer_v2_u_${uid || usersState.activeId}`;
+const SUBJECTS = [
+  { id: "english", short: "Английский", title: "Английский · A2–B1", badge: "EN", color: "#4f46e5", type: "quiz", file: "./data/questions.json", subtitle: "Полная база: 500 вопросов · интервальное повторение и сохранение прогресса" },
+  { id: "math", short: "Инж. матем.", title: "Инженерная математика", badge: "MA", color: "#0ea5e9", type: "quiz", file: "./data/math.json", subtitle: "650 вопросов с формулами · интервальное повторение и сохранение прогресса" },
+  { id: "kazakh", short: "Казахский B1", title: "Казахский язык · B1", badge: "KZ", color: "#10b981", type: "cards", file: "./data/kazakh_tickets.json", subtitle: "25 экзаменационных билетов · самооценка, конспекты и случайный билет" },
+  { id: "acad_writing", short: "Академ. письмо", title: "Академическое письмо", badge: "AP", color: "#8b5cf6", type: "cards", file: "./data/acad_writing.json", subtitle: "75 открытых вопросов (3 раздела) · карточки, конспекты и случайный билет" },
+  { id: "history_kz", short: "История РК", title: "История Казахстана", badge: "ИК", color: "#f59e0b", type: "cards", file: "./data/history_kz.json", subtitle: "85 вопросов (РК 1 и РК 2) · карточки, конспекты и случайный билет" }
+];
+const ACTIVE_SUBJECT_KEY = "eng_exam_trainer_active_subject_v1";
+let activeSubjectId = "english";
+const subjectDataCache = {};
+
+function getSubjectMeta(sid) {
+  return SUBJECTS.find(s => s.id === (sid || activeSubjectId)) || SUBJECTS[0];
 }
 
-function getSessionKey(uid) {
-  return `eng_exam_trainer_session_v2_u_${uid || usersState.activeId}`;
+function getProgressKey(uid, sid) {
+  const userPart = uid || usersState.activeId;
+  const sub = sid || activeSubjectId;
+  if (sub === "english") return `eng_exam_trainer_v2_u_${userPart}`;
+  return `eng_exam_trainer_v2_u_${userPart}_s_${sub}`;
+}
+
+function getSessionKey(uid, sid) {
+  const userPart = uid || usersState.activeId;
+  const sub = sid || activeSubjectId;
+  if (sub === "english") return `eng_exam_trainer_session_v2_u_${userPart}`;
+  return `eng_exam_trainer_session_v2_u_${userPart}_s_${sub}`;
 }
 
 function getActiveUser() {
@@ -441,9 +462,9 @@ function buildSessionPayload() {
   };
 }
 
-function readLocalSessionPayload() {
+function readLocalSessionPayload(sid) {
   try {
-    const raw = localStorage.getItem(getSessionKey());
+    const raw = localStorage.getItem(getSessionKey(null, sid));
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed && Array.isArray(parsed.queueIds) && parsed.queueIds.length > 0 ? parsed : null;
@@ -473,8 +494,27 @@ async function pushProgressToCloud(silent) {
   if (!cloudUser || !appwriteAccount) return;
   const cfg = window.APPWRITE_CONFIG || {};
   const nowIso = new Date().toISOString();
-  const normalized = normalizeProgress({ ...progress, updatedAt: Date.now() });
-  const sessionPayload = buildSessionPayload() || readLocalSessionPayload();
+  const isEng = activeSubjectId === "english";
+  let engProgRaw = progress;
+  if (!isEng) {
+    try {
+      const saved = localStorage.getItem(getProgressKey(null, "english"));
+      engProgRaw = saved ? JSON.parse(saved) : {};
+    } catch (_) {
+      engProgRaw = {};
+    }
+  }
+  const normalized = normalizeProgress({ ...engProgRaw, updatedAt: Date.now() });
+  const otherSubjectsProgress = typeof collectOtherSubjectsProgress === "function" ? collectOtherSubjectsProgress() : {};
+  const dbProgressPayload = Object.keys(otherSubjectsProgress).length > 0
+    ? { ...normalized, subjects: otherSubjectsProgress }
+    : normalized;
+
+  const engSessionRaw = isEng ? (buildSessionPayload() || readLocalSessionPayload()) : readLocalSessionPayload("english");
+  const otherSubjectsSessions = typeof collectOtherSubjectsSessions === "function" ? collectOtherSubjectsSessions() : {};
+  const sessionPayload = engSessionRaw
+    ? (Object.keys(otherSubjectsSessions).length > 0 ? { ...engSessionRaw, subjects: otherSubjectsSessions } : engSessionRaw)
+    : (Object.keys(otherSubjectsSessions).length > 0 ? { queueIds: [], index: 0, subjects: otherSubjectsSessions, updatedAt: Date.now() } : null);
 
   setCloudSyncStatus("syncing", "Синхронизация...");
 
@@ -485,7 +525,7 @@ async function pushProgressToCloud(silent) {
         tableId: cfg.progressTableId.trim(),
         rowId: cloudUser.$id,
         data: {
-          progressJson: JSON.stringify(normalized),
+          progressJson: JSON.stringify(dbProgressPayload),
           sessionJson: sessionPayload ? JSON.stringify(sessionPayload) : "",
           updatedAt: nowIso
         },
@@ -531,10 +571,14 @@ async function pullProgressFromCloud(opts) {
   if (!cloudUser || !appwriteAccount) return false;
   const forcePush = Boolean(opts && opts.forcePush);
   const cfg = window.APPWRITE_CONFIG || {};
-  const localProgress = normalizeProgress(progress);
-  const localSession = readLocalSessionPayload();
+  const localProgress = activeSubjectId === "english"
+    ? normalizeProgress(progress)
+    : normalizeProgress((() => { try { return JSON.parse(localStorage.getItem(getProgressKey(null, "english")) || "{}"); } catch (_) { return {}; } })());
+  const localSession = readLocalSessionPayload("english");
   let cloudProgress = null;
+  let cloudSubjectsProgress = null;
   let cloudSession = null;
+  let cloudSubjectsSessions = null;
   let dbRowFound = false;
   let dbAvailable = Boolean(appwriteTablesDB && isTablesDbConfigured());
 
@@ -550,10 +594,17 @@ async function pullProgressFromCloud(opts) {
       });
       dbRowFound = true;
       if (row && row.progressJson) {
-        cloudProgress = normalizeProgress(JSON.parse(row.progressJson));
+        const parsedRow = JSON.parse(row.progressJson);
+        cloudProgress = normalizeProgress(parsedRow);
+        if (parsedRow && parsedRow.subjects && typeof parsedRow.subjects === "object") {
+          cloudSubjectsProgress = parsedRow.subjects;
+        }
       }
       if (row && row.sessionJson) {
         const parsedSess = JSON.parse(row.sessionJson);
+        if (parsedSess && parsedSess.subjects && typeof parsedSess.subjects === "object") {
+          cloudSubjectsSessions = parsedSess.subjects;
+        }
         if (parsedSess && Array.isArray(parsedSess.queueIds) && parsedSess.queueIds.length > 0) {
           cloudSession = parsedSess;
         }
@@ -585,10 +636,16 @@ async function pullProgressFromCloud(opts) {
     }
   }
 
-  // 3. Merge progress non-destructively
+  // 3. Merge progress non-destructively (English + other subjects)
+  if (cloudSubjectsProgress && typeof mergeCloudOtherSubjectsProgress === "function") {
+    mergeCloudOtherSubjectsProgress(cloudSubjectsProgress);
+  }
+  if (cloudSubjectsSessions && typeof mergeCloudOtherSubjectsSessions === "function") {
+    mergeCloudOtherSubjectsSessions(cloudSubjectsSessions);
+  }
   if (cloudProgress) {
     const merged = mergeProgress(localProgress, cloudProgress);
-    progress = {
+    const engMerged = {
       answered: merged.answered,
       correct: merged.correct,
       streak: merged.streak,
@@ -597,8 +654,11 @@ async function pullProgressFromCloud(opts) {
       mistakes: merged.mistakes,
       topicStats: merged.topicStats
     };
-    saveProgress(true);
-    updateMetricsBar();
+    try { localStorage.setItem(getProgressKey(null, "english"), JSON.stringify(engMerged)); } catch (_) {}
+    if (activeSubjectId === "english") {
+      progress = engMerged;
+      updateMetricsBar();
+    }
 
     const localHadMore = localProgress.answered > cloudProgress.answered ||
       Object.keys(localProgress.mastery).length > Object.keys(cloudProgress.mastery).length ||
@@ -615,15 +675,15 @@ async function pullProgressFromCloud(opts) {
     setCloudSyncStatus(dbAvailable ? "db" : "prefs", dbAvailable ? "БД подключена · прогресс пока пуст" : "Готово (prefs)");
   }
 
-  // 4. Restore cloud session if newer than local
+  // 4. Restore cloud English session if newer than local
   if (cloudSession) {
     const localTime = Number(localSession && localSession.updatedAt) || 0;
     const cloudTime = Number(cloudSession.updatedAt) || 0;
     if (!localSession || cloudTime > localTime) {
       try {
-        localStorage.setItem(getSessionKey(), JSON.stringify(cloudSession));
+        localStorage.setItem(getSessionKey(null, "english"), JSON.stringify(cloudSession));
       } catch (_) {}
-      if (questionBank.length > 0 && restoreSessionFromPayload(cloudSession)) {
+      if (activeSubjectId === "english" && questionBank.length > 0 && restoreSessionFromPayload(cloudSession)) {
         cloudSessionRestored = true;
         startExamTimer();
         renderCurrentQuestion();
@@ -845,8 +905,14 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatRichText(text) {
+  return escapeHtml(text)
+    .replace(/___/g, '<span class="blank-slot">&nbsp;</span>')
+    .replace(/\[\[IMG:([a-zA-Z0-9_.-]+)\]\]/g, '<img class="math-img" src="./data/math_media/$1" alt="формула" loading="lazy" />');
+}
+
 function formatQuestionText(qText) {
-  return escapeHtml(qText).replace(/___/g, '<span class="blank-slot">&nbsp;</span>');
+  return formatRichText(qText);
 }
 
 function getMasteryLevel(id) {
@@ -1067,12 +1133,11 @@ function renderCurrentQuestion() {
   const mapped = item.options.map((text, idx) => ({ text, isCorrect: idx === 0 }));
   session.currentOptions = shouldShuffleOpts ? shuffle(mapped) : mapped;
 
-  const optsContainer = document.getElementById("q-options");
-  optsContainer.innerHTML = session.currentOptions.map((opt, i) => `
+  document.getElementById("q-options").innerHTML = session.currentOptions.map((opt, i) => `
     <button type="button" data-opt-index="${i}" class="option-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 flex items-center justify-between gap-3 text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">
       <span class="flex items-center gap-3">
         <span class="kbd-hint">${i + 1}</span>
-        <span>${escapeHtml(opt.text)}</span>
+        <span>${formatRichText(opt.text)}</span>
       </span>
       <span class="opt-icon text-sm font-bold"></span>
     </button>
@@ -1286,7 +1351,7 @@ function renderSummary() {
     wrongBox.innerHTML = `<div class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Разбор ошибок этой сессии:</div>` +
       session.sessionWrongItems.map(w => `
         <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/30 text-sm">
-          <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(w.item.q)}</div>
+          <div class="font-medium text-slate-900 dark:text-white">${formatRichText(w.item.q)}</div>
           <div class="mt-1 text-xs flex flex-wrap gap-3">
             <span class="text-rose-700 dark:text-rose-300">Ваш ответ: <b>${escapeHtml(w.chosen)}</b></span>
             <span class="text-emerald-700 dark:text-emerald-300">Ключ: <b>${escapeHtml(w.correct)}</b></span>
@@ -1323,10 +1388,10 @@ function renderMistakesTab() {
           <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">Ошибок: ${info.count}</span>
           ${item.bug ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">Опечатка в базе</span>' : ''}
         </div>
-        <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">${escapeHtml(item.q)}</div>
+        <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">${formatRichText(item.q)}</div>
         <div class="text-xs flex flex-wrap gap-4">
-          <span class="text-rose-600 dark:text-rose-400">Последний промах: <b>${escapeHtml(info.lastWrong)}</b></span>
-          <span class="text-emerald-700 dark:text-emerald-400">Правильный ключ: <b>${escapeHtml(item.options[0])}</b></span>
+          <span class="text-rose-600 dark:text-rose-400">Последний промах: <b>${formatRichText(info.lastWrong)}</b></span>
+          <span class="text-emerald-700 dark:text-emerald-400">Правильный ключ: <b>${formatRichText(item.options[0])}</b></span>
         </div>
         <div class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(item.tip || "")}</div>
       </div>
@@ -1435,8 +1500,8 @@ function renderBankTab() {
           </div>
           <span class="text-xs text-slate-400">${q.page ? 'Стр. ' + q.page : 'Импорт'}</span>
         </div>
-        <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(q.q)}</div>
-        ${showAns ? `<div class="text-xs text-emerald-700 dark:text-emerald-400">Ключ: <b>${escapeHtml(q.options[0])}</b> <span class="text-slate-400">· ${escapeHtml(q.options.slice(1).join(", "))}</span></div><div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(q.tip || "")}</div>` : ""}
+        <div class="font-medium text-slate-900 dark:text-white">${formatRichText(q.q)}</div>
+        ${showAns ? `<div class="text-xs text-emerald-700 dark:text-emerald-400">Ключ: <b>${formatRichText(q.options[0])}</b> <span class="text-slate-400">· ${q.options.slice(1).map(formatRichText).join(", ")}</span></div><div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(q.tip || "")}</div>` : ""}
       </div>
     `;
   }).join("");
@@ -1761,6 +1826,18 @@ async function initApp() {
   questionBank = defaultQuestions.map(q => ({ ...q }));
   populateTopicSelects();
   updateMetricsBar();
+
+  if (typeof renderSubjectSwitcher === "function") renderSubjectSwitcher();
+  if (typeof bindCardsEvents === "function") bindCardsEvents();
+
+  if (typeof restoreActiveSubject === "function") {
+    const restored = restoreActiveSubject();
+    if (restored && restored !== "english") {
+      await checkCloudSession();
+      await switchSubject(restored, true);
+      return;
+    }
+  }
 
   await checkCloudSession();
 
