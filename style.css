@@ -47,16 +47,18 @@ body {
 .math-img {
   display: inline-block;
   vertical-align: middle;
-  max-height: 3.6rem;
+  max-height: 5.5rem;
   max-width: 100%;
   width: auto;
   height: auto;
-  margin: 0 2px;
+  margin: 2px 3px;
   border-radius: 3px;
+  mix-blend-mode: multiply;
 }
 
 .dark .math-img {
   filter: invert(0.92) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
 
 .subject-bar::-webkit-scrollbar {
