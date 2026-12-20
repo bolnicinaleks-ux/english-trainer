@@ -148,7 +148,7 @@
             <span id="q-mastery-badge" class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Новый</span>
             <span id="q-bug-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">Опечатка в базе</span>
           </div>
-          <span class="text-xs text-slate-400 hidden sm:inline">Клавиши: 1–5 выбор · Enter далее</span>
+          <span class="text-xs text-slate-400 hidden sm:inline">Клавиши: 1–5 выбор · ← → навигация · Enter далее</span>
         </div>
 
         <h2 id="q-text" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">Загрузка базы вопросов...</h2>
@@ -160,9 +160,12 @@
         <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed"></div>
 
         <!-- Actions (Sticky bottom bar on mobile) -->
-        <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-lg sm:shadow-none sm:static sm:bg-transparent sm:dark:bg-transparent sm:backdrop-blur-none sm:border-slate-100 sm:dark:border-slate-800 sm:px-0 sm:py-0 sm:pt-4 sm:mt-6">
-          <button type="button" id="skip-btn" class="px-3.5 py-2.5 sm:py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 sm:bg-transparent sm:dark:bg-transparent hover:text-slate-900 dark:hover:text-white sm:hover:bg-slate-100 sm:dark:hover:bg-slate-800 transition">Пропустить</button>
-          <button type="button" id="next-btn" disabled class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-xs">Следующий вопрос →</button>
+        <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2 sm:gap-3 shadow-lg sm:shadow-none sm:static sm:bg-transparent sm:dark:bg-transparent sm:backdrop-blur-none sm:border-slate-100 sm:dark:border-slate-800 sm:px-0 sm:py-0 sm:pt-4 sm:mt-6">
+          <div class="flex items-center gap-2">
+            <button type="button" id="prev-btn" disabled class="px-3 py-2.5 sm:py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition whitespace-nowrap">← Назад</button>
+            <button type="button" id="skip-btn" class="px-3 py-2.5 sm:py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 sm:bg-transparent sm:dark:bg-transparent hover:text-slate-900 dark:hover:text-white sm:hover:bg-slate-100 sm:dark:hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed transition whitespace-nowrap">Пропустить</button>
+          </div>
+          <button type="button" id="next-btn" disabled class="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-xs whitespace-nowrap">Следующий вопрос →</button>
         </div>
       </div>
 

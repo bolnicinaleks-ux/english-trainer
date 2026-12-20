@@ -209,10 +209,12 @@ let progress = {
 let session = {
   queue: [],
   index: 0,
+  maxIndex: 0,
   mode: "srs",
   topic: "ALL",
   currentOptions: [],
   answeredCurrent: false,
+  history: {}, // questionId -> { chosenText, isRight }
   sessionCorrect: 0,
   sessionWrong: 0,
   sessionWrongItems: [],
@@ -428,8 +430,10 @@ function buildSessionPayload() {
   return {
     queueIds: session.queue.map(q => q.id),
     index: session.index,
+    maxIndex: Math.max(session.maxIndex || 0, session.index),
     mode: session.mode,
     topic: session.topic,
+    history: session.history || {},
     sessionCorrect: session.sessionCorrect,
     sessionWrong: session.sessionWrong,
     remainingSec: session.remainingSec,
@@ -728,8 +732,10 @@ function saveSessionState(skipCloud) {
     const payload = {
       queueIds: session.queue.map(q => q.id),
       index: session.index,
+      maxIndex: Math.max(session.maxIndex || 0, session.index),
       mode: session.mode,
       topic: session.topic,
+      history: session.history || {},
       sessionCorrect: session.sessionCorrect,
       sessionWrong: session.sessionWrong,
       remainingSec: session.remainingSec,
@@ -749,8 +755,10 @@ function restoreSessionFromPayload(s) {
 
     session.queue = restoredQueue;
     session.index = Math.max(0, Number(s.index) || 0);
+    session.maxIndex = Math.max(session.index, Number(s.maxIndex) || 0);
     session.mode = s.mode || "srs";
     session.topic = s.topic || "ALL";
+    session.history = (s.history && typeof s.history === "object") ? s.history : {};
     session.sessionCorrect = Number(s.sessionCorrect) || 0;
     session.sessionWrong = Number(s.sessionWrong) || 0;
     session.sessionWrongItems = [];
@@ -941,6 +949,8 @@ function startSession(overrideMode, overrideTopic) {
   session.mode = modeSel.value;
   session.topic = topicSel.value;
   session.index = 0;
+  session.maxIndex = 0;
+  session.history = {};
   session.sessionCorrect = 0;
   session.sessionWrong = 0;
   session.sessionWrongItems = [];
@@ -1013,6 +1023,8 @@ function renderCurrentQuestion() {
     document.getElementById("q-feedback").classList.add("hidden");
     document.getElementById("next-btn").disabled = true;
     document.getElementById("skip-btn").disabled = true;
+    const prevBtnEmpty = document.getElementById("prev-btn");
+    if (prevBtnEmpty) prevBtnEmpty.disabled = true;
     document.getElementById("session-progress-label").textContent = "0 из 0";
     document.getElementById("session-progress-bar").style.width = "0%";
     return;
@@ -1067,13 +1079,71 @@ function renderCurrentQuestion() {
   `).join("");
 
   const feedback = document.getElementById("q-feedback");
-  feedback.classList.add("hidden");
-  feedback.innerHTML = "";
-
+  const prevBtn = document.getElementById("prev-btn");
   const nextBtn = document.getElementById("next-btn");
-  nextBtn.disabled = true;
+  const skipBtn = document.getElementById("skip-btn");
+
+  if (prevBtn) prevBtn.disabled = session.index <= 0;
   nextBtn.textContent = session.index === total - 1 ? "Показать итог →" : "Следующий вопрос →";
-  document.getElementById("skip-btn").disabled = false;
+
+  const histEntry = session.history && session.history[item.id];
+  const isReviewMode = Boolean(histEntry) || session.index < (session.maxIndex || 0);
+
+  if (isReviewMode) {
+    session.answeredCurrent = true;
+    const correctText = item.options[0];
+    const mistakeInfo = progress.mistakes[item.id];
+    const chosenText = histEntry ? histEntry.chosenText : (mistakeInfo ? mistakeInfo.lastWrong : null);
+    const isRight = histEntry ? Boolean(histEntry.isRight) : !mistakeInfo;
+
+    const buttons = document.querySelectorAll("#q-options button");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      const opt = session.currentOptions[idx];
+      const icon = btn.querySelector(".opt-icon");
+      if (session.mode === "exam") {
+        if (chosenText && opt.text === chosenText) {
+          btn.classList.remove("border-slate-200", "dark:border-slate-700", "bg-white", "dark:bg-slate-800/70");
+          btn.classList.add("border-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/70", "text-indigo-900", "dark:text-indigo-200");
+          icon.textContent = "Выбрано";
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      } else {
+        if (opt.isCorrect) {
+          btn.classList.remove("border-slate-200", "dark:border-slate-700", "bg-white", "dark:bg-slate-800/70");
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "dark:bg-emerald-950/60", "text-emerald-900", "dark:text-emerald-200");
+          icon.textContent = "✓";
+        } else if (!isRight && chosenText && opt.text === chosenText) {
+          btn.classList.remove("border-slate-200", "dark:border-slate-700", "bg-white", "dark:bg-slate-800/70");
+          btn.classList.add("border-rose-500", "bg-rose-50", "dark:bg-rose-950/60", "text-rose-900", "dark:text-rose-200");
+          icon.textContent = "✕";
+        } else {
+          btn.classList.add("opacity-55");
+        }
+      }
+    });
+
+    if (session.mode !== "exam") {
+      feedback.className = isRight
+        ? "mt-5 p-4 rounded-xl border text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+        : "mt-5 p-4 rounded-xl border text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200";
+      feedback.innerHTML = isRight
+        ? `<div class="font-semibold mb-0.5">Просмотр · Верно</div><div>${escapeHtml(item.tip || "Правильный ключ из базы.")}</div>`
+        : `<div class="font-semibold mb-0.5">Просмотр · Ошибка · Ключ в базе: <span class="underline">${escapeHtml(correctText)}</span></div><div>${escapeHtml(item.tip || "Запомните этот вариант из базы.")}</div>`;
+    } else {
+      feedback.classList.add("hidden");
+      feedback.innerHTML = "";
+    }
+
+    nextBtn.disabled = false;
+    skipBtn.disabled = true;
+  } else {
+    feedback.classList.add("hidden");
+    feedback.innerHTML = "";
+    nextBtn.disabled = true;
+    skipBtn.disabled = false;
+  }
 }
 
 function handleAnswer(optIndex) {
@@ -1085,6 +1155,10 @@ function handleAnswer(optIndex) {
   const item = session.queue[session.index];
   const correctText = item.options[0];
   const isRight = chosen.isCorrect;
+
+  if (!session.history) session.history = {};
+  session.history[item.id] = { chosenText: chosen.text, isRight };
+  session.maxIndex = Math.max(session.maxIndex || 0, session.index + 1);
 
   progress.answered += 1;
   if (!progress.topicStats[item.topic]) {
@@ -1162,9 +1236,19 @@ function handleAnswer(optIndex) {
   document.getElementById("skip-btn").disabled = true;
 }
 
+function prevQuestion() {
+  if (session.index > 0) {
+    session.maxIndex = Math.max(session.maxIndex || 0, session.index);
+    session.index -= 1;
+    saveSessionState(true);
+    renderCurrentQuestion();
+  }
+}
+
 function nextQuestion() {
   if (session.index < session.queue.length) {
     session.index += 1;
+    session.maxIndex = Math.max(session.maxIndex || 0, session.index);
     saveSessionState();
     renderCurrentQuestion();
   }
@@ -1426,6 +1510,8 @@ function bindEvents() {
     handleAnswer(Number(btn.dataset.optIndex));
   });
 
+  const prevBtn = document.getElementById("prev-btn");
+  if (prevBtn) prevBtn.addEventListener("click", prevQuestion);
   document.getElementById("next-btn").addEventListener("click", nextQuestion);
   document.getElementById("skip-btn").addEventListener("click", skipQuestion);
   document.getElementById("summary-restart-btn").addEventListener("click", () => startSession());
@@ -1635,6 +1721,12 @@ function bindEvents() {
     if (e.key >= "1" && e.key <= "5" && !session.answeredCurrent) {
       const idx = Number(e.key) - 1;
       if (idx < session.currentOptions.length) handleAnswer(idx);
+    } else if (e.key === "ArrowLeft" && session.index > 0) {
+      e.preventDefault();
+      prevQuestion();
+    } else if (e.key === "ArrowRight" && session.answeredCurrent) {
+      e.preventDefault();
+      nextQuestion();
     } else if ((e.key === "Enter" || e.key === " ") && session.answeredCurrent) {
       e.preventDefault();
       nextQuestion();
