@@ -196,12 +196,18 @@ function applyCardsFilter(keepItemId) {
 }
 
 function renderCardContent(item) {
+  let html = "";
   if (Array.isArray(item.items) && item.items.length > 0) {
-    return `<ol class="list-decimal list-inside space-y-2 text-base font-medium text-slate-900 dark:text-white">` +
+    html = `<ol class="list-decimal list-inside space-y-2 text-base font-medium text-slate-900 dark:text-white">` +
       item.items.map(line => `<li class="leading-relaxed">${escapeHtml(line)}</li>`).join("") +
       `</ol>`;
+  } else {
+    html = `<div>${escapeHtml(item.q || "")}</div>`;
   }
-  return `<div>${escapeHtml(item.q || "")}</div>`;
+  if (item.sourceUrl && /^https:\/\/docs\.google\.com\//.test(item.sourceUrl)) {
+    html += `<div class="mt-3"><a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Открыть презентацию лекции ↗</a></div>`;
+  }
+  return html;
 }
 
 function renderCardsGrid() {
@@ -314,12 +320,16 @@ function startCardsTimer(minutes) {
 
 function drawRandomTicket() {
   if (cardsState.items.length === 0) return;
-  const topics = Array.from(new Set(cardsState.items.map(i => i.topic)));
+  const meta = getSubjectMeta(activeSubjectId);
+  let topics = Array.from(new Set(cardsState.items.map(i => i.topic)));
   const picked = [];
   if (topics.length === 1) {
     const idx = Math.floor(Math.random() * cardsState.items.length);
     picked.push(cardsState.items[idx]);
   } else {
+    if (meta.ticketSize && topics.length > meta.ticketSize) {
+      topics = shuffle(topics).slice(0, meta.ticketSize);
+    }
     topics.forEach(t => {
       const pool = cardsState.items.filter(i => i.topic === t);
       if (pool.length > 0) {

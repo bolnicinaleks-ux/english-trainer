@@ -1,0 +1,674 @@
+[
+  {
+    "id": "soc_l1_1",
+    "topic": "Лекция 1",
+    "number": 1,
+    "title": "Лекция 1 · Вопрос 1",
+    "q": "Что такое социология? Какие вопросы изучает социология?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1jTg_HIRIyU2-93kho_tChgkxNy7uy_b2krAhhSnYbSE/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l1_2",
+    "topic": "Лекция 1",
+    "number": 2,
+    "title": "Лекция 1 · Вопрос 2",
+    "q": "Чем социология отличается от других наук?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1jTg_HIRIyU2-93kho_tChgkxNy7uy_b2krAhhSnYbSE/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l1_3",
+    "topic": "Лекция 1",
+    "number": 3,
+    "title": "Лекция 1 · Вопрос 3",
+    "q": "Объясните основные идеи социологии.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1jTg_HIRIyU2-93kho_tChgkxNy7uy_b2krAhhSnYbSE/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l1_4",
+    "topic": "Лекция 1",
+    "number": 4,
+    "title": "Лекция 1 · Вопрос 4",
+    "q": "Объясните понятие социологического воображения, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1jTg_HIRIyU2-93kho_tChgkxNy7uy_b2krAhhSnYbSE/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l1_5",
+    "topic": "Лекция 1",
+    "number": 5,
+    "title": "Лекция 1 · Вопрос 5",
+    "q": "На каких уровнях проводят анализ социологи? Приведите примеры к каждому уровню.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1jTg_HIRIyU2-93kho_tChgkxNy7uy_b2krAhhSnYbSE/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_1",
+    "topic": "Лекция 2",
+    "number": 6,
+    "title": "Лекция 2 · Вопрос 1",
+    "q": "Объясните суть теории символического взаимодействия, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_2",
+    "topic": "Лекция 2",
+    "number": 7,
+    "title": "Лекция 2 · Вопрос 2",
+    "q": "Объясните суть теории рационального выбора / обмена, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_3",
+    "topic": "Лекция 2",
+    "number": 8,
+    "title": "Лекция 2 · Вопрос 3",
+    "q": "Объясните суть теории структурного функционализма, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_4",
+    "topic": "Лекция 2",
+    "number": 9,
+    "title": "Лекция 2 · Вопрос 4",
+    "q": "Объясните суть теории конфликта Карла Маркса, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_5",
+    "topic": "Лекция 2",
+    "number": 10,
+    "title": "Лекция 2 · Вопрос 5",
+    "q": "Объясните суть теории феминизма, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l2_6",
+    "topic": "Лекция 2",
+    "number": 11,
+    "title": "Лекция 2 · Вопрос 6",
+    "q": "Объясните суть постколониальной теории, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1pcn1BusEx5ek__cfiCDxKwJKSPmDegjoGJfQQ6vwkqg/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_1",
+    "topic": "Лекция 3",
+    "number": 12,
+    "title": "Лекция 3 · Вопрос 1",
+    "q": "Объясните понятия этноцентризма и культурного релятивизма. Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_2",
+    "topic": "Лекция 3",
+    "number": 13,
+    "title": "Лекция 3 · Вопрос 2",
+    "q": "Объясните теорию моды Георга Зиммеля. Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_3",
+    "topic": "Лекция 3",
+    "number": 14,
+    "title": "Лекция 3 · Вопрос 3",
+    "q": "Объясните понятие денежного соперничества Торстейна Веблена, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_4",
+    "topic": "Лекция 3",
+    "number": 15,
+    "title": "Лекция 3 · Вопрос 4",
+    "q": "Объясните понятие демонстративного потребления Торстейна Веблена, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_5",
+    "topic": "Лекция 3",
+    "number": 16,
+    "title": "Лекция 3 · Вопрос 5",
+    "q": "Объясните понятие демонстративного досуга Торстейна Веблена, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_6",
+    "topic": "Лекция 3",
+    "number": 17,
+    "title": "Лекция 3 · Вопрос 6",
+    "q": "Объясните понятия культурного и экономического капитала Пьера Бурдье. В чем их различия?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l3_7",
+    "topic": "Лекция 3",
+    "number": 18,
+    "title": "Лекция 3 · Вопрос 7",
+    "q": "Как П. Бурдье связывал вкус и социально-экономическое положение? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1S7fC_Wp8-ZI-LdJEj5dp9TCiZLDmsePzcSeew4Ll794/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l4_1",
+    "topic": "Лекция 4",
+    "number": 19,
+    "title": "Лекция 4 · Вопрос 1",
+    "q": "Объясните понятие первичной и вторичной социализации, ресоциализации и негативной социализации. Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1WhdeVo2shCnZ48lVpfwzQktyAN6tjnSVjlvPVToGf_o/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l4_2",
+    "topic": "Лекция 4",
+    "number": 20,
+    "title": "Лекция 4 · Вопрос 2",
+    "q": "Объясните теорию «зеркального Я» Чарльза Кули. Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1WhdeVo2shCnZ48lVpfwzQktyAN6tjnSVjlvPVToGf_o/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l4_3",
+    "topic": "Лекция 4",
+    "number": 21,
+    "title": "Лекция 4 · Вопрос 3",
+    "q": "Через какие три стадии развивается «Я» по Дж. Г. Миду?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1WhdeVo2shCnZ48lVpfwzQktyAN6tjnSVjlvPVToGf_o/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l4_4",
+    "topic": "Лекция 4",
+    "number": 22,
+    "title": "Лекция 4 · Вопрос 4",
+    "q": "Опишите кейсы изолированных от общества детей Анны и Изабель. Каковы выводы после сравнения этих кейсов?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1WhdeVo2shCnZ48lVpfwzQktyAN6tjnSVjlvPVToGf_o/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l4_5",
+    "topic": "Лекция 4",
+    "number": 23,
+    "title": "Лекция 4 · Вопрос 5",
+    "q": "Распишите кейс Анны Дельви. Какая теория может его объяснить?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1WhdeVo2shCnZ48lVpfwzQktyAN6tjnSVjlvPVToGf_o/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l5_1",
+    "topic": "Лекция 5",
+    "number": 24,
+    "title": "Лекция 5 · Вопрос 1",
+    "q": "Объясните теорию о силе слабых связей Грановеттера. Как эта теория применима сегодня? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/13lyTWNjoi4WhApWKDwHLRbBrLDETrt31zjyGf1RaBiw/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l5_2",
+    "topic": "Лекция 5",
+    "number": 25,
+    "title": "Лекция 5 · Вопрос 2",
+    "q": "Как создавались социальные связи раньше и сейчас?",
+    "sourceUrl": "https://docs.google.com/presentation/d/13lyTWNjoi4WhApWKDwHLRbBrLDETrt31zjyGf1RaBiw/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l5_3",
+    "topic": "Лекция 5",
+    "number": 26,
+    "title": "Лекция 5 · Вопрос 3",
+    "q": "Дайте определение киберкомьюнити.",
+    "sourceUrl": "https://docs.google.com/presentation/d/13lyTWNjoi4WhApWKDwHLRbBrLDETrt31zjyGf1RaBiw/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l5_4",
+    "topic": "Лекция 5",
+    "number": 27,
+    "title": "Лекция 5 · Вопрос 4",
+    "q": "Дайте определение и приведите примеры цифрового неравенства.",
+    "sourceUrl": "https://docs.google.com/presentation/d/13lyTWNjoi4WhApWKDwHLRbBrLDETrt31zjyGf1RaBiw/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l5_5",
+    "topic": "Лекция 5",
+    "number": 28,
+    "title": "Лекция 5 · Вопрос 5",
+    "q": "Как алгоритмы соцсетей повлияли на общество? Приведите конкретные примеры и проанализируйте их с точки зрения социологии.",
+    "sourceUrl": "https://docs.google.com/presentation/d/13lyTWNjoi4WhApWKDwHLRbBrLDETrt31zjyGf1RaBiw/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l6_1",
+    "topic": "Лекция 6",
+    "number": 29,
+    "title": "Лекция 6 · Вопрос 1",
+    "q": "Что такое девиация? Приведите примеры девиантного поведения.",
+    "sourceUrl": "https://docs.google.com/presentation/d/129_1TL8x-6DP6Nf1FL0JdQRu5bavBXw02lRXrXKjeUY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l6_2",
+    "topic": "Лекция 6",
+    "number": 30,
+    "title": "Лекция 6 · Вопрос 2",
+    "q": "Применяя теорию символического взаимодействия, объясните, почему люди совершают девиантные поступки.",
+    "sourceUrl": "https://docs.google.com/presentation/d/129_1TL8x-6DP6Nf1FL0JdQRu5bavBXw02lRXrXKjeUY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l6_3",
+    "topic": "Лекция 6",
+    "number": 31,
+    "title": "Лекция 6 · Вопрос 3",
+    "q": "Перечислите цели тюрем.",
+    "sourceUrl": "https://docs.google.com/presentation/d/129_1TL8x-6DP6Nf1FL0JdQRu5bavBXw02lRXrXKjeUY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l6_4",
+    "topic": "Лекция 6",
+    "number": 32,
+    "title": "Лекция 6 · Вопрос 4",
+    "q": "Объясните одну из изученных теорий социального контроля, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/129_1TL8x-6DP6Nf1FL0JdQRu5bavBXw02lRXrXKjeUY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l6_5",
+    "topic": "Лекция 6",
+    "number": 33,
+    "title": "Лекция 6 · Вопрос 5",
+    "q": "Объясните понятие «паноптикум» Мишеля Фуко. Как он проявляется в современном обществе?",
+    "sourceUrl": "https://docs.google.com/presentation/d/129_1TL8x-6DP6Nf1FL0JdQRu5bavBXw02lRXrXKjeUY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_1",
+    "topic": "Лекция 7",
+    "number": 34,
+    "title": "Лекция 7 · Вопрос 1",
+    "q": "Объясните понятие меритократии. Для кого эта система работает, а для кого нет? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_2",
+    "topic": "Лекция 7",
+    "number": 35,
+    "title": "Лекция 7 · Вопрос 2",
+    "q": "Что означает «неравенство стартовых условий»? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_3",
+    "topic": "Лекция 7",
+    "number": 36,
+    "title": "Лекция 7 · Вопрос 3",
+    "q": "Распишите виды социальной мобильности, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_4",
+    "topic": "Лекция 7",
+    "number": 37,
+    "title": "Лекция 7 · Вопрос 4",
+    "q": "Назовите типы бедности в социологии и дайте определения с примерами.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_5",
+    "topic": "Лекция 7",
+    "number": 38,
+    "title": "Лекция 7 · Вопрос 5",
+    "q": "Объясните понятие «ресурсное проклятие», приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_6",
+    "topic": "Лекция 7",
+    "number": 39,
+    "title": "Лекция 7 · Вопрос 6",
+    "q": "Распишите проблему современного рабства и причины его существования.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l7_7",
+    "topic": "Лекция 7",
+    "number": 40,
+    "title": "Лекция 7 · Вопрос 7",
+    "q": "Коротко опишите суть документального фильма «Алматинские трущобы: бедность, грязь и нищета». Почему герои фильма оказались в такой ситуации? Кто или что может им помочь?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1UINOqNkMs-f_1c8vpTVEXVLIsEM1nz32kV5k9vrxOVs/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_1",
+    "topic": "Лекция 8",
+    "number": 41,
+    "title": "Лекция 8 · Вопрос 1",
+    "q": "В чем отличие пола и гендера?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_2",
+    "topic": "Лекция 8",
+    "number": 42,
+    "title": "Лекция 8 · Вопрос 2",
+    "q": "Что такое гендерная социализация? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_3",
+    "topic": "Лекция 8",
+    "number": 43,
+    "title": "Лекция 8 · Вопрос 3",
+    "q": "В чем отличие социальной и гендерной ролей?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_4",
+    "topic": "Лекция 8",
+    "number": 44,
+    "title": "Лекция 8 · Вопрос 4",
+    "q": "Как гендерные нормы могут ограничивать мужчин?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_5",
+    "topic": "Лекция 8",
+    "number": 45,
+    "title": "Лекция 8 · Вопрос 5",
+    "q": "Почему существует гендерный разрыв в оплате труда?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_6",
+    "topic": "Лекция 8",
+    "number": 46,
+    "title": "Лекция 8 · Вопрос 6",
+    "q": "Объясните понятие «материнский штраф». Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_7",
+    "topic": "Лекция 8",
+    "number": 47,
+    "title": "Лекция 8 · Вопрос 7",
+    "q": "Объясните понятие интерсекциональности.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_8",
+    "topic": "Лекция 8",
+    "number": 48,
+    "title": "Лекция 8 · Вопрос 8",
+    "q": "Что такое стеклянный потолок и стеклянный эскалатор?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l8_9",
+    "topic": "Лекция 8",
+    "number": 49,
+    "title": "Лекция 8 · Вопрос 9",
+    "q": "Как проявляется неравенство гендерных ролей? (Нужно дать определения второй, третьей смены и тд)",
+    "sourceUrl": "https://docs.google.com/presentation/d/1lykVMOZarLQHWbWcWPgZFNtNs_rqJaAfZ-4KwDiUJms/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l9_1",
+    "topic": "Лекция 9",
+    "number": 50,
+    "title": "Лекция 9 · Вопрос 1",
+    "q": "Что такое семья в социологии и какие у нее функции?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1oYrLWaPGcdhY7P7KNeB9guqS-Aks-H2nWqxktGlmU80/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l9_2",
+    "topic": "Лекция 9",
+    "number": 51,
+    "title": "Лекция 9 · Вопрос 2",
+    "q": "Опишите проблемы мусульманских браков.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1oYrLWaPGcdhY7P7KNeB9guqS-Aks-H2nWqxktGlmU80/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l9_3",
+    "topic": "Лекция 9",
+    "number": 52,
+    "title": "Лекция 9 · Вопрос 3",
+    "q": "Почему люди сегодня позже вступают в брак и заводят детей? Почему падает уровень рождаемости?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1oYrLWaPGcdhY7P7KNeB9guqS-Aks-H2nWqxktGlmU80/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l9_4",
+    "topic": "Лекция 9",
+    "number": 53,
+    "title": "Лекция 9 · Вопрос 4",
+    "q": "Опишите проблему интенсивного родительства.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1oYrLWaPGcdhY7P7KNeB9guqS-Aks-H2nWqxktGlmU80/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l9_5",
+    "topic": "Лекция 9",
+    "number": 54,
+    "title": "Лекция 9 · Вопрос 5",
+    "q": "Почему регионы Казахстана отличаются по рождаемости и смертности?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1oYrLWaPGcdhY7P7KNeB9guqS-Aks-H2nWqxktGlmU80/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_1",
+    "topic": "Лекция 10",
+    "number": 55,
+    "title": "Лекция 10 · Вопрос 1",
+    "q": "Какие функции выполняет образование?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_2",
+    "topic": "Лекция 10",
+    "number": 56,
+    "title": "Лекция 10 · Вопрос 2",
+    "q": "Почему образование можно рассматривать как инвестицию в человеческий капитал?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_3",
+    "topic": "Лекция 10",
+    "number": 57,
+    "title": "Лекция 10 · Вопрос 3",
+    "q": "Почему и как образование может воспроизводить социальное неравенство?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_4",
+    "topic": "Лекция 10",
+    "number": 58,
+    "title": "Лекция 10 · Вопрос 4",
+    "q": "Как осуществляется социальный контроль через образование?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_5",
+    "topic": "Лекция 10",
+    "number": 59,
+    "title": "Лекция 10 · Вопрос 5",
+    "q": "Как изменится рынок труда к 2030 году? Какие навыки будут наиболее ценными?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l10_6",
+    "topic": "Лекция 10",
+    "number": 60,
+    "title": "Лекция 10 · Вопрос 6",
+    "q": "Объясните понятие гиг-экономики, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1GoLayDJI9k7zkrHjc4BP8cn0rkISLKm5fNS4hUmtVpY/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_1",
+    "topic": "Лекция 11",
+    "number": 61,
+    "title": "Лекция 11 · Вопрос 1",
+    "q": "Перечислите актуальные темы социологии здравоохранения.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_2",
+    "topic": "Лекция 11",
+    "number": 62,
+    "title": "Лекция 11 · Вопрос 2",
+    "q": "Какие факторы влияют на продолжительность жизни и почему?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_3",
+    "topic": "Лекция 11",
+    "number": 63,
+    "title": "Лекция 11 · Вопрос 3",
+    "q": "Как осуществляется социальный контроль через институт медицины?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_4",
+    "topic": "Лекция 11",
+    "number": 64,
+    "title": "Лекция 11 · Вопрос 4",
+    "q": "Что такое медикализация? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_5",
+    "topic": "Лекция 11",
+    "number": 65,
+    "title": "Лекция 11 · Вопрос 5",
+    "q": "Что такое социальное конструирование здоровья? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_6",
+    "topic": "Лекция 11",
+    "number": 66,
+    "title": "Лекция 11 · Вопрос 6",
+    "q": "Почему насилие — социальная проблема?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_7",
+    "topic": "Лекция 11",
+    "number": 67,
+    "title": "Лекция 11 · Вопрос 7",
+    "q": "Опишите проблему гендерного насилия. С чего оно начинается и к чему приводит?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_8",
+    "topic": "Лекция 11",
+    "number": 68,
+    "title": "Лекция 11 · Вопрос 8",
+    "q": "Как поп-культура нормализует гендерное насилие? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_9",
+    "topic": "Лекция 11",
+    "number": 69,
+    "title": "Лекция 11 · Вопрос 9",
+    "q": "Как пандемия COVID-19 повлияла на общество?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_10",
+    "topic": "Лекция 11",
+    "number": 70,
+    "title": "Лекция 11 · Вопрос 10",
+    "q": "Какие группы людей оказались наиболее уязвимыми во время пандемии COVID-19 и с какими проблемами они столкнулись?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_11",
+    "topic": "Лекция 11",
+    "number": 71,
+    "title": "Лекция 11 · Вопрос 11",
+    "q": "Опишите проблему расизма во время пандемии COVID-19. Почему они происходили?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l11_12",
+    "topic": "Лекция 11",
+    "number": 72,
+    "title": "Лекция 11 · Вопрос 12",
+    "q": "Как пандемия COVID-19 повлияла на домашнее насилие?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1sOszJI4jYXlxivZzGs_QHrldcSY7bfKxxygh0AFCXWk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_1",
+    "topic": "Лекция 12",
+    "number": 73,
+    "title": "Лекция 12 · Вопрос 1",
+    "q": "Объясните систему смыслов в религии, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_2",
+    "topic": "Лекция 12",
+    "number": 74,
+    "title": "Лекция 12 · Вопрос 2",
+    "q": "Объясните систему принадлежности в религии, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_3",
+    "topic": "Лекция 12",
+    "number": 75,
+    "title": "Лекция 12 · Вопрос 3",
+    "q": "Объясните структурную систему в религии, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_4",
+    "topic": "Лекция 12",
+    "number": 76,
+    "title": "Лекция 12 · Вопрос 4",
+    "q": "Через какие понятия Эмиль Дюркгейм объяснял религию? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_5",
+    "topic": "Лекция 12",
+    "number": 77,
+    "title": "Лекция 12 · Вопрос 5",
+    "q": "Перечислите и объясните функции религии, приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_6",
+    "topic": "Лекция 12",
+    "number": 78,
+    "title": "Лекция 12 · Вопрос 6",
+    "q": "Объясните суть протестантской этики по Максу Веберу.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_7",
+    "topic": "Лекция 12",
+    "number": 79,
+    "title": "Лекция 12 · Вопрос 7",
+    "q": "Как осуществляется социальный контроль через религию? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l12_8",
+    "topic": "Лекция 12",
+    "number": 80,
+    "title": "Лекция 12 · Вопрос 8",
+    "q": "Как религия влияет на образ жизни? Приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1s5Erp50HWcl5RjEnpZ1KroA-tHwLZQycugCXFvn2FVk/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l13_1",
+    "topic": "Лекция 13",
+    "number": 81,
+    "title": "Лекция 13 · Вопрос 1",
+    "q": "Объясните мир-системную теорию с примерами.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1IXIYTBM3i-iLIWngAX93g9Ubchwsu7NboPB4gyyL7Xc/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l13_2",
+    "topic": "Лекция 13",
+    "number": 82,
+    "title": "Лекция 13 · Вопрос 2",
+    "q": "Что такое быстрая мода и каковы ее последствия для людей и окружающей среды?",
+    "sourceUrl": "https://docs.google.com/presentation/d/1IXIYTBM3i-iLIWngAX93g9Ubchwsu7NboPB4gyyL7Xc/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l13_3",
+    "topic": "Лекция 13",
+    "number": 83,
+    "title": "Лекция 13 · Вопрос 3",
+    "q": "Объясните понятие «гринвошинг» с примерами.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1IXIYTBM3i-iLIWngAX93g9Ubchwsu7NboPB4gyyL7Xc/edit?usp=drivesdk"
+  },
+  {
+    "id": "soc_l13_4",
+    "topic": "Лекция 13",
+    "number": 84,
+    "title": "Лекция 13 · Вопрос 4",
+    "q": "Перечислите сферы, на которые распространяется коммерциализация (со всех лекций). Дайте определения понятиям и приведите примеры.",
+    "sourceUrl": "https://docs.google.com/presentation/d/1IXIYTBM3i-iLIWngAX93g9Ubchwsu7NboPB4gyyL7Xc/edit?usp=drivesdk"
+  }
+]

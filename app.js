@@ -14,7 +14,8 @@ const SUBJECTS = [
   { id: "math", short: "Инж. матем.", title: "Инженерная математика", badge: "MA", color: "#0ea5e9", type: "quiz", file: "./data/math.json", subtitle: "650 вопросов с формулами · интервальное повторение и сохранение прогресса" },
   { id: "kazakh", short: "Казахский B1", title: "Казахский язык · B1", badge: "KZ", color: "#10b981", type: "cards", file: "./data/kazakh_tickets.json", subtitle: "25 экзаменационных билетов · самооценка, конспекты и случайный билет" },
   { id: "acad_writing", short: "Академ. письмо", title: "Академическое письмо", badge: "AP", color: "#8b5cf6", type: "cards", file: "./data/acad_writing.json", subtitle: "75 открытых вопросов (3 раздела) · карточки, конспекты и случайный билет" },
-  { id: "history_kz", short: "История РК", title: "История Казахстана", badge: "ИК", color: "#f59e0b", type: "cards", file: "./data/history_kz.json", subtitle: "85 вопросов (РК 1 и РК 2) · карточки, конспекты и случайный билет" }
+  { id: "history_kz", short: "История РК", title: "История Казахстана", badge: "ИК", color: "#f59e0b", type: "cards", file: "./data/history_kz.json", subtitle: "85 вопросов (РК 1 и РК 2) · карточки, конспекты и случайный билет" },
+  { id: "sociology", short: "Социология", title: "Социология", badge: "СО", color: "#ec4899", type: "cards", ticketSize: 3, file: "./data/sociology.json", subtitle: "84 вопроса (13 лекций) · письменный билет по 3 вопроса с разных лекций" }
 ];
 const ACTIVE_SUBJECT_KEY = "eng_exam_trainer_active_subject_v1";
 let activeSubjectId = "english";
