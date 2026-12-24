@@ -464,48 +464,103 @@
         </div>
         <button type="button" id="close-math-cheatsheet-btn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-xl leading-none">×</button>
       </div>
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <div class="space-y-1.5">
-          <div class="font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide text-[11px]">1. Матрицы и СЛАУ (~18%)</div>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Размер и сложение:</b> A(m×n) имеет m·n эл. Складывать/вычитать можно только матрицы <b>одинакового</b> размера: (A±B)ᵢⱼ = Aᵢⱼ ± Bᵢⱼ.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Транспонирование Aᵀ:</b> строки ↔ столбцы. Если A: 2×3, то Aᵀ: 3×2. Умножение k·A умножает <b>каждый</b> элемент на k.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Определитель 2×2:</b> det([[a,b],[c,d]]) = <b>a·d − b·c</b>. Обратная матрица есть ⇔ det(A) ≠ 0.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Крамер / СЛАУ:</b> x = Δₓ / Δ, y = Δᵧ / Δ, z = Δ_z / Δ (при Δ ≠ 0). Ранг r(A) = число ненулевых строк после Гаусса.</div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+        <div class="space-y-2">
+          <div class="font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide text-[11px]">1. Матрицы (таблицы с числами)</div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Сколько элементов и где они</div>
+              <div class="text-slate-600 dark:text-slate-300">Размер <b>строки × столбцы</b>. У элемента <code>a₂₃</code> первая цифра — строка, вторая — столбец.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> матрица 3×4 → 3×4 = <b>12 чисел</b>. <code>a₂₃</code> — 2-я строка, 3-й столбец.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Сложение, вычитание, умножение на число</div>
+              <div class="text-slate-600 dark:text-slate-300">Просто складывай/вычитай числа на <b>одних и тех же местах</b>. Размеры должны совпадать!</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> 2 × [1, 3] = <b>[2, 6]</b> (умножаем каждое число).</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Транспонирование Aᵀ</div>
+              <div class="text-slate-600 dark:text-slate-300">Поверни таблицу: <b>строки становятся столбцами</b>. Размеры меняются местами.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> было 2×3 → стало <b>3×2</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Определитель 2×2 (крест-накрест)</div>
+              <div class="text-slate-600 dark:text-slate-300">Перемножь числа по <b>главной</b> диагонали (↘) и вычти <b>вторую</b> (↙).</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> |2 3; 4 5| = 2×5 − 3×4 = 10 − 12 = <b>−2</b>.</div>
+            </div>
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wide text-[11px]">2. Векторы (~20%)</div>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Длина вектора:</b> |a| = <b>√(x² + y² + z²)</b>. Координаты AB = (x₂−x₁; y₂−y₁; z₂−z₁).</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Скалярное произведение:</b> a·b = <b>x₁x₂ + y₁y₂ + z₁z₂</b> = |a|·|b|·cos φ.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Угол и условия:</b> a ⊥ b ⇔ <b>a·b = 0</b>. Векторы коллинеарны ⇔ x₁/x₂ = y₁/y₂ = z₁/z₂.</div>
+        <div class="space-y-2">
+          <div class="font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wide text-[11px]">2. Векторы (стрелки с координатами)</div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Сложение и умножение на число</div>
+              <div class="text-slate-600 dark:text-slate-300">Делай действие <b>отдельно для x, y, z</b>.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> (2; −1; 3) + (1; 4; −2) = (2+1; −1+4; 3−2) = <b>(3; 3; 1)</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Длина вектора |a|</div>
+              <div class="text-slate-600 dark:text-slate-300">Возведи все числа в <b>квадрат</b>, сложи и возьми <b>корень √</b>. (Для |a|² корень НЕ берём!)</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> (3; 4; 0) → √(9 + 16 + 0) = √25 = <b>5</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1 sm:col-span-2">
+              <div class="font-bold text-slate-900 dark:text-white">Скалярное произведение a · b (получается одно число!)</div>
+              <div class="text-slate-600 dark:text-slate-300">Перемножь пары <b>x·x, y·y, z·z</b> и всё <b>сложи</b>. Если вышел <b>0</b> → векторы под углом 90° (перпендикулярны).</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> (1; 2; 3) · (4; 5; 6) = 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = <b>32</b>.</div>
+            </div>
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide text-[11px]">3. Аналитическая геометрия (~20%)</div>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Точки и прямая:</b> d = √((x₂−x₁)² + (y₂−y₁)²). Середина: ((x₁+x₂)/2; (y₁+y₂)/2). Угловой коэф.: k = (y₂−y₁)/(x₂−x₁).</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Окружность и эллипс:</b> (x−a)² + (y−b)² = R² (центр (a;b), радиус R). Эллипс: x²/a² + y²/b² = 1 (полуоси a, b).</div>
-            <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/70 sm:col-span-2"><b class="text-amber-900 dark:text-amber-200">Парабола y² = 2px:</b> фокус F(p/2; 0), директриса x = −p/2. <span class="text-amber-800 dark:text-amber-300"><b>Осторожно в тесте:</b> в m331 (y²=12x) ключом стоит x=−6, в m332 (y²=14x) — (7;0) — авторы перепутали p и p/2.</span></div>
+        <div class="space-y-2">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide text-[11px]">3. Точки, прямая, окружность</div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Середина отрезка AB</div>
+              <div class="text-slate-600 dark:text-slate-300">Просто найди <b>среднее</b>: сложи x и подели на 2, сложи y и подели на 2.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> A(−5; −3), B(−3; −1) → (−8/2; −4/2) = <b>(−4; −2)</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Расстояние между точками</div>
+              <div class="text-slate-600 dark:text-slate-300">Вычти координаты (на сколько сдвинулись), возведи в квадрат, сложи, возьми <b>√</b>.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> A(−4; −2), B(−2; 1) → сдвиг (2; 3) → √(4+9) = <b>√13</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Окружность: центр и радиус</div>
+              <div class="text-slate-600 dark:text-slate-300">Внутри скобок знак <b>переворачиваем</b> (было +4 → центр −4). Справа стоит <b>R²</b> → берём <b>√</b>!</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> (x+4)² + (y+2)² = 4 → центр <b>(−4; −2)</b>, R = √4 = <b>2</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Подставить x в формулу f(x)</div>
+              <div class="text-slate-600 dark:text-slate-300">Замени все буквы <code>x</code> на данное число и посчитай. Помни: <b>любое число в степени 0 = 1</b>.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> f(x) = eˣ + 1 при x = 0 → e⁰ + 1 = 1 + 1 = <b>2</b>.</div>
+            </div>
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wide text-[11px]">4. Пределы и производные (~11%)</div>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Пределы:</b> при x→∞ дели на старшую степень x (если степени равны → отношение старших коэф.). lim(x→0) sin(x)/x = <b>1</b>. lim(x→∞)(1+1/x)ˣ = <b>e</b>.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Производные:</b> (xⁿ)′ = <b>n·xⁿ⁻¹</b> · (eˣ)′ = eˣ · (ln x)′ = 1/x · (sin x)′ = cos x · (cos x)′ = −sin x. Правила: (uv)′ = <b>u′v + uv′</b>, (u/v)′ = (u′v − uv′)/v².</div>
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="font-bold text-rose-700 dark:text-rose-300 uppercase tracking-wide text-[11px]">5. Интегралы и вероятность (~10%)</div>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Интегралы:</b> ∫xⁿ dx = <b>xⁿ⁺¹/(n+1) + C</b> (n≠−1) · ∫dx/x = ln|x| + C · ∫eˣ dx = eˣ + C · ∫dx/√(a²−x²) = arcsin(x/a) + C.</div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Вероятность:</b> P(A) = <b>m / n</b>. Противоположное: P(Ā) = 1 − P(A). Независимые вместе: P(A∩B) = <b>P(A)·P(B)</b>.</div>
+        <div class="space-y-2">
+          <div class="font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wide text-[11px]">4. Пределы, производные, интегралы, вероятность</div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Предел при x → ∞ и sin(kx)/x</div>
+              <div class="text-slate-600 dark:text-slate-300">При x→∞ смотри на <b>самую большую степень x</b>: дели числа перед ней. У <code>sin(kx)/x</code> при x→0 ответ просто <b>k</b>!</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> lim sin(3x)/x = <b>3</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Производная степени (запомни 1 трюк)</div>
+              <div class="text-slate-600 dark:text-slate-300">Спусти степень <b>вперёд</b>, а саму степень уменьши <b>на 1</b>. Производная обычного числа = <b>0</b>.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> (x³)′ = <b>3x²</b> · (5)′ = <b>0</b> · (eˣ)′ = <b>eˣ</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Интеграл (наоборот от производной)</div>
+              <div class="text-slate-600 dark:text-slate-300">Увеличь степень <b>на 1</b>, поделись на новую степень и <b>всегда допиши + C</b>!</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> ∫x² dx = <b>x³/3 + C</b> · ∫dx/x = <b>ln|x| + C</b>.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">Вероятность (2 формулы)</div>
+              <div class="text-slate-600 dark:text-slate-300">Нужные ÷ все. А «и то, <b>и</b> другое вместе» — <b>перемножаем</b> вероятности.</div>
+              <div class="text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><b>Пример:</b> 184 из 200 → 184/200 = <b>0,92</b>. Оба сразу: 0,02×0,05 = <b>0,001</b>.</div>
+            </div>
           </div>
         </div>
       </div>
