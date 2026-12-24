@@ -123,6 +123,7 @@
               <input type="checkbox" id="shuffle-questions-toggle" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span>Мешать вопросы</span>
             </label>
+            <button type="button" id="math-cheatsheet-btn" class="hidden px-3 py-1.5 rounded-lg bg-sky-100 dark:bg-sky-900/50 hover:bg-sky-200 dark:hover:bg-sky-800/60 text-sky-800 dark:text-sky-200 font-semibold text-xs transition">📐 Шпаргалка (15 формул)</button>
             <button type="button" id="restart-session-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs transition">Новая сессия</button>
           </div>
         </div>
@@ -449,6 +450,64 @@
       <div class="flex justify-end gap-2.5 pt-2">
         <button type="button" id="cancel-reset-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">Отмена</button>
         <button type="button" id="confirm-reset-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Math Cheat Sheet Modal -->
+  <div id="math-cheatsheet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">📐 Шпаргалка: 15 главных формул</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Закрывает ~90% вопросов экзамена по инженерной математике</p>
+        </div>
+        <button type="button" id="close-math-cheatsheet-btn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-xl leading-none">×</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <div class="space-y-1.5">
+          <div class="font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide text-[11px]">1. Матрицы и СЛАУ (~18%)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Размер и сложение:</b> A(m×n) имеет m·n эл. Складывать/вычитать можно только матрицы <b>одинакового</b> размера: (A±B)ᵢⱼ = Aᵢⱼ ± Bᵢⱼ.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Транспонирование Aᵀ:</b> строки ↔ столбцы. Если A: 2×3, то Aᵀ: 3×2. Умножение k·A умножает <b>каждый</b> элемент на k.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Определитель 2×2:</b> det([[a,b],[c,d]]) = <b>a·d − b·c</b>. Обратная матрица есть ⇔ det(A) ≠ 0.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Крамер / СЛАУ:</b> x = Δₓ / Δ, y = Δᵧ / Δ, z = Δ_z / Δ (при Δ ≠ 0). Ранг r(A) = число ненулевых строк после Гаусса.</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wide text-[11px]">2. Векторы (~20%)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Длина вектора:</b> |a| = <b>√(x² + y² + z²)</b>. Координаты AB = (x₂−x₁; y₂−y₁; z₂−z₁).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Скалярное произведение:</b> a·b = <b>x₁x₂ + y₁y₂ + z₁z₂</b> = |a|·|b|·cos φ.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Угол и условия:</b> a ⊥ b ⇔ <b>a·b = 0</b>. Векторы коллинеарны ⇔ x₁/x₂ = y₁/y₂ = z₁/z₂.</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide text-[11px]">3. Аналитическая геометрия (~20%)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Точки и прямая:</b> d = √((x₂−x₁)² + (y₂−y₁)²). Середина: ((x₁+x₂)/2; (y₁+y₂)/2). Угловой коэф.: k = (y₂−y₁)/(x₂−x₁).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Окружность и эллипс:</b> (x−a)² + (y−b)² = R² (центр (a;b), радиус R). Эллипс: x²/a² + y²/b² = 1 (полуоси a, b).</div>
+            <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/70 sm:col-span-2"><b class="text-amber-900 dark:text-amber-200">Парабола y² = 2px:</b> фокус F(p/2; 0), директриса x = −p/2. <span class="text-amber-800 dark:text-amber-300"><b>Осторожно в тесте:</b> в m331 (y²=12x) ключом стоит x=−6, в m332 (y²=14x) — (7;0) — авторы перепутали p и p/2.</span></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wide text-[11px]">4. Пределы и производные (~11%)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Пределы:</b> при x→∞ дели на старшую степень x (если степени равны → отношение старших коэф.). lim(x→0) sin(x)/x = <b>1</b>. lim(x→∞)(1+1/x)ˣ = <b>e</b>.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Производные:</b> (xⁿ)′ = <b>n·xⁿ⁻¹</b> · (eˣ)′ = eˣ · (ln x)′ = 1/x · (sin x)′ = cos x · (cos x)′ = −sin x. Правила: (uv)′ = <b>u′v + uv′</b>, (u/v)′ = (u′v − uv′)/v².</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-bold text-rose-700 dark:text-rose-300 uppercase tracking-wide text-[11px]">5. Интегралы и вероятность (~10%)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Интегралы:</b> ∫xⁿ dx = <b>xⁿ⁺¹/(n+1) + C</b> (n≠−1) · ∫dx/x = ln|x| + C · ∫eˣ dx = eˣ + C · ∫dx/√(a²−x²) = arcsin(x/a) + C.</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><b class="text-slate-900 dark:text-white">Вероятность:</b> P(A) = <b>m / n</b>. Противоположное: P(Ā) = 1 − P(A). Независимые вместе: P(A∩B) = <b>P(A)·P(B)</b>.</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

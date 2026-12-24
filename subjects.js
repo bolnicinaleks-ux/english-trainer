@@ -462,6 +462,21 @@ function bindCardsEvents() {
     applyCardsFilter(id);
     document.getElementById("card-view").scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
+  const openSheetBtn = document.getElementById("math-cheatsheet-btn");
+  const sheetModal = document.getElementById("math-cheatsheet-modal");
+  const closeSheetBtn = document.getElementById("close-math-cheatsheet-btn");
+  if (openSheetBtn && sheetModal) {
+    openSheetBtn.addEventListener("click", () => sheetModal.classList.remove("hidden"));
+  }
+  if (closeSheetBtn && sheetModal) {
+    closeSheetBtn.addEventListener("click", () => sheetModal.classList.add("hidden"));
+  }
+  if (sheetModal) {
+    sheetModal.addEventListener("click", e => {
+      if (e.target === sheetModal) sheetModal.classList.add("hidden");
+    });
+  }
+
   document.getElementById("cards-grid").addEventListener("click", handleJump);
   document.getElementById("cards-draw-body").addEventListener("click", handleJump);
 }
@@ -488,6 +503,8 @@ async function switchSubject(sid, isInitial) {
   renderSubjectSwitcher();
   updateSubjectHeader(meta);
   document.getElementById("cards-draw-panel").classList.add("hidden");
+  const sheetBtn = document.getElementById("math-cheatsheet-btn");
+  if (sheetBtn) sheetBtn.classList.toggle("hidden", meta.id !== "math");
 
   try {
     const data = await fetchSubjectData(meta);
