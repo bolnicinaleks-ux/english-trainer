@@ -504,7 +504,7 @@ async function switchSubject(sid, isInitial) {
   updateSubjectHeader(meta);
   document.getElementById("cards-draw-panel").classList.add("hidden");
   const sheetBtn = document.getElementById("math-cheatsheet-btn");
-  if (sheetBtn) sheetBtn.classList.toggle("hidden", meta.id !== "math");
+  if (sheetBtn) sheetBtn.classList.toggle("hidden", meta.id !== "math" && meta.id !== "math_express");
 
   try {
     const data = await fetchSubjectData(meta);
