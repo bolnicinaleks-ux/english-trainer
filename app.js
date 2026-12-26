@@ -16,6 +16,7 @@ const SUBJECTS = [
   { id: "kazakh", short: "Казахский B1", title: "Казахский язык · B1", badge: "KZ", color: "#10b981", type: "cards", file: "./data/kazakh_tickets.json", subtitle: "25 экзаменационных билетов · самооценка, конспекты и случайный билет" },
   { id: "acad_writing", short: "Академ. письмо", title: "Академическое письмо", badge: "AP", color: "#8b5cf6", type: "cards", file: "./data/acad_writing.json", subtitle: "75 открытых вопросов (3 раздела) · карточки, конспекты и случайный билет" },
   { id: "history_kz", short: "История РК", title: "История Казахстана", badge: "ИК", color: "#f59e0b", type: "cards", file: "./data/history_kz.json", subtitle: "85 вопросов (РК 1 и РК 2) · карточки, конспекты и случайный билет" },
+  { id: "history_kz_exam", short: "История 90", title: "История Казахстана (Экзамен 2026)", badge: "90", color: "#d97706", type: "cards", ticketSize: 3, file: "./data/history_kz_exam.json", subtitle: "90 официальных билетов (Кокшетау 2026) · прогон по билетам с ИИ" },
   { id: "sociology", short: "Социология", title: "Социология", badge: "СО", color: "#ec4899", type: "cards", ticketSize: 3, file: "./data/sociology.json", subtitle: "84 вопроса (13 лекций) · письменный билет по 3 вопроса с разных лекций" },
   { id: "ai", short: "Основы ИИ", title: "Основы ИИ", badge: "AI", color: "#14b8a6", type: "quiz", file: "./data/ai.json", subtitle: "300 вопросов (15 тем) · с объяснениями и интервальным повторением" }
 ];
@@ -301,6 +302,7 @@ function initAppwriteClient() {
     } else {
       appwriteTablesDB = null;
     }
+    if (typeof initAiTutorClient === "function") initAiTutorClient();
     updateMobileFilterSummary();
     return true;
   } catch (_) {
@@ -704,10 +706,12 @@ async function checkCloudSession() {
     renderUserHeader();
     updateCloudUI();
     await pullProgressFromCloud();
+    if (typeof refreshAiAccessState === "function") refreshAiAccessState();
   } catch (_) {
     cloudUser = null;
     renderUserHeader();
     updateCloudUI();
+    if (typeof refreshAiAccessState === "function") refreshAiAccessState();
   }
 }
 
@@ -738,6 +742,7 @@ async function handleCloudAuthSubmit(e) {
     renderUserHeader();
     updateCloudUI();
     await pullProgressFromCloud();
+    if (typeof refreshAiAccessState === "function") refreshAiAccessState();
     document.getElementById("users-modal").classList.add("hidden");
     document.getElementById("auth-password-input").value = "";
     showToast(`Добро пожаловать, ${cloudUser.name || cloudUser.email}!`);
@@ -758,6 +763,7 @@ async function handleCloudLogout() {
   cloudUser = null;
   renderUserHeader();
   updateCloudUI();
+  if (typeof refreshAiAccessState === "function") refreshAiAccessState();
   showToast("Вы вышли из аккаунта");
 }
 
@@ -1832,6 +1838,7 @@ async function initApp() {
 
   if (typeof renderSubjectSwitcher === "function") renderSubjectSwitcher();
   if (typeof bindCardsEvents === "function") bindCardsEvents();
+  if (typeof bindAiTutorEvents === "function") bindAiTutorEvents();
 
   if (typeof restoreActiveSubject === "function") {
     const restored = restoreActiveSubject();

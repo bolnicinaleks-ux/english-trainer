@@ -284,6 +284,7 @@ function renderCardsView() {
   prevBtn.disabled = cardsState.index <= 0;
   nextBtn.disabled = cardsState.index >= total - 1;
   renderCardsGrid();
+  if (typeof renderAiChatMessages === "function") renderAiChatMessages();
 }
 
 function stopCardsTimer() {
