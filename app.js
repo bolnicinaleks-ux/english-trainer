@@ -11,7 +11,7 @@ let usersState = {
 
 const SUBJECTS = [
   { id: "english", short: "Английский", title: "Английский · A2–B1", badge: "EN", color: "#4f46e5", type: "quiz", file: "./data/questions.json", subtitle: "Полная база: 500 вопросов · интервальное повторение и сохранение прогресса" },
-  { id: "math_express", short: "⚡ Матем. 30", title: "Математика · Экспресс (30 задач)", badge: "⚡", color: "#f97316", type: "quiz", file: "./data/math_express.json", subtitle: "30 главных типов задач с пошаговыми разборами · ~20 минут на весь круг" },
+  { id: "math_express", short: "Матем. 30", title: "Математика · Экспресс (30 задач)", badge: "⚡", color: "#f97316", type: "quiz", file: "./data/math_express.json", subtitle: "30 главных типов задач с пошаговыми разборами · ~20 минут на весь круг" },
   { id: "math", short: "Инж. матем.", title: "Инженерная математика", badge: "MA", color: "#0ea5e9", type: "quiz", file: "./data/math.json", subtitle: "650 вопросов с формулами · интервальное повторение и сохранение прогресса" },
   { id: "kazakh", short: "Казахский B1", title: "Казахский язык · B1", badge: "KZ", color: "#10b981", type: "cards", file: "./data/kazakh_tickets.json", subtitle: "25 экзаменационных билетов · самооценка, конспекты и случайный билет" },
   { id: "acad_writing", short: "Академ. письмо", title: "Академическое письмо", badge: "AP", color: "#8b5cf6", type: "cards", file: "./data/acad_writing.json", subtitle: "75 открытых вопросов (3 раздела) · карточки, конспекты и случайный билет" },
