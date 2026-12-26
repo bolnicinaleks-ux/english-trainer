@@ -79,7 +79,7 @@ export default async ({ req, res, error }) => {
     const caller = await appwriteFetch(endpoint, projectId, apiKey, `/users/${encodeURIComponent(callerId)}`);
     const callerLabels = Array.isArray(caller.labels) ? caller.labels : [];
     const isAdmin = callerLabels.includes("admin");
-    const hasAiAccess = isAdmin || callerLabels.includes("ai_access");
+    const hasAiAccess = isAdmin || callerLabels.includes("aiaccess");
 
     // 1. Check current user privileges
     if (action === "me" || req.path === "/me") {
@@ -108,7 +108,7 @@ export default async ({ req, res, error }) => {
           email: u.email || "",
           labels: lbls,
           isAdmin: lbls.includes("admin"),
-          hasAiAccess: lbls.includes("admin") || lbls.includes("ai_access")
+          hasAiAccess: lbls.includes("admin") || lbls.includes("aiaccess")
         };
       });
       return json(res, 200, { ok: true, users });
@@ -127,8 +127,8 @@ export default async ({ req, res, error }) => {
       const target = await appwriteFetch(endpoint, projectId, apiKey, `/users/${encodeURIComponent(targetId)}`);
       const existing = Array.isArray(target.labels) ? target.labels : [];
       const nextSet = new Set(existing);
-      if (grant) nextSet.add("ai_access");
-      else nextSet.delete("ai_access");
+      if (grant) nextSet.add("aiaccess");
+      else nextSet.delete("aiaccess");
       const updated = await appwriteFetch(
         endpoint,
         projectId,
@@ -145,7 +145,7 @@ export default async ({ req, res, error }) => {
         userId: targetId,
         labels: nextLabels,
         isAdmin: nextLabels.includes("admin"),
-        hasAiAccess: nextLabels.includes("admin") || nextLabels.includes("ai_access")
+        hasAiAccess: nextLabels.includes("admin") || nextLabels.includes("aiaccess")
       });
     }
 
