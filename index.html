@@ -206,7 +206,6 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="cards-timer-badge" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-mono text-xs font-semibold">⏱ 15:00</span>
-            <button type="button" id="ai-drill-mode-btn" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">🤖 Прогон вразброс</button>
             <button type="button" id="cards-draw-btn" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">🎲 Случайный билет</button>
           </div>
         </div>
@@ -216,6 +215,100 @@
         </div>
         <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
           <div id="cards-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- AI Exam Studio Launch Bar -->
+      <div id="ai-studio-launch-bar" class="ai-studio-launch rounded-2xl border border-teal-200/80 dark:border-teal-800/70 p-3.5 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 flex items-center justify-center text-lg shadow-xs shrink-0">🤖</div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">ИИ-Студия экзамена</h3>
+              <span id="ai-tutor-access-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Проверка...</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Устный экзамен с оценкой 0–10, блиц, разбор с нуля, голосовой ответ и авто-шпаргалка в конспект</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="ai-tutor-toggle-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">🤖 Открыть ИИ-Студию</button>
+          <button type="button" id="ai-drill-mode-btn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 hover:bg-teal-50 dark:hover:bg-teal-950/60 text-teal-800 dark:text-teal-200 text-xs sm:text-sm font-semibold transition">🎲 Прогон вразброс</button>
+        </div>
+      </div>
+
+      <!-- AI Exam Studio Workspace -->
+      <div id="ai-tutor-box" class="ai-studio-shell hidden bg-white dark:bg-slate-900 rounded-2xl border border-teal-200 dark:border-teal-900/70 shadow-sm overflow-hidden">
+        <!-- Studio Header -->
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">🎓</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">ИИ-Студия</span>
+                <span id="ai-studio-ticket-badge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 truncate max-w-[200px] sm:max-w-xs">Билет</span>
+                <span id="ai-studio-model-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="ai-studio-expand-btn" title="Развернуть на весь экран" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-400 text-slate-700 dark:text-slate-200 text-xs font-medium transition">⛶ Фокус</button>
+            <button type="button" id="ai-studio-close-btn" title="Свернуть студию" class="w-8 h-8 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-lg leading-none flex items-center justify-center transition">×</button>
+          </div>
+        </div>
+
+        <!-- Locked / Auth Notice -->
+        <div id="ai-tutor-locked" class="hidden p-5 sm:p-6 text-center space-y-3">
+          <div id="ai-tutor-locked-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-w-md mx-auto"></div>
+          <button type="button" id="ai-studio-login-btn" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">Войти в аккаунт Appwrite</button>
+        </div>
+
+        <!-- Active Studio Body -->
+        <div id="ai-tutor-active" class="hidden">
+          <!-- Session Stats Strip -->
+          <div class="px-4 sm:px-5 py-2.5 bg-teal-50/50 dark:bg-teal-950/20 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-700 dark:text-slate-200 font-medium">
+              <span id="ai-studio-ticket-short" class="font-semibold text-slate-900 dark:text-white truncate max-w-[220px] sm:max-w-sm">Билет № 1</span>
+              <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
+              <span>Пройдено с ИИ: <strong id="ai-stat-count" class="text-teal-700 dark:text-teal-300">0</strong></span>
+              <span class="text-slate-300 dark:text-slate-700">•</span>
+              <span>Средний балл: <strong id="ai-stat-avg" class="text-amber-600 dark:text-amber-400">★ —/10</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="ai-next-random-btn" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">⏭ Следующий случайный</button>
+              <button type="button" id="ai-tutor-clear-btn" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-rose-400 hover:text-rose-600 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 text-xs font-medium transition">Очистить</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Ticket Preview (helpful in full-focus mode) -->
+          <details id="ai-studio-ticket-details" class="border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 shrink-0">
+            <summary class="px-4 sm:px-5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none hover:text-indigo-600 dark:hover:text-indigo-400">📋 Текст текущего билета</summary>
+            <div id="ai-studio-ticket-preview" class="px-4 sm:px-5 pb-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed max-h-36 overflow-y-auto"></div>
+          </details>
+
+          <!-- 4-Mode Pill Tabs & Quick Starters -->
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-slate-800 space-y-2.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Режимы ИИ-Студии">
+              <button type="button" role="tab" aria-selected="true" data-ai-mode="oral_exam" class="ai-mode-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-teal-400">🎓 Устный экзамен</button>
+              <button type="button" role="tab" aria-selected="false" data-ai-mode="blitz" class="ai-mode-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-teal-400">⚡ Блиц</button>
+              <button type="button" role="tab" aria-selected="false" data-ai-mode="coach" class="ai-mode-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-teal-400">🧭 С нуля</button>
+              <button type="button" role="tab" aria-selected="false" data-ai-mode="cheat_sheet" class="ai-mode-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-teal-400">📄 Шпаргалка</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-ai-quick="start" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">▶ Начать режим</button>
+              <button type="button" data-ai-quick="hint" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">💡 Подсказка</button>
+              <button type="button" data-ai-quick="cheatsheet" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">📄 Сгенерировать шпаргалку</button>
+            </div>
+          </div>
+
+          <!-- Chat Feed -->
+          <div id="ai-tutor-messages" class="p-4 sm:p-5 max-h-[420px] min-h-[200px] overflow-y-auto space-y-3 text-xs sm:text-sm bg-slate-50/40 dark:bg-slate-950/30"></div>
+
+          <!-- Composer -->
+          <form id="ai-tutor-form" class="p-3 sm:p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-end gap-2 shrink-0">
+            <button type="button" id="ai-voice-btn" title="Ответить голосом (ru-RU)" class="hidden w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-teal-500 text-slate-700 dark:text-slate-200 flex items-center justify-center text-base transition shrink-0">🎤</button>
+            <textarea id="ai-tutor-input" rows="2" placeholder="Напиши или продиктуй свой ответ по билету... (Enter — отправить, Shift+Enter — перенос)" class="flex-1 resize-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 max-h-36"></textarea>
+            <button type="submit" id="ai-tutor-send-btn" class="h-10 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-45 text-white text-xs sm:text-sm font-semibold transition shrink-0">Отправить</button>
+          </form>
         </div>
       </div>
 
@@ -249,34 +342,6 @@
           </div>
           <div id="card-note-box" class="hidden space-y-2">
             <textarea id="card-note-input" rows="4" placeholder="Запиши сюда план ответа, даты, определения или ключевые тезисы — сохранится в облако Appwrite..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          </div>
-        </div>
-
-        <!-- AI Tutor Panel (for cards/tickets subjects) -->
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="ai-tutor-toggle-btn" class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
-              <span>🤖</span>
-              <span>Прогон по билету с ИИ</span>
-            </button>
-            <span id="ai-tutor-access-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Проверка...</span>
-          </div>
-          <div id="ai-tutor-box" class="hidden space-y-2.5 p-3 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/80 dark:border-teal-900/60">
-            <div id="ai-tutor-locked" class="hidden text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></div>
-            <div id="ai-tutor-active" class="hidden space-y-2.5">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-ai-quick="quiz" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">▶ Начать опрос</button>
-                <button type="button" data-ai-quick="hint" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-400 text-slate-700 dark:text-slate-200 text-xs font-medium transition">💡 Подсказка</button>
-                <button type="button" data-ai-quick="answer" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-400 text-slate-700 dark:text-slate-200 text-xs font-medium transition">📄 Эталонный ответ</button>
-                <button type="button" id="ai-next-random-btn" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 hover:bg-indigo-200 dark:hover:bg-indigo-800/60 text-indigo-700 dark:text-indigo-200 text-xs font-semibold transition">⏭ Следующий случайный</button>
-                <button type="button" id="ai-tutor-clear-btn" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-rose-600 text-xs font-medium transition ml-auto">Очистить</button>
-              </div>
-              <div id="ai-tutor-messages" class="max-h-72 overflow-y-auto space-y-2 pr-1 text-xs sm:text-sm"></div>
-              <form id="ai-tutor-form" class="flex gap-2">
-                <input type="text" id="ai-tutor-input" placeholder="Напиши свой ответ по билету..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-                <button type="submit" id="ai-tutor-send-btn" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-45 text-white text-xs sm:text-sm font-semibold transition shrink-0">Отправить</button>
-              </form>
-            </div>
           </div>
         </div>
 
