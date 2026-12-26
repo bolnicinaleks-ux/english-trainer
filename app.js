@@ -16,7 +16,7 @@ const SUBJECTS = [
   { id: "kazakh", short: "Казахский B1", title: "Казахский язык · B1", badge: "KZ", color: "#10b981", type: "cards", file: "./data/kazakh_tickets.json", subtitle: "25 экзаменационных билетов · самооценка, конспекты и случайный билет" },
   { id: "acad_writing", short: "Академ. письмо", title: "Академическое письмо", badge: "AP", color: "#8b5cf6", type: "cards", file: "./data/acad_writing.json", subtitle: "75 открытых вопросов (3 раздела) · карточки, конспекты и случайный билет" },
   { id: "history_kz", short: "История РК", title: "История Казахстана", badge: "ИК", color: "#f59e0b", type: "cards", file: "./data/history_kz.json", subtitle: "85 вопросов (РК 1 и РК 2) · карточки, конспекты и случайный билет" },
-  { id: "history_kz_exam", short: "История 90", title: "История Казахстана (Экзамен 2026)", badge: "90", color: "#d97706", type: "cards", ticketSize: 3, file: "./data/history_kz_exam.json", subtitle: "90 официальных билетов (Кокшетау 2026) · прогон по билетам с ИИ" },
+  { id: "history_kz_exam", short: "История 90", title: "История Казахстана (Экзамен 2026)", badge: "90", color: "#d97706", type: "cards", ticketSize: 3, file: "./data/history_kz_exam.json", subtitle: "90 официальных вопросов (Кокшетау 2026) · прогон по вопросам с ИИ" },
   { id: "sociology", short: "Социология", title: "Социология", badge: "СО", color: "#ec4899", type: "cards", ticketSize: 3, file: "./data/sociology.json", subtitle: "84 вопроса (13 лекций) · письменный билет по 3 вопроса с разных лекций" },
   { id: "ai", short: "Основы ИИ", title: "Основы ИИ", badge: "AI", color: "#14b8a6", type: "quiz", file: "./data/ai.json", subtitle: "300 вопросов (15 тем) · с объяснениями и интервальным повторением" }
 ];
