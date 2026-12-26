@@ -1,0 +1,280 @@
+/* Standalone AI Exam Prep App — Full-Viewport Stylesheet */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ai-app-shell {
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar */
+.ai-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  z-index: 40;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+}
+
+@media (max-width: 1023px) {
+  .ai-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(310px, 88vw);
+    transform: translateX(-100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .ai-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Main workspace */
+.ai-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Custom thin scrollbars */
+.ai-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ai-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 9999px;
+}
+
+.ai-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.62);
+}
+
+.dark .ai-scroll::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.65);
+}
+
+.dark .ai-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mode segmented tabs */
+.ai-mode-pill {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-mode-pill[aria-selected="true"] {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #0d9488;
+  box-shadow: 0 1px 3px rgba(13, 148, 136, 0.35);
+}
+
+.dark .ai-mode-pill[aria-selected="true"] {
+  background: #14b8a6;
+  color: #042f2e;
+  border-color: #14b8a6;
+}
+
+/* Filter pill active state */
+.ai-filter-pill[aria-pressed="true"] {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.dark .ai-filter-pill[aria-pressed="true"] {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #f1f5f9;
+}
+
+/* Ticket list item active state */
+.ai-ticket-item {
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.ai-ticket-item.active {
+  background: rgba(13, 148, 136, 0.1);
+  border-color: rgba(13, 148, 136, 0.45);
+}
+
+.dark .ai-ticket-item.active {
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+/* Message entrance */
+@keyframes aiMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-msg-in {
+  animation: aiMsgIn 0.18s ease-out;
+}
+
+/* Rich Markdown inside AI messages */
+.ai-md > *:first-child {
+  margin-top: 0;
+}
+
+.ai-md > *:last-child {
+  margin-bottom: 0;
+}
+
+.ai-md h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0.7rem 0 0.25rem;
+  color: inherit;
+}
+
+.ai-md p {
+  margin: 0.35rem 0;
+  line-height: 1.58;
+}
+
+.ai-md ul,
+.ai-md ol {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ai-md ul {
+  list-style-type: disc;
+}
+
+.ai-md ol {
+  list-style-type: decimal;
+}
+
+.ai-md li {
+  line-height: 1.5;
+}
+
+.ai-md strong {
+  font-weight: 700;
+}
+
+.ai-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.dark .ai-md code {
+  background: rgba(248, 250, 252, 0.12);
+}
+
+/* Typing dots animation */
+.ai-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.ai-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #0d9488;
+  opacity: 0.35;
+  animation: aiTypingPulse 1.2s infinite ease-in-out;
+}
+
+.dark .ai-typing-dots span {
+  background: #2dd4bf;
+}
+
+.ai-typing-dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.ai-typing-dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes aiTypingPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Voice recording pulsing indicator */
+.ai-voice-recording {
+  background: #e11d48 !important;
+  border-color: #be123c !important;
+  color: #ffffff !important;
+  animation: aiVoicePulse 1.25s infinite ease-out;
+}
+
+@keyframes aiVoicePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(225, 29, 72, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+  }
+}

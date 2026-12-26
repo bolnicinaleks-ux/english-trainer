@@ -30,6 +30,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 md:hidden shrink-0">
+          <a href="./ai.html" title="Отдельное приложение ИИ-Тренажёр" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap">🤖 ИИ</a>
           <button type="button" id="open-users-mobile-btn" title="Аккаунт" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200">
             <span id="active-user-avatar-mobile" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">С1</span>
             <span id="active-user-name-mobile" class="max-w-[72px] truncate">Студент 1</span>
@@ -49,6 +50,7 @@
           <button type="button" data-tab="stats" class="nav-tab text-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Статистика</button>
           <button type="button" data-tab="bank" class="nav-tab text-center whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">База</button>
         </nav>
+        <a href="./ai.html" title="Открыть отдельное приложение ИИ-Тренажёр" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition text-xs sm:text-sm font-semibold shadow-xs shrink-0 whitespace-nowrap">🤖 ИИ-Тренажёр</a>
         <button type="button" id="open-users-btn" title="Сменить пользователя" class="hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 shrink-0">
           <span id="active-user-avatar" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold">С1</span>
           <span id="active-user-name" class="max-w-[96px] truncate">Студент 1</span>
@@ -231,8 +233,9 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="ai-tutor-toggle-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">🤖 Открыть ИИ-Студию</button>
-          <button type="button" id="ai-drill-mode-btn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 hover:bg-teal-50 dark:hover:bg-teal-950/60 text-teal-800 dark:text-teal-200 text-xs sm:text-sm font-semibold transition">🎲 Прогон вразброс</button>
+          <a id="open-standalone-ai-link" href="./ai.html" onclick="try{var cur=typeof cardsState!=='undefined'&&cardsState.filtered&&cardsState.filtered[cardsState.index];var sid=typeof activeSubjectId!=='undefined'?activeSubjectId:'history_kz_exam';this.href='./ai.html?subject='+encodeURIComponent(sid)+(cur&&cur.id?'&card='+encodeURIComponent(cur.id):'');}catch(_){}" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs whitespace-nowrap">🤖 Открыть ИИ-Тренажёр ↗</a>
+          <button type="button" id="ai-tutor-toggle-btn" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 hover:bg-teal-50 dark:hover:bg-teal-950/60 text-teal-800 dark:text-teal-200 text-xs sm:text-sm font-semibold transition">Встроить здесь</button>
+          <button type="button" id="ai-drill-mode-btn" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition">🎲 Вразброс</button>
         </div>
       </div>
 

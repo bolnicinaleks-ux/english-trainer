@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ-Тренажёр экзамена</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0d9488" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ai-app.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors">
+  <div class="ai-app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="ai-sidebar-backdrop hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="ai-sidebar bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
+      <!-- Brand + Back Link -->
+      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-teal-600 dark:bg-teal-500 text-white dark:text-slate-950 text-base shadow-xs shrink-0">🤖</span>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900 dark:text-white truncate">ИИ-Тренажёр</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Устный экзамен и билеты</div>
+          </div>
+        </div>
+        <a href="./index.html" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition whitespace-nowrap shrink-0">← К тестам</a>
+      </div>
+
+      <!-- Subject Selector & Primary Controls -->
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+        <select id="subject-select" aria-label="Предмет" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+
+        <button type="button" id="random-drill-btn" class="w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs flex items-center justify-center gap-1.5">
+          <span>🎲</span>
+          <span>Прогон вразброс</span>
+        </button>
+
+        <!-- Status Filter Pills -->
+        <div class="grid grid-cols-4 gap-1">
+          <button type="button" data-filter-status="ALL" aria-pressed="true" class="ai-filter-pill py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Все</button>
+          <button type="button" data-filter-status="new" aria-pressed="false" class="ai-filter-pill py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Не учил</button>
+          <button type="button" data-filter-status="repeat" aria-pressed="false" class="ai-filter-pill py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Повтор</button>
+          <button type="button" data-filter-status="known" aria-pressed="false" class="ai-filter-pill py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition">Знаю ✓</button>
+        </div>
+
+        <!-- Search -->
+        <input type="text" id="ticket-search" placeholder="Поиск по вопросу или номеру..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <div id="sidebar-count-label" class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between px-0.5">
+          <span>Загрузка...</span>
+          <span id="sidebar-known-label" class="text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+        </div>
+      </div>
+
+      <!-- Ticket / Question Scrollable List -->
+      <div id="ticket-list" class="flex-1 overflow-y-auto ai-scroll p-2 space-y-1"></div>
+
+      <!-- Sidebar Footer: Account & Theme -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex items-center gap-2 shrink-0">
+        <button type="button" id="account-btn" class="flex-1 flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 transition text-left min-w-0">
+          <span id="account-avatar" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-400 text-white text-xs font-bold shrink-0">?</span>
+          <div class="min-w-0 flex-1">
+            <div id="account-name" class="text-xs font-semibold text-slate-900 dark:text-white truncate">Войти в аккаунт</div>
+            <div id="account-badge" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">Нужен вход</div>
+          </div>
+        </button>
+        <button type="button" id="theme-btn" title="Переключить тему" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm flex items-center justify-center shrink-0 transition">🌙</button>
+      </div>
+    </aside>
+
+    <!-- MAIN FULL-HEIGHT WORKSPACE -->
+    <main id="main-workspace" class="ai-main bg-slate-50 dark:bg-slate-950">
+      <!-- Top Header Bar -->
+      <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5 flex flex-col gap-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" id="mobile-menu-btn" aria-label="Открыть список вопросов" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-base shrink-0">☰</button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <h1 id="active-ticket-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Выберите вопрос</h1>
+                <span id="active-ticket-topic" class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold truncate max-w-[200px]">—</span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>Пройдено: <strong id="session-count" class="text-teal-700 dark:text-teal-300">0</strong></span>
+                <span>•</span>
+                <span>Средний: <strong id="session-avg" class="text-amber-600 dark:text-amber-400">★ —/10</strong></span>
+                <span id="active-model-badge" class="hidden md:inline-block px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-medium"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="next-random-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition whitespace-nowrap">⏭ Следующий</button>
+          </div>
+        </div>
+
+        <!-- 4-Mode Segmented Switcher -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Режимы работы с ИИ">
+          <button type="button" role="tab" aria-selected="true" data-mode="oral_exam" class="ai-mode-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400">🎓 Устный экзамен</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="blitz" class="ai-mode-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400">⚡ Блиц</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="coach" class="ai-mode-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400">🧭 С нуля</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="cheat_sheet" class="ai-mode-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400">📄 Шпаргалка</button>
+        </div>
+      </header>
+
+      <!-- ACCESS / AUTH GATE (shown when logged out or without aiaccess label) -->
+      <section id="access-gate" class="flex-1 overflow-y-auto ai-scroll flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-5">
+          <div class="text-center space-y-2">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-950/70 text-3xl">🤖</div>
+            <h2 id="gate-title" class="text-lg font-bold text-slate-900 dark:text-white">Вход в ИИ-Тренажёр</h2>
+            <p id="gate-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Войдите в облачный аккаунт Appwrite, чтобы готовиться по билетам с ИИ-экзаменатором и синхронизировать прогресс.</p>
+          </div>
+
+          <!-- Embedded Auth Form (visible when signed out) -->
+          <div id="gate-auth-wrap" class="space-y-3">
+            <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" id="gate-mode-login" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 shadow-xs">Вход</button>
+              <button type="button" id="gate-mode-register" class="flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Регистрация</button>
+            </div>
+            <form id="gate-auth-form" class="space-y-2.5">
+              <input type="text" id="gate-name-input" placeholder="Имя (например, Александр)" class="hidden w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input type="email" id="gate-email-input" required placeholder="Email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input type="password" id="gate-password-input" required minlength="8" placeholder="Пароль (мин. 8 символов)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <div id="gate-auth-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium"></div>
+              <button type="submit" id="gate-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-sm font-semibold transition">Войти</button>
+            </form>
+          </div>
+
+          <!-- No-access Actions (visible when signed in without aiaccess) -->
+          <div id="gate-no-access-wrap" class="hidden space-y-2.5">
+            <button type="button" id="gate-recheck-btn" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition">Проверить доступ снова</button>
+            <div class="flex gap-2">
+              <a href="./index.html" class="flex-1 text-center py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">← К тестам</a>
+              <button type="button" id="gate-logout-btn" class="flex-1 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-700 dark:text-rose-300 text-xs font-semibold transition">Выйти</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE EXAM WORKSPACE (hidden while gated) -->
+      <section id="studio-main" class="hidden flex-1 flex flex-col min-h-0 overflow-hidden">
+        <!-- Pinned Collapsible Ticket Banner -->
+        <div id="ticket-banner" class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5 shrink-0">
+          <div class="max-w-3xl mx-auto space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <button type="button" id="ticket-toggle-btn" class="flex-1 text-left flex items-start gap-2 min-w-0 group">
+                <span id="ticket-toggle-arrow" class="text-slate-400 text-xs mt-1 shrink-0">▾</span>
+                <div id="ticket-text-preview" class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition"></div>
+              </button>
+              <span id="ticket-srs-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">Не учил</span>
+            </div>
+
+            <!-- Expanded Ticket Body + Manual SRS + Notes Toggle -->
+            <div id="ticket-body" class="space-y-2.5 pt-1">
+              <div id="ticket-full-text" class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed max-h-40 overflow-y-auto ai-scroll"></div>
+              <div id="ticket-source-wrap" class="hidden">
+                <a id="ticket-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Открыть презентацию лекции ↗</a>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-srs-rate="hard" class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-700 dark:text-rose-300 text-[11px] font-semibold transition">Не знаю</button>
+                  <button type="button" data-srs-rate="medium" class="px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-[11px] font-semibold transition">Плаваю</button>
+                  <button type="button" data-srs-rate="known" class="px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold transition">Знаю ✓</button>
+                </div>
+                <button type="button" id="notes-toggle-btn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold transition">📝 Конспект <span id="notes-has-dot" class="hidden inline-block w-1.5 h-1.5 rounded-full bg-teal-500 ml-1 align-middle"></span></button>
+              </div>
+              <!-- Notes Drawer -->
+              <div id="notes-drawer" class="hidden space-y-1.5 pt-1">
+                <textarea id="notes-textarea" rows="3" placeholder="Личный конспект ответа по этому вопросу — синхронизируется с Appwrite..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>Синхронизация с облаком автоматическая</span>
+                  <span id="notes-saved-label" class="hidden text-emerald-600 dark:text-emerald-400 font-semibold">Сохранено ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Chat Feed -->
+        <div id="chat-feed" class="flex-1 overflow-y-auto ai-scroll px-3 sm:px-5 py-4 sm:py-6">
+          <div id="chat-messages" class="max-w-3xl mx-auto space-y-4 text-sm"></div>
+        </div>
+
+        <!-- Pinned Bottom Composer -->
+        <div id="composer" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-3 sm:px-5 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shrink-0">
+          <div class="max-w-3xl mx-auto space-y-2">
+            <!-- Quick Action Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-quick-action="start" class="shrink-0 px-3 py-1 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">▶ Начать опрос</button>
+              <button type="button" data-quick-action="hint" class="shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">💡 Подсказка</button>
+              <button type="button" data-quick-action="answer" class="shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition">📄 Эталонный ответ</button>
+              <button type="button" id="clear-chat-btn" class="shrink-0 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 text-slate-500 dark:text-slate-400 text-xs font-medium transition ml-auto">Очистить</button>
+            </div>
+
+            <!-- Input Row -->
+            <form id="chat-form" class="flex items-end gap-2">
+              <button type="button" id="voice-btn" title="Ответить голосом (ru-RU)" class="hidden w-11 h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-teal-500 text-slate-700 dark:text-slate-200 flex items-center justify-center text-lg transition shrink-0">🎤</button>
+              <textarea id="chat-input" rows="1" placeholder="Напиши или продиктуй ответ... (Enter — отправить, Shift+Enter — перенос)" class="flex-1 resize-none rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 max-h-40 ai-scroll leading-snug"></textarea>
+              <button type="submit" id="send-btn" class="h-11 px-4 sm:px-5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-45 text-white text-sm font-semibold transition shrink-0">Отправить</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Account & Admin Modal -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Аккаунт Appwrite</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Доступ к ИИ и синхронизация конспектов</p>
+        </div>
+        <button type="button" id="close-account-modal-btn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 text-xl leading-none flex items-center justify-center">×</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto ai-scroll space-y-4">
+        <!-- Modal Login/Register (when signed out) -->
+        <div id="modal-auth-forms" class="space-y-3">
+          <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+            <button type="button" id="modal-mode-login" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 shadow-xs">Вход</button>
+            <button type="button" id="modal-mode-register" class="flex-1 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Регистрация</button>
+          </div>
+          <form id="modal-auth-form" class="space-y-2.5">
+            <input type="text" id="modal-name-input" placeholder="Имя" class="hidden w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input type="email" id="modal-email-input" required placeholder="Email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input type="password" id="modal-password-input" required minlength="8" placeholder="Пароль (мин. 8 символов)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <div id="modal-auth-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium"></div>
+            <button type="submit" id="modal-submit-btn" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition">Войти</button>
+          </form>
+        </div>
+
+        <!-- Modal Signed-In Info -->
+        <div id="modal-logged-in" class="hidden space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div id="modal-user-name" class="text-sm font-bold text-slate-900 dark:text-white truncate"></div>
+              <span id="modal-access-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">—</span>
+            </div>
+            <div id="modal-user-email" class="text-xs text-slate-500 dark:text-slate-400 truncate"></div>
+            <div id="modal-sync-status" class="text-[11px] text-slate-500 dark:text-slate-400 pt-1">Готово к синхронизации</div>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" id="modal-sync-btn" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Синхронизировать</button>
+            <button type="button" id="modal-logout-btn" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Выйти</button>
+          </div>
+
+          <!-- Admin Panel -->
+          <div id="admin-ai-panel" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">👑 Управление доступом к ИИ (Админ)</span>
+              <button type="button" id="admin-refresh-btn" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline">Обновить</button>
+            </div>
+            <div id="admin-users-list" class="space-y-1.5 max-h-56 overflow-y-auto ai-scroll text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-50 bg-slate-900 dark:bg-teal-600 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script src="./config.js"></script>
+  <script src="./ai-app.js"></script>
+</body>
+</html>
