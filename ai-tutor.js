@@ -302,6 +302,51 @@ function bindAiTutorEvents() {
     });
   }
 
+  // Random AI-only drill mode
+  const startAiRandomDrill = async (shuffleAll) => {
+    if (typeof cardsState === "undefined" || !Array.isArray(cardsState.filtered) || cardsState.filtered.length === 0) {
+      showToast("Нет вопросов по выбранному фильтру");
+      return;
+    }
+    if (shuffleAll) {
+      cardsState.filtered = shuffle(cardsState.filtered);
+      cardsState.index = 0;
+    } else {
+      if (cardsState.index < cardsState.filtered.length - 1) {
+        cardsState.index += 1;
+      } else {
+        cardsState.filtered = shuffle(cardsState.filtered);
+        cardsState.index = 0;
+      }
+    }
+    const noteBox = document.getElementById("card-note-box");
+    if (noteBox) noteBox.classList.add("hidden");
+    const tutorBox = document.getElementById("ai-tutor-box");
+    if (tutorBox) tutorBox.classList.remove("hidden");
+    renderCardsView();
+    if (!aiAccessState.checked && cloudUser) await refreshAiAccessState();
+    if (cloudUser && aiAccessState.hasAiAccess) {
+      const item = getCurrentCardItem();
+      if (item && (!aiChatByCard[item.id] || aiChatByCard[item.id].length === 0)) {
+        sendAiTutorMessage("Прогони меня по этому билету: задай короткий вопрос по главной части, без подсказок и готового ответа.");
+      }
+    }
+    document.getElementById("card-view").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const drillBtn = document.getElementById("ai-drill-mode-btn");
+  if (drillBtn) {
+    drillBtn.addEventListener("click", () => {
+      showToast("Режим прогона с ИИ: вопросы перемешаны!");
+      startAiRandomDrill(true);
+    });
+  }
+
+  const nextRandomBtn = document.getElementById("ai-next-random-btn");
+  if (nextRandomBtn) {
+    nextRandomBtn.addEventListener("click", () => startAiRandomDrill(false));
+  }
+
   const refreshBtn = document.getElementById("admin-refresh-users-btn");
   if (refreshBtn) refreshBtn.addEventListener("click", loadAdminUsersList);
 
